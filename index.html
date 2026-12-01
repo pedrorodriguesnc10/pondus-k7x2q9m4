@@ -20,7 +20,7 @@
 @media (prefers-color-scheme:light){:root:not([data-theme]),[data-theme=auto]{color-scheme:light;--bg:#F5F8FC;--card:#FFFFFF;--card2:#EAF0F8;--tx:#0F1424;--sub:#5C647A;--bd:#D9E1EE;--ac:#2F86C4;--onac:#FFFFFF;--ic:#000}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;overflow:hidden;height:100%;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,Helvetica,Arial,sans-serif;overscroll-behavior:none}
-#app{max-width:520px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#app{max-width:520px;margin:0 auto;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 4px}
 .top h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin:0;font-weight:600}
 .ib{background:none;border:0;color:var(--ic);padding:6px;border-radius:10px;display:flex}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .btn.sec{background:var(--card2);color:var(--tx)}
 .btn.ghost{background:none;color:var(--ac);padding:10px}
 .btn[disabled]{opacity:.4}
-.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 14px 12px;background:linear-gradient(transparent,var(--bg) 35%);max-width:520px;margin:0 auto}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 14px 12px;background:linear-gradient(transparent,var(--bg) 35%);max-width:520px;margin:0 auto}
 .tab{flex:1;height:50px;border-radius:15px;border:1px solid var(--bd);background:var(--card);color:var(--ic);display:flex;align-items:center;justify-content:center}
 .tab.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:13px 15px;background:var(--card2);border:1px solid var(--bd);font-weight:600;width:100%;text-align:left}
@@ -169,7 +169,8 @@ button.gi{flex:none;background:none;border:0;color:inherit;width:100%;padding:4p
 .banner.sm .sub{font-weight:500}
 .webrow{color:var(--ac)}.webrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-3px}
 
-#app{height:var(--vvh,100dvh)}
+body.kb #app{height:var(--vvh);bottom:auto}
+body.fh #app{height:var(--fh);bottom:auto}
 body.kb .tabbar{display:none}
 .sugbox{max-height:min(44vh,calc(var(--vvh,100dvh) - 170px))}
 .tg{font-size:10px;font-weight:600;color:var(--pu);border:1px solid var(--pu);border-radius:6px;padding:0 4px;margin-left:6px;vertical-align:2px}
@@ -177,11 +178,18 @@ body.kb .tabbar{display:none}
 .btn[disabled]{pointer-events:none}
 
 .scr.col{justify-content:flex-start;align-content:flex-start}
+
+.wt-hero{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 16px}
+.wt-big{display:flex;align-items:baseline;justify-content:center;gap:8px;width:100%}
+.wt-big input{font-size:44px!important;font-weight:700;text-align:center;width:60%;max-width:220px;min-height:64px;border-radius:16px}
+.wt-big span{font-size:22px;color:var(--sub);font-weight:600}
+.wt-foot{display:flex;flex-direction:column;gap:8px;padding-top:6px;flex:none}
+.wt-foot .btn{flex:none}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.14';
+<script>self.APP_VERSION = '0.5.15';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -316,7 +324,7 @@ pt: {
  enter:'Entrar no app', need_num:'Preencha data de nascimento, altura e peso.',
  consumed:'consumidas', left:'restantes', below:'% abaixo da meta', above:'% acima da meta',
  prot_l:'Proteína', carb_l:'Carboidrato', fat_l:'Gordura',
- upd_w:'Atualize seu peso', upd_w_s:'Pendente', keep:'Manter', weight_day:'Peso do dia', edit_w:'Editar peso',
+ upd_w:'Atualize seu peso', upd_w_s:'Pendente', keep:'Manter', weight_day:'Peso do dia', kept_btn:'Peso mantido', last_rec:'Último registro', need_w:'Digite o peso', edit_w:'Editar peso',
  last_w:'Último peso', no_w:'Sem registro ainda',
  bk_due:'Faça seu backup mensal', bk_go:'Fazer backup', new_ver:'Nova versão disponível', upd_now:'Atualizar',
  meta_now:'Meta atual', changes_on:'Muda em', change_goal:'Mudar meta', goal_locked:'Você poderá mudar a meta a partir de',
@@ -352,7 +360,7 @@ en: {
  enter:'Open the app', need_num:'Fill in date of birth, height and weight.',
  consumed:'consumed', left:'left', below:'% below target', above:'% above target',
  prot_l:'Protein', carb_l:'Carbs', fat_l:'Fat',
- upd_w:'Update your weight', upd_w_s:'Pending', keep:'Keep', weight_day:'Weight for', edit_w:'Edit weight',
+ upd_w:'Update your weight', upd_w_s:'Pending', keep:'Keep', weight_day:'Weight for', kept_btn:'Weight kept', last_rec:'Last entry', need_w:'Enter your weight', edit_w:'Edit weight',
  last_w:'Last weight', no_w:'No entry yet',
  bk_due:'Time for your monthly backup', bk_go:'Back up', new_ver:'New version available', upd_now:'Update',
  meta_now:'Current goal', changes_on:'Changes on', change_goal:'Change goal', goal_locked:'You can change your goal from',
@@ -665,16 +673,21 @@ function viewScreen() {
   else if (s === 'grp') h += viewGrp();
   return h + '</main>';
 }
+function wSeen() { var ref = refFor(today()); if (weightPending() && D.settings.wtSeen !== ref) { D.settings.wtSeen = ref; save(); } }
 function viewWeight() {
-  var p = D.profile, ref = refFor(today()), ex = weightFor(ref), w = ui.wt;
-  if (!w) { var base = ex ? ex.kg : (lastWeight() ? lastWeight().kg : p.weightKg); w = ui.wt = { unit:p.units.weight, hu:p.units.height, kg:base }; }
-  var hcm = w.hcm || p.heightCm, hv = w.hu === 'cm' ? '<input id="w_h" type="text" inputmode="numeric" placeholder="cm" value="' + Math.round(hcm) + '">' :
-    (function () { var f = cm2ftin(hcm); return '<div class="two"><input id="w_ft" type="text" inputmode="numeric" placeholder="ft" value="' + f[0] + '"><input id="w_in" type="text" inputmode="numeric" placeholder="in" value="' + f[1] + '"></div>'; })();
-  return '<h2 style="margin:0 2px">' + t('weight') + '</h2><div class="card col" style="gap:10px;padding:14px"><div class="row"><span class="sub">' + t('weight_day') + ': <b style="color:var(--tx)">' + fmtDate(ref) + '</b></span>' + sw([['kg', 'kg'], ['lb', 'lb']], w.unit, 'wUnit', true) + '</div>' +
-    '<input id="w_v" type="text" inputmode="decimal" placeholder="' + w.unit + '" value="' + wShow(w.kg, w.unit) + '">' +
-    '<div class="row"><span class="sub">' + t('height') + '</span>' + sw([['cm', 'cm'], ['ft', 'ft in']], w.hu, 'wHu', true) + '</div>' + hv + '</div>' +
-    '<div style="flex:1"></div><div class="foot" style="flex-direction:column"><button class="btn" onclick="PA.wSave()">' + t('save') + '</button>' +
-    '<button class="btn sec" onclick="PA.wKeep()">' + t('keep') + ' ' + wShow(lastWeight() ? lastWeight().kg : p.weightKg, w.unit) + ' ' + w.unit + '</button></div>';
+  var p = D.profile, ref = refFor(today()), ex = weightFor(ref), w = ui.wt, lw = lastWeight();
+  if (!w) { var base = ex ? ex.kg : (lw ? lw.kg : p.weightKg); w = ui.wt = { unit:p.units.weight, hu:p.units.height, kg:base, ref:ref }; }
+  var showKeep = weightPending() && D.settings.wtSeen !== ref, hOk = winOpen() || dataOpen();
+  var hcm = w.hcm || p.heightCm, hv = w.hu === 'cm' ? '<input id="w_h" type="text" inputmode="numeric" placeholder="cm" style="width:96px;text-align:center" value="' + Math.round(hcm) + '">' :
+    (function () { var f = cm2ftin(hcm); return '<div class="two" style="width:150px"><input id="w_ft" type="text" inputmode="numeric" placeholder="ft" value="' + f[0] + '"><input id="w_in" type="text" inputmode="numeric" placeholder="in" value="' + f[1] + '"></div>'; })();
+  var lk = lw ? wShow(lw.kg, w.unit) + ' ' + w.unit + ' · ' + fmtDate(lw.date || lw.ref) : '';
+  var h = '<h2 style="margin:0 2px">' + t('weight') + '</h2><div class="card wt-hero"><div class="row" style="width:100%"><span class="sub">' + t('weight_day') + ': <b style="color:var(--tx)">' + fmtDate(w.ref || ref) + '</b></span>' + sw([['kg', 'kg'], ['lb', 'lb']], w.unit, 'wUnit', true) + '</div>' +
+    '<div class="wt-big"><input id="w_v" type="text" inputmode="decimal" placeholder="' + w.unit + '" onfocus="this.select()" value="' + wShow(w.kg, w.unit) + '"><span>' + w.unit + '</span></div>' +
+    (lk ? '<div class="sub sm">' + t('last_rec') + ': ' + esc(lk) + '</div>' : '') + '</div>';
+  if (hOk) h += '<div class="card row" style="padding:10px 14px;align-items:center"><span class="sub">' + t('height') + '</span>' + hv + sw([['cm', 'cm'], ['ft', 'ft in']], w.hu, 'wHu', true) + '</div>';
+  h += '<div class="wt-foot"><button class="btn" onclick="PA.wSave()">' + t('save') + '</button>' +
+    (showKeep ? '<button class="btn sec" onclick="PA.wKeep()">' + t('kept_btn') + ' · ' + wShow(lw ? lw.kg : p.weightKg, w.unit) + ' ' + w.unit + '</button>' : '') + '</div>';
+  return h;
 }
 function viewCfg() {
   var p = D.profile, S = D.settings, h = '<h2>' + t('cfg') + '</h2>';
@@ -1047,7 +1060,7 @@ function cycleMus(m, k) { m[k] = ((m[k] || 0) + 1) % 3; }
 var PA = window.PA = {
  tab: function (x) { ui.tab = x; render(); window.scrollTo(0, 0); },
  open: function (x) { ui.screen = x; ui.wt = null; ui.goalSel = null; render(); window.scrollTo(0, 0); },
- close: function () { var sc = ui.screen; if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
+ close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
  setLang: function (l) { lang = l; D.settings.lang = l; save(); render(); },
  setTheme: function (x) { D.settings.theme = x; save(); render(); },
  setHour: function (x) { D.settings.hour12 = x === '12'; save(); render(); },
@@ -1081,12 +1094,14 @@ var PA = window.PA = {
  wUnit: function (u) { readW(); ui.wt.unit = u; render(); },
  wHu: function (u) { readW(); ui.wt.hu = u; render(); },
  wSave: function () {
-   readW(); var w = ui.wt, p = D.profile; if (!(w.kg > 0)) return;
-   var hc = readH(w.hu, 'w_h', 'w_ft', 'w_in'); if (hc) p.heightCm = hc;
-   p.units.weight = w.unit; p.units.height = w.hu;
-   setWeight(refFor(today()), w.kg); ui.wt = null; ui.screen = null; toast(t('saved')); render();
+   var empty = num('w_v') == null; readW(); var w = ui.wt, p = D.profile;
+   var kgv = w.kg; if (empty || !(kgv >= 20 && kgv <= 400)) { toast(t('need_w')); render(); return; }
+   var ref = w.ref || refFor(today()); setWeight(ref, kgv);
+   var hc = (winOpen() || dataOpen()) ? readH(w.hu, 'w_h', 'w_ft', 'w_in') : null; if (hc) p.heightCm = hc;
+   p.units.weight = w.unit; p.units.height = w.hu; save();
+   ui.wt = null; ui.screen = null; toast(t('saved')); render();
  },
- wKeep: function () { var lw = lastWeight(); setWeight(refFor(today()), lw ? lw.kg : D.profile.weightKg); ui.wt = null; ui.screen = null; toast(t('saved')); render(); },
+ wKeep: function () { var lw = lastWeight(), ref = (ui.wt && ui.wt.ref) || refFor(today()); setWeight(ref, lw ? lw.kg : D.profile.weightKg); ui.wt = null; ui.screen = null; toast(t('saved')); render(); },
  /* personal data */
  pdSex: function (x) { if (!dataOpen()) return; D.profile.sex = x; save(); keepPd(); render(); },
  fixReg: function () { if (confirm(t('lk_fix_q'))) { D.profile.unlock = today(); save(); render(); } },
@@ -1492,7 +1507,27 @@ document.addEventListener('touchstart', function (e) { var t0 = e.touches[0], tg
 document.addEventListener('touchend', function (e) { if (!sx0 || !ui.screen) return; if (ui.screen === 'grp' && ui.gr && ui.gr.items && ui.gr.items.length) { sx0 = null; return; } var t0 = e.changedTouches[0], dx = t0.clientX - sx0.x, dy = t0.clientY - sx0.y; var ok = dx > 90 && Math.abs(dy) < 60 && Date.now() - sx0.t < 700; sx0 = null; if (ok) PA.close(); }, { passive:true });
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { dayTick(); softRender(); try { if (window.__reg) window.__reg.update(); } catch (e) {} } });
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-(function () { var vv = window.visualViewport; if (!vv) return; function f() { document.documentElement.style.setProperty('--vvh', vv.height + 'px'); document.body.classList.toggle('kb', window.innerHeight - vv.height > 120); if (window.scrollY) window.scrollTo(0, 0); } vv.addEventListener('resize', f); vv.addEventListener('scroll', function () { if (document.body.classList.contains('kb')) window.scrollTo(0, 0); }); f(); })();
+(function () {
+  var vv = window.visualViewport, maxVH = window.innerHeight, de = document.documentElement;
+  function f() {
+    var h = vv ? vv.height : window.innerHeight, kb = window.innerHeight - h > 120;
+    if (kb) de.style.setProperty('--vvh', h + 'px'); else de.style.removeProperty('--vvh');
+    document.body.classList.toggle('kb', kb);
+    if (!kb) maxVH = Math.max(maxVH, window.innerHeight);
+    var gap = (navigator.standalone && !kb) ? screen.height - window.innerHeight : 0;
+    if (gap > 20) de.style.setProperty('--fh', screen.height + 'px'); else de.style.removeProperty('--fh');
+    document.body.classList.toggle('fh', gap > 20);
+    if (window.scrollY) window.scrollTo(0, 0);
+  }
+  function heal() {
+    if (document.body.classList.contains('kb') || maxVH - window.innerHeight <= 4) return;
+    var a = document.getElementById('app'); if (!a) return; a.style.display = 'none'; void a.offsetHeight; a.style.display = ''; f();
+  }
+  window.addEventListener('resize', f);
+  if (vv) { vv.addEventListener('resize', f); vv.addEventListener('scroll', function () { if (document.body.classList.contains('kb')) window.scrollTo(0, 0); }); }
+  document.addEventListener('focusout', function () { setTimeout(function () { f(); heal(); }, 160); });
+  f();
+})();
 function keepNav() { try { sessionStorage.setItem('pafit.nav', JSON.stringify({ t:Date.now(), tab:ui.tab, nd:ui.nd || null, sc:['cfg', 'pdata', 'goal', 'tmus', 'sav', 'weight'].indexOf(ui.screen) >= 0 ? ui.screen : null })); } catch (e) {} }
 render();
 try {
