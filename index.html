@@ -207,7 +207,7 @@ body.kb #app{height:var(--vvh)}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.19';
+<script>self.APP_VERSION = '0.5.20';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1048,6 +1048,7 @@ function viewEd() {
   h += '</div><div style="flex:1"></div><div class="foot"><button class="btn" onclick="PA.edSave()">' + t('save') + '</button><button class="btn sec" style="width:auto" onclick="PA.close()">' + t('back2') + '</button></div>';
   return h;
 }
+function dupSaved2(nm, id) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return x.grp && x.id !== id && nrm(x.name) === n; })[0]; }
 function dupSaved(nm) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return !x.grp && nrm(x.name) === n; })[0]; }
 function lvh() { try { var m = document.createElement('div'); m.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;height:100lvh'; document.body.appendChild(m); var r = m.offsetHeight; document.body.removeChild(m); return r; } catch (e) { return '-'; } }
 function diag() {
@@ -1068,6 +1069,7 @@ function viewGrp() {
   }).join('') : '<span class="sub">' + t('no_items') + '</span>') + '</div>';
   h += '<div class="card row" style="gap:8px;padding:10px;position:relative"><div id="g_sug" class="sugbox up"></div><input id="g_in" type="text" autocomplete="off" placeholder="' + t('add_item') + '" oninput="PA.gSug()" onkeydown="if(event.key===\'Enter\')PA.gAdd()"><button class="btn" style="width:auto;padding:11px 16px" onclick="PA.gAdd()">+</button></div>';
   var tot = entryTot({ grp:1, items:g.items, adj:g.adj });
+  if (g.mode === 'edit' && g.sid && (D.saved || []).some(function (x) { return x.id === g.sid && x.grp; })) h += '<div class="row" style="margin:0 4px"><span class="sub sm">' + t('upd_sw') + '</span>' + sw([['0', lang === 'pt' ? 'Não' : 'No'], ['1', lang === 'pt' ? 'Sim' : 'Yes']], g.upd ? '1' : '0', 'grUpd', true) + '</div>';
   h += '<div class="sub" style="margin:0 4px">' + t('total') + ': <b style="color:var(--tx)">' + Math.round(tot.k) + ' ' + t('kcal') + '</b> · P ' + Math.round(tot.p) + ' · C ' + Math.round(tot.c) + ' · G ' + Math.round(tot.g) + '</div><div class="foot"><button class="btn" onclick="PA.gSave()">' + t(g.mode === 'new' ? 'g_today' : 'save') + '</button>' +
     (g.mode === 'new' ? '<button class="btn sec" onclick="PA.gSave(1)">' + t('g_reg') + '</button>' : '') +
     '</div>';
@@ -1407,6 +1409,7 @@ webOpen: function () {
    else { newItemEditor(r.pq.name, r.pq, 'grp'); return; }
    render(); gKeep();
  },
+ grUpd: function (v) { syncGr(); ui.gr.upd = v === '1'; render(); },
  gItemEdit: function (i) { syncGr(); ui.ed = { kind:'gitem', idx:i, ret:'grp', it:copyIt(ui.gr.items[i]) }; ui.screen = 'ned'; render(); },
  gSave: function (only) {
    syncGr(); var g = ui.gr; if (!g.items.length) return; var name = g.name.trim() || t('mkgrp');
@@ -1417,7 +1420,9 @@ webOpen: function () {
      if (only === 1) { save(); ui.screen = null; toast(t('saved')); render(); return; }
      pushEntry(g.date, { id:uid(), name:name, time:defaultTime(g.date), grp:1, items:copyIt(g.items), adj:g.adj, sid:sid });
    } else if (g.mode === 'edit') {
-     var e = D.entries[g.date][g.idx]; e.name = name; e.time = g.time; e.items = copyIt(g.items); e.adj = g.adj; sortDay(g.date); save();
+     var e = D.entries[g.date][g.idx]; e.name = name; e.time = g.time; e.items = copyIt(g.items); e.adj = g.adj;
+     if (g.upd && g.sid) { var sg = D.saved.filter(function (x) { return x.id === g.sid && x.grp; })[0]; if (sg) { sg.items = copyIt(g.items); var dp = dupSaved2(name, sg.id); if (dp) toast(t('exists') + ': ' + dp.name); else sg.name = name; } }
+     sortDay(g.date); save();
    } else { var s2 = D.saved[g.idx]; s2.name = name; s2.items = copyIt(g.items); save(); }
    ui.screen = g.mode === 'saved' ? 'sav' : null; toast(t('saved')); render();
  },
