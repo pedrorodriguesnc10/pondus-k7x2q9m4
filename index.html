@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .btn.sec{background:var(--card2);color:var(--tx)}
 .btn.ghost{background:none;color:var(--ac);padding:10px}
 .btn[disabled]{opacity:.4}
-.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 14px 12px;background:linear-gradient(transparent,var(--bg) 35%);max-width:520px;margin:0 auto}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 14px max(14px, calc(env(safe-area-inset-bottom) - 6px));background:linear-gradient(transparent,var(--bg) 35%);max-width:520px;margin:0 auto}
 .tab{flex:1;height:50px;border-radius:15px;border:1px solid var(--bd);background:var(--card);color:var(--ic);display:flex;align-items:center;justify-content:center}
 .tab.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:13px 15px;background:var(--card2);border:1px solid var(--bd);font-weight:600;width:100%;text-align:left}
@@ -120,7 +120,7 @@ body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .btn.ghost{min-height:44px}
 .banner{padding:10px 14px}
 
-main.fx.tb{padding-bottom:72px}
+main.fx.tb{padding-bottom:calc(66px + max(14px, calc(env(safe-area-inset-bottom) - 6px)))}
 #nlog.d0{gap:8px}
 #nlog.d1{gap:6px}#nlog.d1 .lb{padding:7px 11px;gap:1px}#nlog.d1 .nm{font-size:15px}
 #nlog.d2{gap:4px}#nlog.d2 .lb{padding:5px 10px;gap:0}#nlog.d2 .nm{font-size:14px}#nlog.d2 .sub{font-size:10.5px}#nlog.d2 .pcg{font-size:10px!important}#nlog.d2 .le{border-radius:12px}
@@ -189,7 +189,7 @@ body.kb .tabbar{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.15';
+<script>self.APP_VERSION = '0.5.16';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1514,9 +1514,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
     if (kb) de.style.setProperty('--vvh', h + 'px'); else de.style.removeProperty('--vvh');
     document.body.classList.toggle('kb', kb);
     if (!kb) maxVH = Math.max(maxVH, window.innerHeight);
-    var gap = (navigator.standalone && !kb) ? screen.height - window.innerHeight : 0;
-    if (gap > 20) de.style.setProperty('--fh', screen.height + 'px'); else de.style.removeProperty('--fh');
-    document.body.classList.toggle('fh', gap > 20);
+    de.style.removeProperty('--fh'); document.body.classList.remove('fh');
     if (window.scrollY) window.scrollTo(0, 0);
   }
   function heal() {
