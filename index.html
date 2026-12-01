@@ -12,7 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<style>:root{--ok:#2FB36D;--no:#E5535B;--am:#E0A030;--pu:#8B6CE8;color-scheme:dark}
+<style>:root{--sb:calc(env(safe-area-inset-bottom) * .3)}
+:root{--ok:#2FB36D;--no:#E5535B;--am:#E0A030;--pu:#8B6CE8;color-scheme:dark}
 :root,[data-theme=dark]{--bg:#000;--card:#111119;--card2:#1A1A26;--tx:#F2F3F8;--sub:#8E93A8;--bd:#25253A;--ac:#4B9CD3;--onac:#06111F;--ic:#4B9CD3}
 [data-theme=light]{color-scheme:light;--bg:#F5F8FC;--card:#FFFFFF;--card2:#EAF0F8;--tx:#0F1424;--sub:#5C647A;--bd:#D9E1EE;--ac:#2F86C4;--onac:#FFFFFF;--ic:#000}
 [data-theme=soft]{color-scheme:light;--bg:#E9E6F2;--card:#F4F2FA;--card2:#DDD9EA;--tx:#2B2840;--sub:#5A5675;--bd:#CFCBE0;--ac:#3F7AA8;--onac:#FFFFFF;--ic:#2B2840}
@@ -25,7 +26,7 @@ html,body{margin:0;overflow:hidden;height:100%;background:var(--bg);color:var(--
 .ib{background:none;border:0;color:var(--ic);padding:6px;border-radius:10px;display:flex}
 .ib svg,.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 110px;display:flex;flex-direction:column;gap:12px}
-main.fx{overflow:hidden;padding-bottom:calc(8px + env(safe-area-inset-bottom));gap:8px}
+main.fx{overflow:hidden;padding-bottom:calc(8px + var(--sb));gap:8px}
 .scr{position:relative;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 h2{font-size:26px;margin:6px 2px 2px;font-weight:700}
 h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:12px 4px 0;font-weight:600}
@@ -40,7 +41,7 @@ button{font:inherit;color:inherit}
 .btn.sec{background:var(--card2);color:var(--tx)}
 .btn.ghost{background:none;color:var(--ac);padding:10px}
 .btn[disabled]{opacity:.4}
-.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);max-width:520px;margin:0 auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 14px calc(6px + var(--sb));background:linear-gradient(transparent,var(--bg) 35%);max-width:520px;margin:0 auto}
 .tab{flex:1;height:50px;border-radius:15px;border:1px solid var(--bd);background:var(--card);color:var(--ic);display:flex;align-items:center;justify-content:center}
 .tab.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:16px;padding:13px 15px;background:var(--card2);border:1px solid var(--bd);font-weight:600;width:100%;text-align:left}
@@ -65,7 +66,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--su
 .mac{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.ob{padding:8px 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow-y:auto}
+.ob{padding:8px 18px calc(16px + var(--sb));display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow-y:auto}
 .steps{display:flex;gap:6px}.steps i{flex:1;height:4px;border-radius:3px;background:var(--card2)}.steps i.on{background:var(--ac)}
 .hero{text-align:center;padding:20px 10px 4px}.hero img{width:150px;height:150px;border-radius:34px}
 .back{background:none;border:0;color:var(--ac);font-weight:600;padding:10px 4px;align-self:flex-start}
@@ -119,7 +120,7 @@ body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .btn.ghost{min-height:44px}
 .banner{padding:10px 14px}
 
-main.fx.tb{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+main.fx.tb{padding-bottom:calc(68px + var(--sb))}
 #nlog.d0{gap:8px}
 #nlog.d1{gap:6px}#nlog.d1 .lb{padding:7px 11px;gap:1px}#nlog.d1 .nm{font-size:15px}
 #nlog.d2{gap:4px}#nlog.d2 .lb{padding:5px 10px;gap:0}#nlog.d2 .nm{font-size:14px}#nlog.d2 .sub{font-size:10.5px}#nlog.d2 .pcg{font-size:10px!important}#nlog.d2 .le{border-radius:12px}
@@ -180,7 +181,7 @@ body.kb .tabbar{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.10';
+<script>self.APP_VERSION = '0.5.12';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -331,7 +332,7 @@ pt: {
  n_ph:'Adicionar alimento (ex.: 2 ovos)', reg:'Cadastrados', mkgrp:'Criar grupo', didyou:'Quis dizer', no_log:'Sem registros', over:'Acima do limite', running:'Em andamento',
  maint_est:'Manutenção est.', pend:'pendente', name:'Nome', time:'Hora', qty:'Quantidade', dqty:'Quantidade padrão', per:'Valores por', extra:'Ajuste extra (pode ser negativo)',
  upd_reg:'Atualizar o cadastro', del:'Excluir', edit:'Editar', grp_name:'Nome do grupo', add_item:'Adicionar item (ex.: 100g arroz)', items:'itens', no_items:'Nenhum item ainda', total:'Total',
- saved_note:'Mudanças aqui valem só para entradas futuras.', no_saved:'Nada cadastrado ainda', deleted:'Excluído', web_btn:'Buscar na web', ai_left:'estimativas de IA restantes hoje', offline:'Sem internet no momento', fill_btn:'Preencher pela web/IA', fill_q:'Substituir os valores digitados pelos da busca?', exists:'Já existe na lista', need3:'Digite ao menos 3 letras no nome', ai_btn:'Estimar com IA', ai_hint:'Estimativa feita por IA: confira os valores antes de salvar.', ai_loading:'Estimando…', ai_err:'A IA não respondeu agora. Tente de novo ou cadastre manualmente.', ai_limit:'Limite diário de estimativas da IA atingido. Tente amanhã ou cadastre manualmente.', ai_done:'Estimativa da IA: confira os valores', chk_upd:'Buscar atualização', chk_busy:'Verificando…', chk_ok:'Você está na versão mais recente', chk_new:'Atualização encontrada', chk_fail:'Não foi possível verificar agora', web_title:'Buscar na web', web_loading:'Buscando…', web_none:'Nada encontrado. Tente outro nome ou cadastre manualmente.', web_err:'Não foi possível buscar agora (sem internet ou serviço fora do ar).', web_src:'Fontes: Open Food Facts e USDA (colaborativo/oficial). Confira os valores antes de salvar. O nome digitado é enviado para a busca.', web_hint:'Toque num resultado para conferir e editar antes de cadastrar.', web_manual:'Cadastrar', w_pend:'Peso pendente',  del_q:'Excluir este item?', back2:'Voltar',  dup:'Duplicar', dupd:'Duplicado',  man_leg:'Roxo: itens criados por você',  undo:'Desfazer', lk_win:'Disponível na janela de atualização (dia 1 e 15 de cada mês).', lk_plan:'Disponível ao iniciar um novo plano de treino.', lk_fix:'Corrigir dados do cadastro', lk_fix_q:'Liberar a edição dos dados do cadastro por hoje?', lk_note:'Bloqueado fora da janela de edição', u_cup:'xícara', u_tbsp:'col. sopa', u_tsp:'col. chá', upd_sw:'Atualizar cadastro', today:'Hoje', locked:'Dia travado: só dá para editar hoje e os 7 dias anteriores', edited:'editado', edited_note:'valores diferentes do cadastro', restore:'Restaurar valores do cadastro', new_food:'Novo alimento ou bebida', search:'Buscar', tap_add:'Toque para adicionar a', added:'Adicionado', need_name:'Informe o nome', unit:'Unidade'
+ saved_note:'Mudanças aqui valem só para entradas futuras.', no_saved:'Nada cadastrado ainda', deleted:'Excluído', web_btn:'Buscar na web', ai_left:'estimativas de IA restantes hoje', offline:'Sem internet no momento', fill_btn:'Procurar na Web', fill_q:'Substituir os valores digitados pelos da busca?', exists:'Já existe na lista', need3:'Digite ao menos 3 letras no nome', ai_btn:'Estimar com IA', ai_hint:'Estimativa feita por IA: confira os valores antes de salvar.', ai_loading:'Estimando…', ai_err:'A IA não respondeu agora. Tente de novo ou cadastre manualmente.', ai_limit:'Limite diário de estimativas da IA atingido. Tente amanhã ou cadastre manualmente.', ai_done:'Estimativa da IA: confira os valores', chk_upd:'Buscar atualização', chk_busy:'Verificando…', chk_ok:'Você está na versão mais recente', chk_new:'Atualização encontrada', chk_fail:'Não foi possível verificar agora', web_title:'Buscar na web', web_loading:'Buscando…', web_none:'Nada encontrado. Tente outro nome ou cadastre manualmente.', web_err:'Não foi possível buscar agora (sem internet ou serviço fora do ar).', web_src:'Fontes: Open Food Facts e USDA (colaborativo/oficial). Confira os valores antes de salvar. O nome digitado é enviado para a busca.', web_hint:'Toque num resultado para conferir e editar antes de cadastrar.', web_manual:'Cadastrar', w_pend:'Peso pendente',  del_q:'Excluir este item?', back2:'Voltar',  dup:'Duplicar', dupd:'Duplicado',  man_leg:'Roxo: itens criados por você',  undo:'Desfazer', lk_win:'Disponível na janela de atualização (dia 1 e 15 de cada mês).', lk_plan:'Disponível ao iniciar um novo plano de treino.', lk_fix:'Corrigir dados do cadastro', lk_fix_q:'Liberar a edição dos dados do cadastro por hoje?', lk_note:'Bloqueado fora da janela de edição', u_cup:'xícara', u_tbsp:'col. sopa', u_tsp:'col. chá', upd_sw:'Atualizar cadastro', today:'Hoje', locked:'Dia travado: só dá para editar hoje e os 7 dias anteriores', edited:'editado', edited_note:'valores diferentes do cadastro', restore:'Restaurar valores do cadastro', new_food:'Novo alimento ou bebida', search:'Buscar', tap_add:'Toque para adicionar a', added:'Adicionado', need_name:'Informe o nome', unit:'Unidade'
 },
 en: {
  app:'PondusApp', hoje:'Today', nutri:'Nutrition', treino:'Workout', rel:'Reports', cfg:'Settings',
@@ -367,7 +368,7 @@ en: {
  n_ph:'Add food (e.g. 2 eggs)', reg:'Saved items', mkgrp:'Create group', didyou:'Did you mean', no_log:'No entries', over:'Over the limit', running:'In progress',
  maint_est:'Est. maintenance', pend:'pending', name:'Name', time:'Time', qty:'Quantity', dqty:'Default quantity', per:'Values per', extra:'Extra adjustment (can be negative)',
  upd_reg:'Update saved item', del:'Delete', edit:'Edit', grp_name:'Group name', add_item:'Add item (e.g. 100g rice)', items:'items', no_items:'No items yet', total:'Total',
- saved_note:'Changes here only affect future entries.', no_saved:'Nothing saved yet', deleted:'Deleted', web_btn:'Search the web', ai_left:'AI estimates left today', offline:'No internet right now', fill_btn:'Fill from web/AI', fill_q:'Replace the values you typed with the search values?', exists:'Already in the list', need3:'Type at least 3 letters in the name', ai_btn:'Estimate with AI', ai_hint:'AI estimate: check the values before saving.', ai_loading:'Estimating…', ai_err:'The AI did not answer right now. Try again or add it manually.', ai_limit:'Daily AI estimate limit reached. Try tomorrow or add it manually.', ai_done:'AI estimate: check the values', chk_upd:'Check for updates', chk_busy:'Checking…', chk_ok:'You are on the latest version', chk_new:'Update found', chk_fail:'Could not check right now', web_title:'Search the web', web_loading:'Searching…', web_none:'Nothing found. Try another name or add it manually.', web_err:'Could not search right now (offline or service unavailable).', web_src:'Sources: Open Food Facts and USDA. Double-check the values before saving. The typed name is sent to the search.', web_hint:'Tap a result to review and edit before saving.', web_manual:'Add', w_pend:'Weight pending',  del_q:'Delete this item?', back2:'Back',  dup:'Duplicate', dupd:'Duplicated',  man_leg:'Purple: items you created',  undo:'Undo', lk_win:'Available during the update window (day 1 and 15 of each month).', lk_plan:'Available when starting a new training plan.', lk_fix:'Fix registration data', lk_fix_q:'Unlock registration data for editing today?', lk_note:'Locked outside the edit window', u_cup:'cup', u_tbsp:'tbsp', u_tsp:'tsp', upd_sw:'Update saved item', today:'Today', locked:'Day locked: only today and the previous 7 days can be edited', edited:'edited', edited_note:'values differ from saved item', restore:'Restore saved values', new_food:'New food or drink', search:'Search', tap_add:'Tap to add to', added:'Added', need_name:'Enter a name', unit:'Unit'
+ saved_note:'Changes here only affect future entries.', no_saved:'Nothing saved yet', deleted:'Deleted', web_btn:'Search the web', ai_left:'AI estimates left today', offline:'No internet right now', fill_btn:'Search the Web', fill_q:'Replace the values you typed with the search values?', exists:'Already in the list', need3:'Type at least 3 letters in the name', ai_btn:'Estimate with AI', ai_hint:'AI estimate: check the values before saving.', ai_loading:'Estimating…', ai_err:'The AI did not answer right now. Try again or add it manually.', ai_limit:'Daily AI estimate limit reached. Try tomorrow or add it manually.', ai_done:'AI estimate: check the values', chk_upd:'Check for updates', chk_busy:'Checking…', chk_ok:'You are on the latest version', chk_new:'Update found', chk_fail:'Could not check right now', web_title:'Search the web', web_loading:'Searching…', web_none:'Nothing found. Try another name or add it manually.', web_err:'Could not search right now (offline or service unavailable).', web_src:'Sources: Open Food Facts and USDA. Double-check the values before saving. The typed name is sent to the search.', web_hint:'Tap a result to review and edit before saving.', web_manual:'Add', w_pend:'Weight pending',  del_q:'Delete this item?', back2:'Back',  dup:'Duplicate', dupd:'Duplicated',  man_leg:'Purple: items you created',  undo:'Undo', lk_win:'Available during the update window (day 1 and 15 of each month).', lk_plan:'Available when starting a new training plan.', lk_fix:'Fix registration data', lk_fix_q:'Unlock registration data for editing today?', lk_note:'Locked outside the edit window', u_cup:'cup', u_tbsp:'tbsp', u_tsp:'tsp', upd_sw:'Update saved item', today:'Today', locked:'Day locked: only today and the previous 7 days can be edited', edited:'edited', edited_note:'values differ from saved item', restore:'Restore saved values', new_food:'New food or drink', search:'Search', tap_add:'Tap to add to', added:'Added', need_name:'Enter a name', unit:'Unit'
 }};
 var MUS = {
  peito:['Peito','Chest'], costas:['Costas','Back'], ombros:['Ombros','Shoulders'], trapezio:['Trapézio','Traps'],
@@ -508,6 +509,7 @@ var IC = {
  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  chev:'<path d="m9 6 6 6-6 6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/>',
  ai:'<path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M18 3v4M16 5h4M18 16v5M15.5 18.5h5"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
  cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -577,7 +579,7 @@ function viewOnboarding() {
     h += '<button class="back" onclick="PA.obGo(' + (s - 1) + ')">‹ ' + t('back') + '</button><div class="steps">' + [1, 2, 3, 4].map(function (i) { return '<i class="' + (i <= s ? 'on' : '') + '"></i>'; }).join('') + '</div><h2>' + t('s' + s) + '</h2>';
   }
   if (s === 1) {
-    var hv = o.hu === 'cm' ? '<input id="ob_h" type="text" inputmode="decimal" placeholder="cm" value="' + esc(o.hcm ? Math.round(o.hcm) : '') + '">' :
+    var hv = o.hu === 'cm' ? '<input id="ob_h" type="text" inputmode="numeric" placeholder="cm" value="' + esc(o.hcm ? Math.round(o.hcm) : '') + '">' :
       (function () { var f = o.hcm ? cm2ftin(o.hcm) : ['', '']; return '<div class="two"><input id="ob_ft" type="text" inputmode="numeric" placeholder="ft" value="' + f[0] + '"><input id="ob_in" type="text" inputmode="numeric" placeholder="in" value="' + f[1] + '"></div>'; })();
     h += '<div class="card col" style="gap:10px;padding:14px"><div class="row"><span>' + t('sex') + '</span>' + sw([['m', t('male')], ['f', t('female')]], o.sex, 'obSex') + '</div>' +
       '<div class="two"><label class="f c">' + t('dob') + '<input id="ob_dob" type="date" max="' + today() + '" value="' + esc(o.dob || '') + '"></label><label class="f c">' + t('bf') + '<input id="ob_bf" type="text" inputmode="decimal" value="' + esc(o.bf) + '"></label></div>' +
@@ -611,8 +613,8 @@ function readStep1() {
   var o = ui.ob; o.dob = val('ob_dob'); o.age = o.dob ? ageFrom(o.dob, today()) : '';
   var w = num('ob_w'); o.w = w == null ? '' : r1(w);
   var bf = num('ob_bf'); o.bf = bf == null ? '' : r1(bf);
-  if (o.hu === 'cm') { var h = num('ob_h'); o.hcm = h == null ? '' : h; }
-  else { var ft = num('ob_ft'), inch = num('ob_in'); o.hcm = (ft == null && inch == null) ? '' : ftin2cm(ft || 0, inch || 0); }
+  if (o.hu === 'cm') { var h = num('ob_h'); o.hcm = h == null ? '' : Math.round(h); }
+  else { var ft = num('ob_ft'), inch = num('ob_in'); o.hcm = (ft == null && inch == null) ? '' : Math.round(ftin2cm(ft || 0, inch || 0)); }
 }
 
 /* ================= Hoje / tabs ================= */
@@ -666,7 +668,7 @@ function viewScreen() {
 function viewWeight() {
   var p = D.profile, ref = refFor(today()), ex = weightFor(ref), w = ui.wt;
   if (!w) { var base = ex ? ex.kg : (lastWeight() ? lastWeight().kg : p.weightKg); w = ui.wt = { unit:p.units.weight, hu:p.units.height, kg:base }; }
-  var hcm = w.hcm || p.heightCm, hv = w.hu === 'cm' ? '<input id="w_h" type="text" inputmode="decimal" placeholder="cm" value="' + Math.round(hcm) + '">' :
+  var hcm = w.hcm || p.heightCm, hv = w.hu === 'cm' ? '<input id="w_h" type="text" inputmode="numeric" placeholder="cm" value="' + Math.round(hcm) + '">' :
     (function () { var f = cm2ftin(hcm); return '<div class="two"><input id="w_ft" type="text" inputmode="numeric" placeholder="ft" value="' + f[0] + '"><input id="w_in" type="text" inputmode="numeric" placeholder="in" value="' + f[1] + '"></div>'; })();
   return '<h2 style="margin:0 2px">' + t('weight') + '</h2><div class="card col" style="gap:10px;padding:14px"><div class="row"><span class="sub">' + t('weight_day') + ': <b style="color:var(--tx)">' + fmtDate(ref) + '</b></span>' + sw([['kg', 'kg'], ['lb', 'lb']], w.unit, 'wUnit', true) + '</div>' +
     '<input id="w_v" type="text" inputmode="decimal" placeholder="' + w.unit + '" value="' + wShow(w.kg, w.unit) + '">' +
@@ -687,7 +689,7 @@ function viewCfg() {
   h += '<h3>' + t('backup') + '</h3><div class="card list"><div class="item"><span>' + t('lastbk') + '</span><span class="sub">' + (D.lastBackup ? fmtDate(iso(new Date(D.lastBackup)), { day:'numeric', month:'short', year:'numeric' }) : t('never')) + '</span></div>' +
     '<div class="item"><button class="btn sec" onclick="PA.exportData()">' + t('export') + '</button></div><div class="item"><button class="btn sec" onclick="document.getElementById(\'imp\').click()">' + t('import') + '</button><input id="imp" type="file" accept="application/json,.json" style="display:none" onchange="PA.importData(this)"></div></div>';
   h += '<h3>' + t('adv') + '</h3><div class="card"><span class="sub">' + t('adv_s') + '</span></div>';
-  h += '<div class="card list"><div class="item"><span>' + t('version') + '</span><b>' + VER + '</b></div><div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
+  h += '<div class="card list"><div class="item"><span>' + t('version') + '</span><b>' + VER + '</b></div><div class="item"><span class="sub sm">' + esc(diag()) + '</span></div><div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
   h += '<button class="btn ghost" style="color:var(--no)" onclick="PA.resetAll()">' + t('reset') + '</button>';
   return h;
 }
@@ -1004,7 +1006,7 @@ function viewEd() {
   var qv = kind === 'saved' ? (it.dq || 1) : it.q, qd = Math.round(qv / UF[cur].f * 1000) / 1000;
   var canDel = kind === 'entry' || (kind === 'saved' && ed.idx != null) || (kind === 'gitem' && ed.idx != null);
   var h = '<div class="row" style="margin:0 2px"><b style="font-size:22px">' + (kind === 'saved' && ed.idx == null ? t('new_food') : t('edit')) + '</b>' + (canDel ? '<button class="ib" style="color:var(--no)" aria-label="' + t('del') + '" onclick="PA.edDel()">' + ico('trash') + '</button>' : '') + '</div><div class="card col" style="gap:10px;padding:14px">' +
-    '<label class="f c">' + t('name') + '<input id="e_name" type="text" value="' + esc(dname(it)) + '"></label>' + (kind === 'saved' && ed.idx == null ? '<button class="chip" style="align-self:flex-start" onclick="PA.edFill()"><span class="aiic">' + ico('ai') + '</span> ' + t('fill_btn') + '</button>' : '');
+    '<label class="f c">' + t('name') + '<input id="e_name" type="text" value="' + esc(dname(it)) + '"></label>' + (kind === 'saved' && ed.idx == null ? '<button class="chip" style="align-self:flex-start" onclick="PA.edFill()"><span class="aiic">' + ico('globe') + '</span> ' + t('fill_btn') + '</button>' : '');
   if (kind === 'entry' || kind === 'new') h += '<label class="f c">' + t('time') + '<input id="e_time" type="time" value="' + esc(ed.time) + '"></label>';
   h += '<div class="qrow"><label class="f c">' + (kind === 'saved' ? t('dqty') : t('qty')) + '<input id="e_q" type="text" inputmode="decimal" data-o="' + qd + '" value="' + qd + '"></label>' +
     '<label class="f c">' + t('unit') + '<select id="e_u" onchange="PA.edUnit(this.value)">' + opts.map(function (u) { return '<option value="' + u + '"' + (u === cur ? ' selected' : '') + '>' + ulabel(u) + '</option>'; }).join('') + '</select></label></div>';
@@ -1016,7 +1018,15 @@ function viewEd() {
   return h;
 }
 function dupSaved(nm) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return !x.grp && nrm(x.name) === n; })[0]; }
-function gKeep() { var l = document.querySelector('.scr.card.col'), i = $('g_in'); if (l) l.scrollTop = l.scrollHeight; if (i) { try { i.focus({ preventScroll:true }); } catch (e) { i.focus(); } } }
+function diag() {
+  try {
+    var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(pr);
+    var cs = getComputedStyle(pr), it = cs.paddingTop, ib = cs.paddingBottom; document.body.removeChild(pr);
+    var tb = document.querySelector('.tabbar'), tr = tb ? Math.round(window.innerHeight - tb.getBoundingClientRect().bottom) : '-', vv = window.visualViewport;
+    return 'tela ' + window.innerWidth + 'x' + window.innerHeight + ' · vv ' + (vv ? Math.round(vv.height) : '-') + ' · scr ' + screen.height + ' · topo ' + it + ' · base ' + ib + ' · abas ' + tr + 'px' + (navigator.standalone ? ' · app' : ' · web');
+  } catch (e) { return ''; }
+}
+function gKeep() { var l = document.querySelector('.scr.card.col'); try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} var b = $('g_sug'); if (b) { b.innerHTML = ''; b.style.display = 'none'; } if (l) l.scrollTop = l.scrollHeight; }
 function viewGrp() {
   var g = ui.gr, h = '<div class="row" style="margin:0 2px"><b style="font-size:22px">' + t('mkgrp') + '</b>' + (g.mode !== 'new' ? '<button class="ib" style="color:var(--no)" aria-label="' + t('del') + '" onclick="PA.gDel()">' + ico('trash') + '</button>' : '') + '</div><div class="card" style="padding:12px"><div class="' + (g.mode === 'edit' ? 'two' : '') + '"><label class="f c">' + t('grp_name') + '<input id="g_name" type="text" value="' + esc(g.name) + '"></label>' +
     (g.mode === 'edit' ? '<label class="f c">' + t('time') + '<input id="g_time" type="time" value="' + esc(g.time) + '"></label>' : '') + '</div></div>';
@@ -1112,8 +1122,8 @@ function readW() {
   var hc = readH(w.hu, 'w_h', 'w_ft', 'w_in'); if (hc) w.hcm = hc;
 }
 function readH(u, a, b, c) {
-  if (u === 'cm') { var h = num(a); return h || null; }
-  var ft = num(b), inch = num(c); if (ft == null && inch == null) return null; return ftin2cm(ft || 0, inch || 0);
+  if (u === 'cm') { var h = num(a); return h ? Math.round(h) : null; }
+  var ft = num(b), inch = num(c); if (ft == null && inch == null) return null; return Math.round(ftin2cm(ft || 0, inch || 0));
 }
 function keepPd() {
   closeDays();
