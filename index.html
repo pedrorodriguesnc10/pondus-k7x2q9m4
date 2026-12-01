@@ -211,7 +211,7 @@ body.kb #app{height:var(--vvh)}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.24';
+<script>self.APP_VERSION = '0.5.25';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -860,6 +860,12 @@ var TR = (function () {
     var left = selected.filter(function (m) { return !letters.some(function (L) { return asg[L].indexOf(m) >= 0; }); });
     left.forEach(function (m, i) { var L = letters.slice().sort(function (a, b) { return asg[a].length - asg[b].length; })[0]; asg[L].push(m); });
     letters.forEach(function (L) {
+      if (asg[L].length || !selected.length) return;
+      var src = letters.slice().sort(function (a, b) { return asg[b].length - asg[a].length; })[0], cp = asg[src].slice().sort(function (a, b) { return (W[b] || 0) - (W[a] || 0); });
+      asg[L] = cp.slice(0, Math.max(1, Math.ceil(cp.length / 2)));
+    });
+    var capEx = lvl === 1 ? 7 : lvl === 2 ? 9 : 11;
+    letters.forEach(function (L) {
       var ms = asg[L]; if (!ms.length) return;
       var wsum = 0, wt = {};
       ms.forEach(function (m) { wt[m] = (W[m] || .7) * (sel[m] === 2 ? 1.7 : 1); wsum += wt[m]; });
@@ -869,7 +875,7 @@ var TR = (function () {
       ms.sort(function (a, b) { return (sel[b] === 2 ? 1 : 0) - (sel[a] === 2 ? 1 : 0) || (W[b] || 0) - (W[a] || 0); });
       ms.forEach(function (m) {
         var pool = null, lv = maxLvl;
-        for (; lv <= 3; lv++) { pool = DB.filter(function (x) { return x.m === m && x.lv <= lv && has(o.eq, x) && !banned(x, o.restr); }); if (pool.length >= Math.ceil(sets[m] / 3)) break; }
+        for (; lv <= 3; lv++) { pool = DB.filter(function (x) { return x.m === m && x.lv <= lv && has(o.eq, x) && !banned(x, o.restr); }); if (pool.length >= Math.min(2, Math.ceil(sets[m] / 3))) break; }
         if (!pool || !pool.length) return;
         var n = sets[m] <= 3 ? 1 : sets[m] <= 6 ? 2 : 3, ch = pick(pool, SLOTS[m] || [], {}, usedAll, n);
         ch.sort(function (a, b) { return (a.mec === 'C' ? 0 : 1) - (b.mec === 'C' ? 0 : 1); });
@@ -880,9 +886,10 @@ var TR = (function () {
       /* técnicas */
       techLeft = lvl === 1 || phase === 'str' ? 0 : lvl === 2 ? 2 : 4;
       for (var i = exs.length - 1; i >= 0 && techLeft > 0; i--) {
-        var xx = DBI[exs[i].id]; if (!xx.tec.length || exs[i].sets < 3 || exs[i].rest >= 150) continue;
+        var xx = DBI[exs[i].id]; if (!xx.tec.length || exs[i].sets < 3 || exs[i].rest >= 150 || !(xx.mec === 'I' || xx.eq.some(function (q) { return EQI[q] && (EQI[q][3] === 'maq' || EQI[q][3] === 'polia'); }))) continue;
         exs[i].tec = xx.tec.indexOf('d') >= 0 ? 'd' : xx.tec.indexOf('r') >= 0 ? 'r' : xx.tec[0]; techLeft--; i--;
       }
+      while (exs.length > capEx) { var ds = exs.map(function (e, i) { return i; }).filter(function (i) { return sel[exs[i].m] !== 2 && exs.filter(function (y) { return y.m === exs[i].m; }).length > 1; }).pop(); if (ds == null) ds = exs.length - 1; exs.splice(ds, 1); }
       /* preenche o tempo disponível */
       var g2 = 60, byM = function (m) { var n = 0; exs.forEach(function (e) { if (e.m === m) n += e.sets; }); return n; };
       while (est(exs) < o.dur - 7 && g2-- > 0) {
@@ -890,6 +897,7 @@ var TR = (function () {
         if (up) { up.sets++; continue; }
         var added = false;
         for (var mi = 0; mi < ms.length && !added; mi++) {
+          if (exs.length >= capEx) break;
           var mm = ms[mi]; if (exs.filter(function (e) { return e.m === mm; }).length >= 3) continue;
           var pool2 = DB.filter(function (x) { return x.m === mm && x.lv <= 3 && has(o.eq, x) && !banned(x, o.restr) && !exs.some(function (e) { return e.id === x.id; }); });
           var nx = pick(pool2, SLOTS[mm] || [], {}, usedAll, 1)[0]; if (!nx) continue;
@@ -905,8 +913,12 @@ var TR = (function () {
         if (cand) { cand.sets--; continue; }
         var drop = exs.map(function (e, i) { return i; }).filter(function (i) { return sel[exs[i].m] !== 2; }).pop(); if (drop == null) drop = exs.length - 1; if (exs.length <= 3) break; exs.splice(drop, 1);
       }
+      exs.forEach(function (e) { if (e.sets < 3) e.tec = ''; });
       plan.order.push(L); plan.letters[L] = { muscles:ms.slice(), ex:exs, min:est(exs) };
     });
+    var have = {}; plan.order.forEach(function (L) { plan.letters[L].ex.forEach(function (e) { have[e.m] = 1; }); });
+    plan.skipped = selected.filter(function (m) { return !have[m]; });
+    plan.mus = selected.sort().join(',');
     return plan;
   }
 
@@ -955,7 +967,7 @@ pt: {
  hfmt:'Formato da hora', units:'Unidades', loads:'Cargas', lang:'Idioma', backup:'Backup', export:'Exportar dados', import:'Importar dados',
  lastbk:'Último backup', never:'nunca', adv:'Avançado', adv_s:'IA e compartilhamento: em breve', version:'Versão',
  cycle:'Treinos de cada letra no ciclo', cycle_h:'Depois que todas as letras chegarem a esse número, o app pergunta sobre o próximo plano.',
- plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme seu nível e restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
+ plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tr_skipped:'Sem equipamento para:', tr_outdated:'Sua divisão, duração ou músculos mudaram. Refaça o plano para aplicar.', tr_phase:'Foco do plano', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme seu nível e restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
  prot_gkg:'Proteína (g por kg)', metric:'Métrico', us:'EUA', sunday:'dom',
  reset:'Apagar todos os dados', reset_q:'Apagar todos os dados deste aparelho? Isso não pode ser desfeito.',
  saved:'Salvo',
@@ -991,7 +1003,7 @@ en: {
  hfmt:'Time format', units:'Units', loads:'Loads', lang:'Language', backup:'Backup', export:'Export data', import:'Import data',
  lastbk:'Last backup', never:'never', adv:'Advanced', adv_s:'AI and sharing: coming soon', version:'Version',
  cycle:'Workouts of each letter per cycle', cycle_h:'Once every letter reaches this number, the app asks about the next plan.',
- plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm your level and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
+ plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tr_skipped:'No equipment for:', tr_outdated:'Your split, length or muscles changed. Rebuild the plan to apply.', tr_phase:'Plan focus', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm your level and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
  prot_gkg:'Protein (g per kg)', metric:'Metric', us:'US', sunday:'Sun',
  reset:'Erase all data', reset_q:'Erase all data on this device? This cannot be undone.',
  saved:'Saved',
@@ -1036,7 +1048,8 @@ function migrate() {
   try {
     (D.saved || []).forEach(function (x) { if (!x.u && !x.grp) x.u = 'un'; if (!x.grp && !(x.dq > 0)) x.dq = 1; });
     Object.keys(D.entries || {}).forEach(function (d) { if (!Array.isArray(D.entries[d])) { delete D.entries[d]; return; } D.entries[d].forEach(function (e) { if (!e.grp && !e.u) e.u = 'un'; if (!e.grp && !(e.q > 0)) e.q = 1; if (!e.time) e.time = '12:00'; }); });
-    if (!D.train) D.train = { level:2, restr:{}, eq:null, plan:null };
+    if (!D.train || typeof D.train !== 'object') D.train = { level:2, restr:{}, eq:null, plan:null };
+    try { if (!D.train.restr) D.train.restr = {}; if (D.train.eq) { var ok = {}; TR.eqList().forEach(function (q) { ok[q[0]] = 1; }); Object.keys(D.train.eq).forEach(function (k) { if (!ok[k]) delete D.train.eq[k]; }); } var pl0 = D.train.plan; if (pl0 && (!Array.isArray(pl0.order) || !pl0.letters || pl0.order.some(function (Lx) { return !pl0.letters[Lx] || !Array.isArray(pl0.letters[Lx].ex); }))) D.train.plan = null; } catch (e5) { D.train.plan = null; }
     var p = D.profile; if (p) { if (!p.goalSince) p.goalSince = p.setupDate; if (!p.planX) p.planX = 12; if (!p.muscles && !p.mus) p.muscles = {}; if (!p.units) p.units = { weight:'kg', height:'cm', load:'kg' }; }
   } catch (e) {}
 }
@@ -1312,7 +1325,7 @@ function gyAllIds() { return TR.eqList().map(function (e) { return e[0]; }); }
 function gyCount() { var tot = TR.eqList().length; if (!D.train.eq) return tot; var n = 0; Object.keys(D.train.eq).forEach(function (k) { if (D.train.eq[k]) n++; }); return n; }
 function eqEnsure() { if (!D.train.eq) { D.train.eq = {}; gyAllIds().forEach(function (i) { D.train.eq[i] = 1; }); } return D.train.eq; }
 function exLine(e) {
-  var x = TR.ex(e.id); if (!x) return '';
+  var x = TR.ex(e.id); if (!x) return '<div class="item"><span class="sub">' + esc(e.id) + '</span></div>';
   var tg = e.tec ? ' <span class="tg">' + t('tec_' + e.tec) + '</span>' : '';
   return '<div class="item" style="display:block"><b>' + esc(exName(x)) + '</b>' + tg + '<br><span class="sub sm">' + e.sets + ' ' + t('tr_sets') + ' · ' + e.reps[0] + '–' + e.reps[1] + ' · ' + t('tr_rest') + ' ' + e.rest + ' s' + (e.wu ? ' · ' + t('tr_wu') + ' ×' + e.wu : '') + '</span></div>';
 }
@@ -1324,6 +1337,9 @@ function viewTreino() {
       '<div class="card list"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen()"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button></div>';
   }
   h += '<div class="sub sm" style="margin:-6px 2px 0">' + t('ph_' + pl.phase) + ' · ' + pl.split + ' · ' + pl.dur + ' ' + t('min') + ' · ' + t('lv' + pl.level) + '</div>';
+  var curMus = Object.keys(D.profile.muscles || {}).filter(function (k) { return D.profile.muscles[k]; }).sort().join(',');
+  if (pl.split !== D.profile.split || pl.dur !== D.profile.duration || (pl.mus != null && pl.mus !== curMus)) h += '<button class="banner am sm" onclick="PA.tpOpen()"><span>' + t('tr_outdated') + '</span><span class="go">' + t('tr_regen') + '</span></button>';
+  if (pl.skipped && pl.skipped.length) h += '<div class="banner sm"><span class="sub">' + t('tr_skipped') + ' ' + pl.skipped.map(mLabel).join(', ') + '</span></div>';
   pl.order.forEach(function (Lt, i) {
     var w = pl.letters[Lt];
     h += '<button class="card row" style="text-align:left;padding:14px 16px' + (i === 0 ? ';border-color:var(--ac)' : '') + '" onclick="PA.tOpen(\'' + Lt + '\')"><span><b style="font-size:18px">' + t('treino') + ' ' + Lt + '</b>' + (i === 0 ? ' <span class="tg" style="color:var(--ac);border-color:var(--ac)">' + t('tr_next') + '</span>' : '') + '<br><span class="sub sm">' + w.muscles.map(mLabel).join(', ') + '</span><br><span class="sub sm">' + w.ex.length + ' ' + t('tr_ex') + ' · ~' + w.min + ' ' + t('min') + '</span></span><span class="sub">›</span></button>';
@@ -1340,6 +1356,7 @@ function viewTw() {
 function viewTplan() {
   var p = D.profile, tp = ui.tp, mus = Object.keys(p.muscles || {}).filter(function (k) { return p.muscles[k]; }).map(function (k) { return mLabel(k) + (p.muscles[k] === 2 ? ' ★' : ''); }).join(', ');
   var h = '<h2>' + t('tr_create') + '</h2><div class="card col"><span class="sub">' + t('tr_level') + '</span>' + chips([[1, t('lv1')], [2, t('lv2')], [3, t('lv3')]], tp.level, 'tLevel') + '</div>' +
+    '<div class="card col"><span class="sub">' + t('tr_phase') + '</span>' + chips([['hyp', t('ph_hyp')], ['str', t('ph_str')]], tp.phase, 'tPhase') + '</div>' +
     '<div class="card col"><span class="sub">' + t('tr_restr') + '</span><span class="sm sub">' + t('tr_restr_h') + '</span><div class="chips">' + ['lombar', 'ombro', 'joelho'].map(function (k) { return '<button class="chip ' + (tp.restr[k] ? 'on' : '') + '" onclick="PA.tRestr(\'' + k + '\')">' + t('r_' + k) + '</button>'; }).join('') + '</div></div>' +
     '<div class="card col"><span class="sub">' + t('tr_sum') + '</span><span>' + p.split + ' · ' + p.duration + ' ' + t('min') + '</span><span class="sm sub">' + esc(mus) + '</span><span class="sm sub">' + t('tr_my_gym') + ': ' + gyCount() + ' ' + t('gy_cnt') + '</span></div>' +
     '<div style="flex:1"></div><button class="btn" onclick="PA.tGen()">' + t('tr_gen') + '</button>';
@@ -1774,12 +1791,13 @@ var PA = window.PA = {
    }
    save(); render();
  },
- tpOpen: function () { var tr = D.train; ui.tp = { level:tr.level || 2, restr:JSON.parse(JSON.stringify(tr.restr || {})) }; ui.screen = 'tplan'; render(); window.scrollTo(0, 0); },
+ tpOpen: function () { var tr = D.train; ui.tp = { phase:tr.plan ? (tr.plan.phase === 'hyp' ? 'str' : 'hyp') : 'hyp', level:tr.level || 2, restr:JSON.parse(JSON.stringify(tr.restr || {})) }; ui.screen = 'tplan'; render(); window.scrollTo(0, 0); },
+ tPhase: function (x) { ui.tp.phase = x; render(); },
  tLevel: function (x) { ui.tp.level = +x; render(); },
  tRestr: function (k) { ui.tp.restr[k] = !ui.tp.restr[k]; render(); },
  tGen: function () {
    var tr = D.train, p = D.profile, tp = ui.tp; if (tr.plan && !confirm(t('tr_confirm_regen'))) return;
-   var phase = tr.plan ? (tr.plan.phase === 'hyp' ? 'str' : 'hyp') : 'hyp';
+   var phase = tp.phase || 'hyp';
    var pl = TR.gen({ split:p.split, dur:p.duration, muscles:p.muscles, level:tp.level, restr:tp.restr, eq:tr.eq, phase:phase, created:today() });
    if (!pl.order.length) { toast(t('tr_empty')); render(); return; }
    tr.level = tp.level; tr.restr = tp.restr; tr.plan = pl; save(); ui.screen = null; ui.tab = 'treino'; render(); window.scrollTo(0, 0);
