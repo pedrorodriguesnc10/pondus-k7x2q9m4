@@ -175,7 +175,7 @@ body.kb .tabbar{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.1';
+<script>self.APP_VERSION = '0.5.2';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -326,7 +326,7 @@ pt: {
  n_ph:'Adicionar alimento (ex.: 2 ovos)', reg:'Cadastrados', mkgrp:'Criar grupo', didyou:'Quis dizer', no_log:'Sem registros', over:'Acima do limite', running:'Em andamento',
  maint_est:'Manutenção est.', pend:'pendente', name:'Nome', time:'Hora', qty:'Quantidade', dqty:'Quantidade padrão', per:'Valores por', extra:'Ajuste extra (pode ser negativo)',
  upd_reg:'Atualizar o cadastro', del:'Excluir', edit:'Editar', grp_name:'Nome do grupo', add_item:'Adicionar item (ex.: 100g arroz)', items:'itens', no_items:'Nenhum item ainda', total:'Total',
- saved_note:'Mudanças aqui valem só para entradas futuras.', no_saved:'Nada cadastrado ainda', deleted:'Excluído', web_btn:'Buscar na web', web_title:'Buscar na web', web_loading:'Buscando…', web_none:'Nada encontrado. Tente outro nome ou cadastre manualmente.', web_err:'Não foi possível buscar agora (sem internet ou serviço fora do ar).', web_src:'Fonte: Open Food Facts (dados colaborativos; confira antes de salvar).', web_hint:'Toque num resultado para conferir e editar antes de cadastrar.', web_manual:'Cadastrar manualmente', w_pend:'Peso pendente',  del_q:'Excluir este item?', back2:'Voltar',  dup:'Duplicar', dupd:'Duplicado',  man_leg:'Roxo: itens criados por você',  undo:'Desfazer', lk_win:'Disponível na janela de atualização (dia 1 e 15 de cada mês).', lk_plan:'Disponível ao iniciar um novo plano de treino.', lk_fix:'Corrigir dados do cadastro', lk_fix_q:'Liberar a edição dos dados do cadastro por hoje?', lk_note:'Bloqueado fora da janela de edição', u_cup:'xícara', u_tbsp:'col. sopa', u_tsp:'col. chá', upd_sw:'Atualizar cadastro', today:'Hoje', locked:'Dia travado: só dá para editar hoje e os 7 dias anteriores', edited:'editado', edited_note:'valores diferentes do cadastro', restore:'Restaurar valores do cadastro', new_food:'Novo alimento ou bebida', search:'Buscar', tap_add:'Toque para adicionar a', added:'Adicionado', need_name:'Informe o nome', unit:'Unidade'
+ saved_note:'Mudanças aqui valem só para entradas futuras.', no_saved:'Nada cadastrado ainda', deleted:'Excluído', web_btn:'Buscar na web', ai_btn:'Estimar com IA', ai_hint:'Estimativa feita por IA: confira os valores antes de salvar.', ai_loading:'Estimando…', ai_err:'A IA não respondeu agora. Tente de novo ou cadastre manualmente.', ai_limit:'Limite diário de estimativas da IA atingido. Tente amanhã ou cadastre manualmente.', ai_done:'Estimativa da IA: confira os valores', chk_upd:'Buscar atualização', chk_busy:'Verificando…', chk_ok:'Você está na versão mais recente', chk_new:'Atualização encontrada', chk_fail:'Não foi possível verificar agora', web_title:'Buscar na web', web_loading:'Buscando…', web_none:'Nada encontrado. Tente outro nome ou cadastre manualmente.', web_err:'Não foi possível buscar agora (sem internet ou serviço fora do ar).', web_src:'Fonte: Open Food Facts (dados colaborativos; confira antes de salvar).', web_hint:'Toque num resultado para conferir e editar antes de cadastrar.', web_manual:'Cadastrar manualmente', w_pend:'Peso pendente',  del_q:'Excluir este item?', back2:'Voltar',  dup:'Duplicar', dupd:'Duplicado',  man_leg:'Roxo: itens criados por você',  undo:'Desfazer', lk_win:'Disponível na janela de atualização (dia 1 e 15 de cada mês).', lk_plan:'Disponível ao iniciar um novo plano de treino.', lk_fix:'Corrigir dados do cadastro', lk_fix_q:'Liberar a edição dos dados do cadastro por hoje?', lk_note:'Bloqueado fora da janela de edição', u_cup:'xícara', u_tbsp:'col. sopa', u_tsp:'col. chá', upd_sw:'Atualizar cadastro', today:'Hoje', locked:'Dia travado: só dá para editar hoje e os 7 dias anteriores', edited:'editado', edited_note:'valores diferentes do cadastro', restore:'Restaurar valores do cadastro', new_food:'Novo alimento ou bebida', search:'Buscar', tap_add:'Toque para adicionar a', added:'Adicionado', need_name:'Informe o nome', unit:'Unidade'
 },
 en: {
  app:'PondusApp', hoje:'Today', nutri:'Nutrition', treino:'Workout', rel:'Reports', cfg:'Settings',
@@ -362,7 +362,7 @@ en: {
  n_ph:'Add food (e.g. 2 eggs)', reg:'Saved items', mkgrp:'Create group', didyou:'Did you mean', no_log:'No entries', over:'Over the limit', running:'In progress',
  maint_est:'Est. maintenance', pend:'pending', name:'Name', time:'Time', qty:'Quantity', dqty:'Default quantity', per:'Values per', extra:'Extra adjustment (can be negative)',
  upd_reg:'Update saved item', del:'Delete', edit:'Edit', grp_name:'Group name', add_item:'Add item (e.g. 100g rice)', items:'items', no_items:'No items yet', total:'Total',
- saved_note:'Changes here only affect future entries.', no_saved:'Nothing saved yet', deleted:'Deleted', web_btn:'Search the web', web_title:'Search the web', web_loading:'Searching…', web_none:'Nothing found. Try another name or add it manually.', web_err:'Could not search right now (offline or service unavailable).', web_src:'Source: Open Food Facts (crowd-sourced data; double-check before saving).', web_hint:'Tap a result to review and edit before saving.', web_manual:'Add manually', w_pend:'Weight pending',  del_q:'Delete this item?', back2:'Back',  dup:'Duplicate', dupd:'Duplicated',  man_leg:'Purple: items you created',  undo:'Undo', lk_win:'Available during the update window (day 1 and 15 of each month).', lk_plan:'Available when starting a new training plan.', lk_fix:'Fix registration data', lk_fix_q:'Unlock registration data for editing today?', lk_note:'Locked outside the edit window', u_cup:'cup', u_tbsp:'tbsp', u_tsp:'tsp', upd_sw:'Update saved item', today:'Today', locked:'Day locked: only today and the previous 7 days can be edited', edited:'edited', edited_note:'values differ from saved item', restore:'Restore saved values', new_food:'New food or drink', search:'Search', tap_add:'Tap to add to', added:'Added', need_name:'Enter a name', unit:'Unit'
+ saved_note:'Changes here only affect future entries.', no_saved:'Nothing saved yet', deleted:'Deleted', web_btn:'Search the web', ai_btn:'Estimate with AI', ai_hint:'AI estimate: check the values before saving.', ai_loading:'Estimating…', ai_err:'The AI did not answer right now. Try again or add it manually.', ai_limit:'Daily AI estimate limit reached. Try tomorrow or add it manually.', ai_done:'AI estimate: check the values', chk_upd:'Check for updates', chk_busy:'Checking…', chk_ok:'You are on the latest version', chk_new:'Update found', chk_fail:'Could not check right now', web_title:'Search the web', web_loading:'Searching…', web_none:'Nothing found. Try another name or add it manually.', web_err:'Could not search right now (offline or service unavailable).', web_src:'Source: Open Food Facts (crowd-sourced data; double-check before saving).', web_hint:'Tap a result to review and edit before saving.', web_manual:'Add manually', w_pend:'Weight pending',  del_q:'Delete this item?', back2:'Back',  dup:'Duplicate', dupd:'Duplicated',  man_leg:'Purple: items you created',  undo:'Undo', lk_win:'Available during the update window (day 1 and 15 of each month).', lk_plan:'Available when starting a new training plan.', lk_fix:'Fix registration data', lk_fix_q:'Unlock registration data for editing today?', lk_note:'Locked outside the edit window', u_cup:'cup', u_tbsp:'tbsp', u_tsp:'tsp', upd_sw:'Update saved item', today:'Today', locked:'Day locked: only today and the previous 7 days can be edited', edited:'edited', edited_note:'values differ from saved item', restore:'Restore saved values', new_food:'New food or drink', search:'Search', tap_add:'Tap to add to', added:'Added', need_name:'Enter a name', unit:'Unit'
 }};
 var MUS = {
  peito:['Peito','Chest'], costas:['Costas','Back'], ombros:['Ombros','Shoulders'], trapezio:['Trapézio','Traps'],
@@ -677,7 +677,7 @@ function viewCfg() {
   h += '<h3>' + t('backup') + '</h3><div class="card list"><div class="item"><span>' + t('lastbk') + '</span><span class="sub">' + (D.lastBackup ? fmtDate(iso(new Date(D.lastBackup)), { day:'numeric', month:'short', year:'numeric' }) : t('never')) + '</span></div>' +
     '<div class="item"><button class="btn sec" onclick="PA.exportData()">' + t('export') + '</button></div><div class="item"><button class="btn sec" onclick="document.getElementById(\'imp\').click()">' + t('import') + '</button><input id="imp" type="file" accept="application/json,.json" style="display:none" onchange="PA.importData(this)"></div></div>';
   h += '<h3>' + t('adv') + '</h3><div class="card"><span class="sub">' + t('adv_s') + '</span></div>';
-  h += '<div class="card list"><div class="item"><span>' + t('version') + '</span><b>' + VER + '</b></div>' + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
+  h += '<div class="card list"><div class="item"><span>' + t('version') + '</span><b>' + VER + '</b></div><div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
   h += '<button class="btn ghost" style="color:var(--no)" onclick="PA.resetAll()">' + t('reset') + '</button>';
   return h;
 }
@@ -725,6 +725,7 @@ function viewTmus() {
 }
 
 /* ================= Nutrição ================= */
+var AI_URL = 'https://cloudfl.pedro-rodrigues0.workers.dev', AI_MAX = 15;
 var NF = null;
 function nrm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function foods() {
@@ -949,7 +950,7 @@ function viewWeb() {
   else if (w.err) h += '<div class="sub" style="text-align:center;padding:24px">' + t('web_err') + '<br><span class="sm">' + esc(w.detail || '') + '</span></div>';
   else if (!w.res.length) h += '<div class="sub" style="text-align:center;padding:24px">' + t('web_none') + '</div>';
   else w.res.forEach(function (r, i) { h += '<button class="item" style="text-align:left;display:block;width:100%;flex:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px" onclick="PA.webPick(' + i + ')"><b>' + esc(r.name) + '</b><br><span class="sub sm">100 g · ' + r.k + ' ' + t('kcal') + ' · P ' + r.p + ' · C ' + r.c + ' · G ' + r.g + '</span></button>'; });
-  return h + '</div><div class="sub sm" style="margin:2px 4px">' + t('web_src') + '</div><div class="foot"><button class="btn sec" onclick="PA.webManual()">' + t('web_manual') + '</button></div>';
+  return h + '</div><div class="sub sm" style="margin:2px 4px">' + t('web_src') + '</div>' + (ui.aiMsg ? '<div class="sub sm" style="margin:2px 4px;text-align:center">' + esc(ui.aiMsg) + '</div>' : '') + '<div class="foot"><button class="btn sec" onclick="PA.aiAsk()">' + (ui.aiBusy ? t('ai_loading') : '✨ ' + t('ai_btn')) + '</button><button class="btn sec" onclick="PA.webManual()">' + t('web_manual') + '</button></div>';
 }
 function viewSaved() {
   return '<div class="row" style="margin:0 2px"><b style="font-size:22px">' + t('reg') + '</b></div><button class="btn sec" onclick="PA.savNew()">+ ' + t('new_food') + '</button>' +
@@ -1169,6 +1170,30 @@ Object.assign(PA, {
    var it = { name:r.name, u:'g', q:q, k:r.k / 100, p:r.p / 100, c:r.c / 100, g:r.g / 100, adj:null };
    if (pq.n != null && ['g', 'kg', 'oz', 'lb'].indexOf(pq.unit) >= 0 && pq.unit !== 'g') it.du = pq.unit;
    ui.ed = { kind:'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:'web', it:it }; ui.screen = 'ned'; render();
+ },
+ aiAsk: function () {
+   var w = ui.web; if (!w || ui.aiBusy) return; var d = today(), u = D.settings.aiUse; if (!u || u.d !== d) u = D.settings.aiUse = { d:d, n:0 };
+   if (u.n >= AI_MAX) { ui.aiMsg = t('ai_limit'); render(); return; }
+   if (typeof fetch !== 'function') { ui.aiMsg = t('ai_err'); render(); return; }
+   ui.aiBusy = true; ui.aiMsg = ''; render();
+   var ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+   fetch(AI_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ q:w.q }), signal:ctl ? ctl.signal : undefined }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
+     clearTimeout(to); ui.aiBusy = false; if (!j || typeof j.kcal !== 'number') throw new Error('bad'); u.n++; save();
+     var pq = w.pq || {}, per = j.un === 'un' ? 1 : 0.01, bu = j.un === 'ml' ? 'ml' : j.un === 'un' ? 'un' : 'g';
+     var q = bu === 'un' ? (pq.n || 1) : 100; if (bu !== 'un' && pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu) q = Math.round(toBase(pq.n, pq.unit) * 10) / 10;
+     var it = { name:w.q, u:bu, q:q, k:j.kcal * per, p:j.p * per, c:j.c * per, g:j.g * per, adj:null };
+     if (pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu && pq.unit !== bu) it.du = pq.unit;
+     ui.ed = { kind:'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:'web', it:it }; ui.screen = 'ned'; ui.toast = t('ai_done'); render();
+   }).catch(function () { clearTimeout(to); ui.aiBusy = false; ui.aiMsg = t('ai_err'); if (ui.screen === 'web') render(); });
+ },
+ chkUpd: function () {
+   if (ui.chk === 'busy') return; ui.chk = 'busy'; render();
+   var end = function (r) { ui.chk = r; if (r === 'new') ui.update = true; try { softRender(); } catch (e) {} render(); };
+   try { if (window.__reg) window.__reg.update(); } catch (e) {}
+   if (typeof fetch !== 'function') return end('fail');
+   fetch('version.js?_=' + Date.now(), { cache:'no-store' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.text(); }).then(function (tx) {
+     var m = tx.match(/APP_VERSION\s*=\s*'([^']+)'/); end(m && m[1] !== VER ? 'new' : 'ok');
+   }).catch(function () { end('fail'); });
  },
  webManual: function () { var w = ui.web; newItemEditor(w ? w.q : '', w ? w.pq : null, null); },
  dbAdd: function (id) {
