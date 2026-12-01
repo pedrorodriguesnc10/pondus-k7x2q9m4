@@ -199,23 +199,15 @@ main.fx.tb{padding-bottom:calc(var(--tbh) + 4px)}
 .toast{bottom:calc(var(--tbh) + 12px)}
 body.kb main,body.kb main.fx{padding-bottom:12px}
 
-/* layout experiments (hidden under Versão) */
-html.lay-A,html.lay-A body{height:100lvh}
-html.lay-A #app,html.lay-A body.kb #app{top:0;bottom:auto;height:100lvh}
-html.lay-A body.kb #app{height:var(--vvh)}
-html.lay-B,html.lay-B body{height:100vh}
-html.lay-B #app{top:0;bottom:auto;height:100vh}
-html.lay-B body.kb #app{height:var(--vvh)}
-html.lay-C,html.lay-C body{height:-webkit-fill-available}
-html.lay-C #app{top:0;height:auto;bottom:calc(-1*env(safe-area-inset-top))}
-html.lay-D,html.lay-D body{height:100%}
-html.lay-D #app{top:0;bottom:0;height:auto}
+/* iPhone: altura cheia (100lvh) */
+html,body{height:100lvh}
+#app{top:0;bottom:auto;height:100lvh}
+body.kb #app{height:var(--vvh)}
 </style>
-<script>(function(){try{var l=localStorage.getItem('pafit.lay');if(l){document.documentElement.classList.add('lay-'+l);if(l==='D'){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1'}}}catch(e){}})()</script>
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.18';
+<script>self.APP_VERSION = '0.5.19';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -417,7 +409,7 @@ var XS = [8,10,12,15,20];
 var KEY = 'pafit.v1', mem = null;
 function defaults() {
   var l = 'pt';
-  try { l = (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'; } catch (e) {}
+  try { l = 'pt'; } catch (e) {}
   return { v:1, profile:null, settings:{ theme:'auto', hour12:false, lang:l }, weights:[], entries:{}, lastBackup:null, createdAt:Date.now() };
 }
 function load() {
@@ -728,7 +720,7 @@ function viewCfg() {
   h += '<h3>' + t('backup') + '</h3><div class="card list"><div class="item"><span>' + t('lastbk') + '</span><span class="sub">' + (D.lastBackup ? fmtDate(iso(new Date(D.lastBackup)), { day:'numeric', month:'short', year:'numeric' }) : t('never')) + '</span></div>' +
     '<div class="item"><button class="btn sec" onclick="PA.exportData()">' + t('export') + '</button></div><div class="item"><button class="btn sec" onclick="document.getElementById(\'imp\').click()">' + t('import') + '</button><input id="imp" type="file" accept="application/json,.json" style="display:none" onchange="PA.importData(this)"></div></div>';
   h += '<h3>' + t('adv') + '</h3><div class="card"><span class="sub">' + t('adv_s') + '</span></div>';
-  h += '<div class="card list"><div class="item" onclick="PA.dg()"><span>' + t('version') + '</span><b>' + VER + '</b></div>' + (ui.dg ? '<div class="item"><span class="sub sm">' + esc(diag()) + '</span></div>' + layBtns() : '') + '<div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
+  h += '<div class="card list"><div class="item" onclick="PA.dg()"><span>' + t('version') + '</span><b>' + VER + '</b></div>' + (ui.dg ? '<div class="item"><span class="sub sm">' + esc(diag()) + '</span></div>' : '') + '<div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
   h += '<button class="btn ghost" style="color:var(--no)" onclick="PA.resetAll()">' + t('reset') + '</button>';
   return h;
 }
@@ -1058,7 +1050,6 @@ function viewEd() {
 }
 function dupSaved(nm) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return !x.grp && nrm(x.name) === n; })[0]; }
 function lvh() { try { var m = document.createElement('div'); m.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;height:100lvh'; document.body.appendChild(m); var r = m.offsetHeight; document.body.removeChild(m); return r; } catch (e) { return '-'; } }
-function layBtns() { var c = ''; try { c = localStorage.getItem('pafit.lay') || ''; } catch (e) {} return '<div class="item" style="flex-wrap:wrap;gap:6px"><span class="sub sm" style="width:100%">Layout iPhone</span>' + ['', 'A', 'B', 'C', 'D'].map(function (x) { return '<button class="btn ' + (c === x ? '' : 'sec') + '" style="width:auto;padding:8px 14px" onclick="PA.lay(\'' + x + '\')">' + (x || 'Atual') + '</button>'; }).join('') + '</div>'; }
 function diag() {
   try {
     var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(pr);
@@ -1298,7 +1289,6 @@ webOpen: function () {
      ui.toast = t('ai_done') + ' [s' + (j.ver || 1) + (j.peso ? ', ' + j.peso + ' g/un' : '') + ']'; webApply(it, 'ia');
    }).catch(function (e) { clearTimeout(to); ui.aiBusy = false; ui.aiMsg = t('ai_err') + ' [' + ((e && e.name === 'AbortError') ? 'timeout' : String((e && e.message) || 'erro').slice(0, 150)) + ']'; if (ui.screen === 'web') render(); });
  },
- lay: function (x) { try { localStorage.setItem('pafit.lay', x); } catch (e) {} location.reload(); },
  dg: function () { ui.dg = !ui.dg; render(); },
  chkUpd: function () {
    if (ui.chk === 'busy') return; ui.chk = 'busy'; render();
