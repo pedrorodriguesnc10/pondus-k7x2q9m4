@@ -175,7 +175,7 @@ body.kb .tabbar{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.4';
+<script>self.APP_VERSION = '0.5.6';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1007,7 +1007,7 @@ var PA = window.PA = {
  setTheme: function (x) { D.settings.theme = x; save(); render(); },
  setHour: function (x) { D.settings.hour12 = x === '12'; save(); render(); },
  setLoad: function (x) { D.profile.units.load = x; save(); render(); },
- reload: function () { try { navigator.serviceWorker.getRegistration().then(function (r) { if (r && r.waiting) r.waiting.postMessage('skipWaiting'); else location.reload(); }); } catch (e) { location.reload(); } },
+ reload: function () { keepNav(); try { navigator.serviceWorker.getRegistration().then(function (r) { if (r && r.waiting) r.waiting.postMessage('skipWaiting'); else location.reload(); }); } catch (e) { location.reload(); } },
  /* onboarding */
  obGo: function (s) { if (ui.obStep === 1) readStep1(); ui.obStep = s; render(); window.scrollTo(0, 0); },
  obSex: function (x) { readStep1(); ui.ob.sex = x; render(); },
@@ -1183,7 +1183,7 @@ Object.assign(PA, {
      var q = bu === 'un' ? (pq.n || 1) : 100; if (bu !== 'un' && pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu) q = Math.round(toBase(pq.n, pq.unit) * 10) / 10;
      var it = { name:w.q, u:bu, q:q, k:K * per, p:P * per, c:C * per, g:G * per, adj:null };
      if (pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu && pq.unit !== bu) it.du = pq.unit;
-     ui.ed = { kind:'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:'web', it:it }; ui.screen = 'ned'; ui.toast = t('ai_done'); render();
+     ui.ed = { kind:'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:'web', it:it }; ui.screen = 'ned'; ui.toast = t('ai_done') + ' [s' + (j.ver || 1) + (j.peso ? ', ' + j.peso + ' g/un' : '') + ']'; render();
    }).catch(function (e) { clearTimeout(to); ui.aiBusy = false; ui.aiMsg = t('ai_err') + ' [' + ((e && e.name === 'AbortError') ? 'timeout' : String((e && e.message) || 'erro').slice(0, 150)) + ']'; if (ui.screen === 'web') render(); });
  },
  chkUpd: function () {
@@ -1417,7 +1417,12 @@ document.addEventListener('touchend', function (e) { if (!sx0 || !ui.screen) ret
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { dayTick(); softRender(); try { if (window.__reg) window.__reg.update(); } catch (e) {} } });
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 (function () { var vv = window.visualViewport; if (!vv) return; function f() { document.documentElement.style.setProperty('--vvh', vv.height + 'px'); document.body.classList.toggle('kb', window.innerHeight - vv.height > 120); if (window.scrollY) window.scrollTo(0, 0); } vv.addEventListener('resize', f); vv.addEventListener('scroll', function () { if (document.body.classList.contains('kb')) window.scrollTo(0, 0); }); f(); })();
+function keepNav() { try { sessionStorage.setItem('pafit.nav', JSON.stringify({ t:Date.now(), tab:ui.tab, nd:ui.nd || null, sc:['cfg', 'pdata', 'goal', 'tmus', 'sav', 'weight'].indexOf(ui.screen) >= 0 ? ui.screen : null })); } catch (e) {} }
 render();
+try {
+  var nv = sessionStorage.getItem('pafit.nav'); sessionStorage.removeItem('pafit.nav');
+  if (nv && D.profile) { nv = JSON.parse(nv); if (nv && Date.now() - nv.t < 120000) { if (['hoje', 'nutri', 'treino', 'rel'].indexOf(nv.tab) >= 0 || nv.tab) ui.tab = nv.tab; if (nv.nd) ui.nd = nv.nd; ui.screen = nv.sc || null; render(); } }
+} catch (e) {}
 try {
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
     navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).then(function (reg) {
@@ -1427,7 +1432,7 @@ try {
       reg.addEventListener('updatefound', function () { if (reg.installing) watch(reg.installing); });
       setInterval(function () { reg.update(); }, 3600 * 1000); window.__reg = reg;
     }).catch(function () {});
-    var rl = false, had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', function () { if (!had || rl) return; var ae = document.activeElement; if (ui.screen || (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) { ui.update = true; try { softRender(); } catch (e) {} return; } rl = true; location.reload(); });
+    var rl = false, had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', function () { if (!had || rl) return; var ae = document.activeElement; if (ui.screen || (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) { ui.update = true; try { softRender(); } catch (e) {} return; } rl = true; keepNav(); location.reload(); });
   }
 } catch (e) {}
 })();
