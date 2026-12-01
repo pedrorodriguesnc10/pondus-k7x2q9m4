@@ -150,7 +150,7 @@ label.f.hi{color:var(--pu)}
 .lk{padding:6px 2px}
 
 .hint{font-size:11.5px;color:var(--sub);line-height:1.3;margin-top:1px}
-.foot .btn{white-space:nowrap}
+.foot .btn{white-space:nowrap;flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px;overflow:hidden;text-overflow:ellipsis}
 
 .sugbox.up{top:auto;bottom:62px}
 .mn{color:var(--pu);font-weight:700}
@@ -159,7 +159,7 @@ label.f.hi{color:var(--pu)}
 .dls{position:absolute;right:0;top:0;bottom:0;width:176px;display:flex}
 .dls .dl{position:static;width:88px;flex:none}
 .dp{width:88px;flex:none;background:var(--ac);color:var(--onac);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
-button.gi{background:none;border:0;color:inherit;width:100%;padding:4px 0;justify-content:space-between;align-items:center}
+button.gi{flex:none;background:none;border:0;color:inherit;width:100%;padding:4px 0;justify-content:space-between;align-items:center}
 
 .dp{position:absolute;left:0;right:auto;top:0;bottom:0;width:88px}
 .dls{display:none}
@@ -174,11 +174,13 @@ body.kb .tabbar{display:none}
 .tg{font-size:10px;font-weight:600;color:var(--pu);border:1px solid var(--pu);border-radius:6px;padding:0 4px;margin-left:6px;vertical-align:2px}
 .aiic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 .btn[disabled]{pointer-events:none}
+
+.scr.col{justify-content:flex-start;align-content:flex-start}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.7';
+<script>self.APP_VERSION = '0.5.10';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -329,7 +331,7 @@ pt: {
  n_ph:'Adicionar alimento (ex.: 2 ovos)', reg:'Cadastrados', mkgrp:'Criar grupo', didyou:'Quis dizer', no_log:'Sem registros', over:'Acima do limite', running:'Em andamento',
  maint_est:'Manutenção est.', pend:'pendente', name:'Nome', time:'Hora', qty:'Quantidade', dqty:'Quantidade padrão', per:'Valores por', extra:'Ajuste extra (pode ser negativo)',
  upd_reg:'Atualizar o cadastro', del:'Excluir', edit:'Editar', grp_name:'Nome do grupo', add_item:'Adicionar item (ex.: 100g arroz)', items:'itens', no_items:'Nenhum item ainda', total:'Total',
- saved_note:'Mudanças aqui valem só para entradas futuras.', no_saved:'Nada cadastrado ainda', deleted:'Excluído', web_btn:'Buscar na web', ai_left:'estimativas de IA restantes hoje', offline:'Sem internet no momento', fill_btn:'Preencher pela web/IA', fill_q:'Substituir os valores digitados pelos da busca?', exists:'Já existe na lista', need3:'Digite ao menos 3 letras no nome', ai_btn:'Estimar com IA', ai_hint:'Estimativa feita por IA: confira os valores antes de salvar.', ai_loading:'Estimando…', ai_err:'A IA não respondeu agora. Tente de novo ou cadastre manualmente.', ai_limit:'Limite diário de estimativas da IA atingido. Tente amanhã ou cadastre manualmente.', ai_done:'Estimativa da IA: confira os valores', chk_upd:'Buscar atualização', chk_busy:'Verificando…', chk_ok:'Você está na versão mais recente', chk_new:'Atualização encontrada', chk_fail:'Não foi possível verificar agora', web_title:'Buscar na web', web_loading:'Buscando…', web_none:'Nada encontrado. Tente outro nome ou cadastre manualmente.', web_err:'Não foi possível buscar agora (sem internet ou serviço fora do ar).', web_src:'Fontes: Open Food Facts e USDA (colaborativo/oficial). Confira os valores antes de salvar. O nome digitado é enviado para a busca.', web_hint:'Toque num resultado para conferir e editar antes de cadastrar.', web_manual:'Cadastrar manualmente', w_pend:'Peso pendente',  del_q:'Excluir este item?', back2:'Voltar',  dup:'Duplicar', dupd:'Duplicado',  man_leg:'Roxo: itens criados por você',  undo:'Desfazer', lk_win:'Disponível na janela de atualização (dia 1 e 15 de cada mês).', lk_plan:'Disponível ao iniciar um novo plano de treino.', lk_fix:'Corrigir dados do cadastro', lk_fix_q:'Liberar a edição dos dados do cadastro por hoje?', lk_note:'Bloqueado fora da janela de edição', u_cup:'xícara', u_tbsp:'col. sopa', u_tsp:'col. chá', upd_sw:'Atualizar cadastro', today:'Hoje', locked:'Dia travado: só dá para editar hoje e os 7 dias anteriores', edited:'editado', edited_note:'valores diferentes do cadastro', restore:'Restaurar valores do cadastro', new_food:'Novo alimento ou bebida', search:'Buscar', tap_add:'Toque para adicionar a', added:'Adicionado', need_name:'Informe o nome', unit:'Unidade'
+ saved_note:'Mudanças aqui valem só para entradas futuras.', no_saved:'Nada cadastrado ainda', deleted:'Excluído', web_btn:'Buscar na web', ai_left:'estimativas de IA restantes hoje', offline:'Sem internet no momento', fill_btn:'Preencher pela web/IA', fill_q:'Substituir os valores digitados pelos da busca?', exists:'Já existe na lista', need3:'Digite ao menos 3 letras no nome', ai_btn:'Estimar com IA', ai_hint:'Estimativa feita por IA: confira os valores antes de salvar.', ai_loading:'Estimando…', ai_err:'A IA não respondeu agora. Tente de novo ou cadastre manualmente.', ai_limit:'Limite diário de estimativas da IA atingido. Tente amanhã ou cadastre manualmente.', ai_done:'Estimativa da IA: confira os valores', chk_upd:'Buscar atualização', chk_busy:'Verificando…', chk_ok:'Você está na versão mais recente', chk_new:'Atualização encontrada', chk_fail:'Não foi possível verificar agora', web_title:'Buscar na web', web_loading:'Buscando…', web_none:'Nada encontrado. Tente outro nome ou cadastre manualmente.', web_err:'Não foi possível buscar agora (sem internet ou serviço fora do ar).', web_src:'Fontes: Open Food Facts e USDA (colaborativo/oficial). Confira os valores antes de salvar. O nome digitado é enviado para a busca.', web_hint:'Toque num resultado para conferir e editar antes de cadastrar.', web_manual:'Cadastrar', w_pend:'Peso pendente',  del_q:'Excluir este item?', back2:'Voltar',  dup:'Duplicar', dupd:'Duplicado',  man_leg:'Roxo: itens criados por você',  undo:'Desfazer', lk_win:'Disponível na janela de atualização (dia 1 e 15 de cada mês).', lk_plan:'Disponível ao iniciar um novo plano de treino.', lk_fix:'Corrigir dados do cadastro', lk_fix_q:'Liberar a edição dos dados do cadastro por hoje?', lk_note:'Bloqueado fora da janela de edição', u_cup:'xícara', u_tbsp:'col. sopa', u_tsp:'col. chá', upd_sw:'Atualizar cadastro', today:'Hoje', locked:'Dia travado: só dá para editar hoje e os 7 dias anteriores', edited:'editado', edited_note:'valores diferentes do cadastro', restore:'Restaurar valores do cadastro', new_food:'Novo alimento ou bebida', search:'Buscar', tap_add:'Toque para adicionar a', added:'Adicionado', need_name:'Informe o nome', unit:'Unidade'
 },
 en: {
  app:'PondusApp', hoje:'Today', nutri:'Nutrition', treino:'Workout', rel:'Reports', cfg:'Settings',
@@ -365,7 +367,7 @@ en: {
  n_ph:'Add food (e.g. 2 eggs)', reg:'Saved items', mkgrp:'Create group', didyou:'Did you mean', no_log:'No entries', over:'Over the limit', running:'In progress',
  maint_est:'Est. maintenance', pend:'pending', name:'Name', time:'Time', qty:'Quantity', dqty:'Default quantity', per:'Values per', extra:'Extra adjustment (can be negative)',
  upd_reg:'Update saved item', del:'Delete', edit:'Edit', grp_name:'Group name', add_item:'Add item (e.g. 100g rice)', items:'items', no_items:'No items yet', total:'Total',
- saved_note:'Changes here only affect future entries.', no_saved:'Nothing saved yet', deleted:'Deleted', web_btn:'Search the web', ai_left:'AI estimates left today', offline:'No internet right now', fill_btn:'Fill from web/AI', fill_q:'Replace the values you typed with the search values?', exists:'Already in the list', need3:'Type at least 3 letters in the name', ai_btn:'Estimate with AI', ai_hint:'AI estimate: check the values before saving.', ai_loading:'Estimating…', ai_err:'The AI did not answer right now. Try again or add it manually.', ai_limit:'Daily AI estimate limit reached. Try tomorrow or add it manually.', ai_done:'AI estimate: check the values', chk_upd:'Check for updates', chk_busy:'Checking…', chk_ok:'You are on the latest version', chk_new:'Update found', chk_fail:'Could not check right now', web_title:'Search the web', web_loading:'Searching…', web_none:'Nothing found. Try another name or add it manually.', web_err:'Could not search right now (offline or service unavailable).', web_src:'Sources: Open Food Facts and USDA. Double-check the values before saving. The typed name is sent to the search.', web_hint:'Tap a result to review and edit before saving.', web_manual:'Add manually', w_pend:'Weight pending',  del_q:'Delete this item?', back2:'Back',  dup:'Duplicate', dupd:'Duplicated',  man_leg:'Purple: items you created',  undo:'Undo', lk_win:'Available during the update window (day 1 and 15 of each month).', lk_plan:'Available when starting a new training plan.', lk_fix:'Fix registration data', lk_fix_q:'Unlock registration data for editing today?', lk_note:'Locked outside the edit window', u_cup:'cup', u_tbsp:'tbsp', u_tsp:'tsp', upd_sw:'Update saved item', today:'Today', locked:'Day locked: only today and the previous 7 days can be edited', edited:'edited', edited_note:'values differ from saved item', restore:'Restore saved values', new_food:'New food or drink', search:'Search', tap_add:'Tap to add to', added:'Added', need_name:'Enter a name', unit:'Unit'
+ saved_note:'Changes here only affect future entries.', no_saved:'Nothing saved yet', deleted:'Deleted', web_btn:'Search the web', ai_left:'AI estimates left today', offline:'No internet right now', fill_btn:'Fill from web/AI', fill_q:'Replace the values you typed with the search values?', exists:'Already in the list', need3:'Type at least 3 letters in the name', ai_btn:'Estimate with AI', ai_hint:'AI estimate: check the values before saving.', ai_loading:'Estimating…', ai_err:'The AI did not answer right now. Try again or add it manually.', ai_limit:'Daily AI estimate limit reached. Try tomorrow or add it manually.', ai_done:'AI estimate: check the values', chk_upd:'Check for updates', chk_busy:'Checking…', chk_ok:'You are on the latest version', chk_new:'Update found', chk_fail:'Could not check right now', web_title:'Search the web', web_loading:'Searching…', web_none:'Nothing found. Try another name or add it manually.', web_err:'Could not search right now (offline or service unavailable).', web_src:'Sources: Open Food Facts and USDA. Double-check the values before saving. The typed name is sent to the search.', web_hint:'Tap a result to review and edit before saving.', web_manual:'Add', w_pend:'Weight pending',  del_q:'Delete this item?', back2:'Back',  dup:'Duplicate', dupd:'Duplicated',  man_leg:'Purple: items you created',  undo:'Undo', lk_win:'Available during the update window (day 1 and 15 of each month).', lk_plan:'Available when starting a new training plan.', lk_fix:'Fix registration data', lk_fix_q:'Unlock registration data for editing today?', lk_note:'Locked outside the edit window', u_cup:'cup', u_tbsp:'tbsp', u_tsp:'tsp', upd_sw:'Update saved item', today:'Today', locked:'Day locked: only today and the previous 7 days can be edited', edited:'edited', edited_note:'values differ from saved item', restore:'Restore saved values', new_food:'New food or drink', search:'Search', tap_add:'Tap to add to', added:'Added', need_name:'Enter a name', unit:'Unit'
 }};
 var MUS = {
  peito:['Peito','Chest'], costas:['Costas','Back'], ombros:['Ombros','Shoulders'], trapezio:['Trapézio','Traps'],
@@ -944,7 +946,8 @@ function webApply(it, org) {
     if (!has || confirm(t('fill_q'))) { cur.u = it.u; cur.du = it.du; cur.dq = it.q; cur.q = it.q; cur.k = it.k; cur.p = it.p; cur.c = it.c; cur.g = it.g; cur.org = org; }
     cur.name = cap(cur.name || it.name); ui.web = null; ui.screen = 'ned'; render(); return;
   }
-  if (w.from === 'sav') { it.dq = it.q; ui.ed = { kind:'saved', idx:null, ret:'web', it:it }; }
+  if (w.from === 'grp') ui.ed = { kind:'gitem', idx:null, ret:'web', it:it };
+  else if (w.from === 'sav') { it.dq = it.q; ui.ed = { kind:'saved', idx:null, ret:'web', it:it }; }
   else ui.ed = { kind:'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:'web', it:it };
   ui.screen = 'ned'; render();
 }
@@ -1012,6 +1015,8 @@ function viewEd() {
   h += '</div><div style="flex:1"></div><div class="foot"><button class="btn" onclick="PA.edSave()">' + t('save') + '</button><button class="btn sec" style="width:auto" onclick="PA.close()">' + t('back2') + '</button></div>';
   return h;
 }
+function dupSaved(nm) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return !x.grp && nrm(x.name) === n; })[0]; }
+function gKeep() { var l = document.querySelector('.scr.card.col'), i = $('g_in'); if (l) l.scrollTop = l.scrollHeight; if (i) { try { i.focus({ preventScroll:true }); } catch (e) { i.focus(); } } }
 function viewGrp() {
   var g = ui.gr, h = '<div class="row" style="margin:0 2px"><b style="font-size:22px">' + t('mkgrp') + '</b>' + (g.mode !== 'new' ? '<button class="ib" style="color:var(--no)" aria-label="' + t('del') + '" onclick="PA.gDel()">' + ico('trash') + '</button>' : '') + '</div><div class="card" style="padding:12px"><div class="' + (g.mode === 'edit' ? 'two' : '') + '"><label class="f c">' + t('grp_name') + '<input id="g_name" type="text" value="' + esc(g.name) + '"></label>' +
     (g.mode === 'edit' ? '<label class="f c">' + t('time') + '<input id="g_time" type="time" value="' + esc(g.time) + '"></label>' : '') + '</div></div>';
@@ -1022,8 +1027,8 @@ function viewGrp() {
   h += '<div class="card row" style="gap:8px;padding:10px;position:relative"><div id="g_sug" class="sugbox up"></div><input id="g_in" type="text" autocomplete="off" placeholder="' + t('add_item') + '" oninput="PA.gSug()" onkeydown="if(event.key===\'Enter\')PA.gAdd()"><button class="btn" style="width:auto;padding:11px 16px" onclick="PA.gAdd()">+</button></div>';
   var tot = entryTot({ grp:1, items:g.items, adj:g.adj });
   h += '<div class="sub" style="margin:0 4px">' + t('total') + ': <b style="color:var(--tx)">' + Math.round(tot.k) + ' ' + t('kcal') + '</b> · P ' + Math.round(tot.p) + ' · C ' + Math.round(tot.c) + ' · G ' + Math.round(tot.g) + '</div><div class="foot"><button class="btn" onclick="PA.gSave()">' + t(g.mode === 'new' ? 'g_today' : 'save') + '</button>' +
-    (g.mode === 'new' ? '<button class="btn sec" style="width:auto" onclick="PA.gSave(1)">' + t('g_reg') + '</button>' : '') +
-    '<button class="btn sec" style="width:auto" onclick="PA.close()">' + t('back2') + '</button></div>';
+    (g.mode === 'new' ? '<button class="btn sec" onclick="PA.gSave(1)">' + t('g_reg') + '</button>' : '') +
+    '</div>';
   return h;
 }
 
@@ -1032,7 +1037,7 @@ function cycleMus(m, k) { m[k] = ((m[k] || 0) + 1) % 3; }
 var PA = window.PA = {
  tab: function (x) { ui.tab = x; render(); window.scrollTo(0, 0); },
  open: function (x) { ui.screen = x; ui.wt = null; ui.goalSel = null; render(); window.scrollTo(0, 0); },
- close: function () { var sc = ui.screen; if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
+ close: function () { var sc = ui.screen; if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
  setLang: function (l) { lang = l; D.settings.lang = l; save(); render(); },
  setTheme: function (x) { D.settings.theme = x; save(); render(); },
  setHour: function (x) { D.settings.hour12 = x === '12'; save(); render(); },
@@ -1183,11 +1188,18 @@ Object.assign(PA, {
    if (!txt.trim()) { box.innerHTML = ''; box.style.display = 'none'; return; }
    var pq = parseQ(txt); ui.gsugPq = pq; var h = '';
    catalog(pq.name).filter(function (x) { return !(x.t === 's' && x.r.grp); }).slice(0, 20).forEach(function (x) { ui.gsug.push({ t:x.t, r:x.r }); h += sugRow(x, ui.gsug.length - 1, 'gPick'); });
+   if (pq.name.trim().length >= 2) h += '<button class="sug webrow" onclick="PA.gWeb()"><span>' + ico('search') + ' ' + t('web_btn') + ': “' + esc(pq.name.trim()) + '”</span></button>';
    box.innerHTML = h; box.style.display = h ? 'flex' : 'none';
+ },
+ gWeb: function () {
+   var pq = parseQ(val('g_in')); if (pq.name.trim().length < 2) return;
+   if (navigator.onLine === false) { toast(t('offline')); render(); return; }
+   syncGr(); var tok = {}; ui.aiMsg = ''; ui.web = { q:pq.name.trim(), pq:pq, loading:true, err:false, res:[], tok:tok, from:'grp' }; ui.screen = 'web'; render();
+   webSearch(pq.name.trim(), tok);
  },
  gPick: function (i) {
    var x = ui.gsug[i]; if (!x) return; syncGr(); var pq = ui.gsugPq || { n:null };
-   ui.gr.items.push(x.t === 's' ? itemFromSaved(x.r, pq) : itemFromFood(x.r, pq)); render();
+   ui.gr.items.push(x.t === 's' ? itemFromSaved(x.r, pq) : itemFromFood(x.r, pq)); render(); gKeep();
  },
 webOpen: function () {
    var txt = val('n_in'), pq = parseQ(txt); if (!pq.name.trim()) return;
@@ -1224,7 +1236,7 @@ webOpen: function () {
    ui.aiBusy = true; ui.aiMsg = ''; render();
    var ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
    fetch(AI_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ q:w.q }), signal:ctl ? ctl.signal : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (j.erro || '') + ' ' + (j.detalhe || '')); return j; }); }).then(function (j) {
-     clearTimeout(to); ui.aiBusy = false; if (!j || typeof j.kcal !== 'number') throw new Error('resposta sem kcal'); u.n++; save();
+     clearTimeout(to); ui.aiBusy = false; if (ui.web !== w) return; if (!j || typeof j.kcal !== 'number') throw new Error('resposta sem kcal'); u.n++; save();
      var pq = w.pq || {}, uk = pq.n != null && UF[pq.unit] ? UF[pq.unit].b : null, by100 = typeof j.k100 === 'number' && (uk === 'g' || uk === 'ml'), K = by100 ? j.k100 : j.kcal, P = by100 ? j.p100 : j.p, C = by100 ? j.c100 : j.c, G = by100 ? j.g100 : j.g, un0 = by100 ? uk : j.un, per = un0 === 'un' ? 1 : 0.01, bu = un0 === 'ml' ? 'ml' : un0 === 'un' ? 'un' : 'g';
      var q = bu === 'un' ? (pq.n || 1) : 100; if (bu !== 'un' && pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu) q = Math.round(toBase(pq.n, pq.unit) * 10) / 10;
      var jn = String(j.nome || '').trim(), nm = jn && nrm(jn).split(' ')[0] === nrm(w.q).split(' ')[0] ? jn : w.q;
@@ -1244,7 +1256,8 @@ webOpen: function () {
  },
  webManual: function () {
    var w = ui.web; if (w && w.from === 'fill') { PA.close(); return; }
-   if (w && w.from === 'sav') { ui.ed = { kind:'saved', idx:null, ret:'sav', it:{ name:cap(w.q), u:'un', dq:1, q:1, k:0, p:0, c:0, g:0 } }; ui.screen = 'ned'; render(); return; }
+   if (w && w.from === 'grp') { var ex0 = dupSaved(w.q); if (ex0) { toast(t('exists') + ': ' + ex0.name); render(); return; } newItemEditor(w.q, w.pq, 'grp'); return; }
+   if (w && w.from === 'sav') { var ex1 = dupSaved(w.q); if (ex1) { toast(t('exists') + ': ' + ex1.name); render(); return; } ui.ed = { kind:'saved', idx:null, ret:'sav', it:{ name:cap(w.q), u:'un', dq:1, q:1, k:0, p:0, c:0, g:0 } }; ui.screen = 'ned'; render(); return; }
    newItemEditor(w ? w.q : '', w ? w.pq : null, null);
  },
  dbAdd: function (id) {
@@ -1312,11 +1325,12 @@ webOpen: function () {
      }
      save(); ui.screen = null;
    } else if (ed.kind === 'saved') {
+     if (ed.idx == null && dupSaved(it.name)) { toast(t('exists') + ': ' + it.name); render(); return; }
      if (ed.idx == null) { D.saved.push({ man:true, org:it.org, id:uid(), name:it.name, u:it.u, du:it.du, k:it.k, p:it.p, c:it.c, g:it.g, dq:it.dq || 1 }); }
      else { var sv = D.saved[ed.idx]; sv.man = true; if (it.org) sv.org = it.org; sv.name = it.name; sv.u = it.u; sv.du = it.du; sv.k = it.k; sv.p = it.p; sv.c = it.c; sv.g = it.g; sv.dq = it.dq; }
      save(); ui.screen = 'sav';
    } else if (ed.kind === 'gitem') {
-     if (ed.idx == null) { it.base = { k:it.k, p:it.p, c:it.c, g:it.g }; ui.gr.items.push(it); } else ui.gr.items[ed.idx] = it; ui.screen = 'grp';
+     if (ed.idx == null) { it.base = { k:it.k, p:it.p, c:it.c, g:it.g }; if (it.org) { var dx = dupSaved(it.name); it.sid = dx ? dx.id : register(it, true); } ui.gr.items.push(it); } else ui.gr.items[ed.idx] = it; ui.screen = 'grp';
    }
    toast(t('saved')); render();
  },
@@ -1346,7 +1360,7 @@ webOpen: function () {
    if (r.kind === 's' && !r.ref.grp) ui.gr.items.push(itemFromSaved(r.ref, r.pq));
    else if (r.kind === 'f') ui.gr.items.push(itemFromFood(r.ref, r.pq));
    else { newItemEditor(r.pq.name, r.pq, 'grp'); return; }
-   render();
+   render(); gKeep();
  },
  gItemEdit: function (i) { syncGr(); ui.ed = { kind:'gitem', idx:i, ret:'grp', it:copyIt(ui.gr.items[i]) }; ui.screen = 'ned'; render(); },
  gSave: function (only) {
