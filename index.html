@@ -185,11 +185,24 @@ body.kb .tabbar{display:none}
 .wt-big span{font-size:22px;color:var(--sub);font-weight:600}
 .wt-foot{display:flex;flex-direction:column;gap:8px;padding-top:6px;flex:none}
 .wt-foot .btn{flex:none}
+
+/* edge-to-edge (v0.5.17) */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--tbp:max(10px,calc(var(--sab) - 10px));--tbh:calc(66px + var(--tbp));--sb:max(8px,calc(var(--sab) - 6px));--glass:var(--card);--glass2:var(--bg)}
+@supports (color:color-mix(in srgb,red,blue)){:root{--glass:color-mix(in srgb,var(--card) 72%,transparent);--glass2:color-mix(in srgb,var(--bg) 78%,transparent)}}
+#app{padding-top:0}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(var(--sat) + 10px) 18px 12px;background:var(--glass2);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+main{padding-top:calc(var(--sat) + 70px);padding-bottom:calc(var(--tbh) + 16px)}
+main.fx{padding-bottom:calc(8px + var(--sb))}
+main.fx.tb{padding-bottom:calc(var(--tbh) + 4px)}
+.tabbar{padding:8px 14px var(--tbp);background:var(--glass);border-top:1px solid var(--bd);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.tab{height:48px;background:var(--card2)}
+.toast{bottom:calc(var(--tbh) + 12px)}
+body.kb main,body.kb main.fx{padding-bottom:12px}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.16';
+<script>self.APP_VERSION = '0.5.17';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
