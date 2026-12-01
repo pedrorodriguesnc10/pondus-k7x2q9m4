@@ -175,7 +175,7 @@ body.kb .tabbar{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.3';
+<script>self.APP_VERSION = '0.5.4';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1179,9 +1179,9 @@ Object.assign(PA, {
    var ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
    fetch(AI_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ q:w.q }), signal:ctl ? ctl.signal : undefined }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (j.erro || '') + ' ' + (j.detalhe || '')); return j; }); }).then(function (j) {
      clearTimeout(to); ui.aiBusy = false; if (!j || typeof j.kcal !== 'number') throw new Error('resposta sem kcal'); u.n++; save();
-     var pq = w.pq || {}, per = j.un === 'un' ? 1 : 0.01, bu = j.un === 'ml' ? 'ml' : j.un === 'un' ? 'un' : 'g';
+     var pq = w.pq || {}, uk = pq.n != null && UF[pq.unit] ? UF[pq.unit].b : null, by100 = typeof j.k100 === 'number' && (uk === 'g' || uk === 'ml'), K = by100 ? j.k100 : j.kcal, P = by100 ? j.p100 : j.p, C = by100 ? j.c100 : j.c, G = by100 ? j.g100 : j.g, un0 = by100 ? uk : j.un, per = un0 === 'un' ? 1 : 0.01, bu = un0 === 'ml' ? 'ml' : un0 === 'un' ? 'un' : 'g';
      var q = bu === 'un' ? (pq.n || 1) : 100; if (bu !== 'un' && pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu) q = Math.round(toBase(pq.n, pq.unit) * 10) / 10;
-     var it = { name:w.q, u:bu, q:q, k:j.kcal * per, p:j.p * per, c:j.c * per, g:j.g * per, adj:null };
+     var it = { name:w.q, u:bu, q:q, k:K * per, p:P * per, c:C * per, g:G * per, adj:null };
      if (pq.n != null && UF[pq.unit] && UF[pq.unit].b === bu && pq.unit !== bu) it.du = pq.unit;
      ui.ed = { kind:'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:'web', it:it }; ui.screen = 'ned'; ui.toast = t('ai_done'); render();
    }).catch(function (e) { clearTimeout(to); ui.aiBusy = false; ui.aiMsg = t('ai_err') + ' [' + ((e && e.name === 'AbortError') ? 'timeout' : String((e && e.message) || 'erro').slice(0, 150)) + ']'; if (ui.screen === 'web') render(); });
