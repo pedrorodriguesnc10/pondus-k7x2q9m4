@@ -207,7 +207,7 @@ body.kb #app{height:var(--vvh)}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.21';
+<script>self.APP_VERSION = '0.5.22';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -351,7 +351,7 @@ pt: {
  hfmt:'Formato da hora', units:'Unidades', loads:'Cargas', lang:'Idioma', backup:'Backup', export:'Exportar dados', import:'Importar dados',
  lastbk:'Último backup', never:'nunca', adv:'Avançado', adv_s:'IA e compartilhamento: em breve', version:'Versão',
  cycle:'Treinos de cada letra no ciclo', cycle_h:'Depois que todas as letras chegarem a esse número, o app pergunta sobre o próximo plano.',
- plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado',
+ plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
  prot_gkg:'Proteína (g por kg)', metric:'Métrico', us:'EUA', sunday:'dom',
  reset:'Apagar todos os dados', reset_q:'Apagar todos os dados deste aparelho? Isso não pode ser desfeito.',
  saved:'Salvo',
@@ -387,7 +387,7 @@ en: {
  hfmt:'Time format', units:'Units', loads:'Loads', lang:'Language', backup:'Backup', export:'Export data', import:'Import data',
  lastbk:'Last backup', never:'never', adv:'Advanced', adv_s:'AI and sharing: coming soon', version:'Version',
  cycle:'Workouts of each letter per cycle', cycle_h:'Once every letter reaches this number, the app asks about the next plan.',
- plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created',
+ plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
  prot_gkg:'Protein (g per kg)', metric:'Metric', us:'US', sunday:'Sun',
  reset:'Erase all data', reset_q:'Erase all data on this device? This cannot be undone.',
  saved:'Saved',
@@ -413,12 +413,14 @@ function defaults() {
   return { v:1, profile:null, settings:{ theme:'auto', hour12:false, lang:l }, weights:[], entries:{}, lastBackup:null, createdAt:Date.now() };
 }
 function load() {
-  try { var s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) { if (mem) return JSON.parse(mem); }
+  var raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (raw) { try { return JSON.parse(raw); } catch (e1) { try { localStorage.setItem(KEY + '.corrupt', raw); } catch (e2) {} } }
+  else if (mem) { try { return JSON.parse(mem); } catch (e3) {} }
   return null;
 }
 function save() {
   var s = JSON.stringify(D);
-  try { localStorage.setItem(KEY, s); } catch (e) { mem = s; }
+  try { localStorage.setItem(KEY, s); } catch (e) { mem = s; try { if (typeof ui !== 'undefined' && ui) ui.toast = t('save_fail'); } catch (e4) {} }
 }
 var D = load() || defaults();
 if (!D.settings) D.settings = defaults().settings;
@@ -504,7 +506,6 @@ function goalUnlockDate() { return addDays(D.profile.goalSince, 7); }
 function lastDayOfMonth(d) { return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); }
 function refFor(dateStr) {
   var d = parse(dateStr), day = d.getDate();
-  if (day === lastDayOfMonth(d)) return iso(new Date(d.getFullYear(), d.getMonth() + 1, 1));
   if (day >= 15) return iso(new Date(d.getFullYear(), d.getMonth(), 15));
   return iso(new Date(d.getFullYear(), d.getMonth(), 1));
 }
@@ -658,9 +659,13 @@ function viewTab() {
   return h;
 }
 function bkDue() { var ref = D.lastBackup || D.createdAt; return (Date.now() - ref) > 30 * 864e5; }
+var instEv = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instEv = e; });
+function instShow() { try { if (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) return false; var d = D.settings.instHide; if (d && Date.now() - d < 14 * 864e5) return false; return true; } catch (e) { return false; } }
 function viewHoje() {
   var p = D.profile, td = today(), m = macros(p), tot = dayTotals(td), h = '';
   h += '<div class="sub" style="margin:0 2px;text-transform:capitalize">' + fmtDate(td, { weekday:'long', day:'numeric', month:'short' }) + '</div>';
+  if (instShow()) h += '<div class="banner sm" style="display:block"><b>' + t('inst_t') + '</b><div class="sub sm" style="margin:4px 0 8px">' + (instEv ? '' : t('inst_ios')) + '</div><div style="display:flex;gap:8px">' + (instEv ? '<button class="btn" style="width:auto;padding:8px 14px" onclick="PA.instGo()">' + t('inst_btn') + '</button>' : '') + '<button class="btn sec" style="width:auto;padding:8px 14px" onclick="PA.instX()">' + t('inst_x') + '</button></div></div>';
   if (ui.update) h += '<button class="banner ac" onclick="PA.reload()"><span>' + t('new_ver') + '</span><span class="go">' + t('upd_now') + '</span></button>';
   if (weightPending()) h += '<button class="banner am sm" onclick="PA.open(\'weight\')"><span>⚖ ' + t('upd_w') + ' <span class="sub sm">· ' + fmtDate(refFor(today()), { day:'numeric', month:'short' }) + '</span></span><span class="go">' + t('upd_w_s') + ' ›</span></button>';
   if (bkDue()) h += '<button class="banner" onclick="PA.open(\'cfg\')"><span>' + t('bk_due') + '</span><span class="go">' + t('bk_go') + '</span></button>';
@@ -710,7 +715,7 @@ function viewWeight() {
 function viewCfg() {
   var p = D.profile, S = D.settings, h = '<h2>' + t('cfg') + '</h2>';
   h += '<h3>' + t('prof') + '</h3><div class="card list">' +
-    link('pdata', t('pdata'), Math.round(p.weightKg) + ' kg · ' + Math.round(p.heightCm) + ' cm · ' + ageOf(p)) +
+    link('pdata', t('pdata'), wShow(p.weightKg, p.units.weight) + ' ' + p.units.weight + ' · ' + Math.round(p.heightCm) + ' cm · ' + ageOf(p)) +
     link('goal', t('goal'), goalName(p.goal) + (p.pending ? ' → ' + goalName(p.pending.goal) : '')) +
     link('tmus', t('tmus'), p.split + ' · ' + p.duration + ' ' + t('min')) + '</div>';
   h += '<h3>' + t('appear') + '</h3><div class="card list"><div class="item"><span>' + t('theme') + '</span></div><div class="item" style="padding-top:0;border:0">' + chips([['auto', t('t_auto')], ['light', t('t_light')], ['dark', t('t_dark')], ['soft', t('t_soft')]], S.theme, 'setTheme') + '</div>' +
@@ -883,7 +888,7 @@ function closeDays() {
   var p = D.profile; if (!p) return; var td = today(), d = D.daysUpTo || p.setupDate, ch = false, n = 0;
   if (!D.days) D.days = {};
   if (!D.daysBack) { for (var b = 1; b <= 8; b++) { var bd = addDays(p.setupDate, -b); if (!D.days[bd]) D.days[bd] = { maint:maintenance(p), goal:p.goal }; } D.daysBack = 1; ch = true; }
-  while (d < td && n++ < 800) { if (!D.days[d]) { D.days[d] = { maint:maintenance(p), goal:p.goal }; ch = true; } d = addDays(d, 1); }
+  while (d < td && n++ < 800) { if (!D.days[d]) { D.days[d] = { maint:maintenance(p), goal:(p.pending && d >= p.pending.effective) ? p.pending.goal : p.goal }; ch = true; } d = addDays(d, 1); }
   if (D.daysUpTo !== td) { D.daysUpTo = td; ch = true; } if (ch) save();
 }
 function hasEntries(d) { return (D.entries[d] || []).length > 0; }
@@ -1083,6 +1088,8 @@ var PA = window.PA = {
  open: function (x) { ui.screen = x; ui.wt = null; ui.goalSel = null; render(); window.scrollTo(0, 0); },
  close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
  setLang: function (l) { lang = l; D.settings.lang = l; save(); render(); },
+ instX: function () { D.settings.instHide = Date.now(); save(); render(); },
+ instGo: function () { if (instEv) { instEv.prompt(); instEv = null; } D.settings.instHide = Date.now(); save(); render(); },
  setTheme: function (x) { D.settings.theme = x; save(); render(); },
  setHour: function (x) { D.settings.hour12 = x === '12'; save(); render(); },
  setLoad: function (x) { D.profile.units.load = x; save(); render(); },
@@ -1140,21 +1147,21 @@ var PA = window.PA = {
  /* backup */
  exportData: function () {
    try {
-     D.lastBackup = Date.now(); save(); var blob = new Blob([JSON.stringify(D, null, 1)], { type:'application/json' }), a = document.createElement('a');
-     try { var fl = new File([blob], 'pafit-backup-' + today() + '.json', { type:'application/json' }); if (navigator.canShare && navigator.canShare({ files:[fl] })) { navigator.share({ files:[fl], title:'PondusApp backup' }).then(function () { toast(t('exp_ok')); render(); }).catch(function () {}); return; } } catch (e2) {}
+     var blob = new Blob([JSON.stringify(D, null, 1)], { type:'application/json' }), a = document.createElement('a');
+     try { var fl = new File([blob], 'pafit-backup-' + today() + '.json', { type:'application/json' }); if (navigator.canShare && navigator.canShare({ files:[fl] })) { navigator.share({ files:[fl], title:'PondusApp backup' }).then(function () { D.lastBackup = Date.now(); save(); toast(t('exp_ok')); render(); }).catch(function () {}); return; } } catch (e2) {}
      a.href = URL.createObjectURL(blob); a.download = 'pafit-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-     toast(t('exp_ok')); render();
+     D.lastBackup = Date.now(); save(); toast(t('exp_ok')); render();
    } catch (e) { alert(String(e)); }
  },
  importData: function (inp) {
    var f = inp.files && inp.files[0]; if (!f) return; var r = new FileReader();
-   r.onload = function () { try { var j = JSON.parse(r.result); if (!j || j.v !== 1 || !j.settings) throw 0; if (j.profile && (!j.profile.units || !j.profile.setupDate || !j.profile.heightCm)) throw 0; D = j; migrate(); if (!D.entries) D.entries = {}; if (!D.saved) D.saved = []; if (!D.days) D.days = {}; if (!D.weights) D.weights = []; D.createdAt = D.createdAt || Date.now(); lang = D.settings.lang || 'pt'; save(); toast(t('imp_ok')); } catch (e) { toast(t('imp_bad')); } render(); };
+   r.onload = function () { try { var j = JSON.parse(r.result); if (!j || j.v !== 1 || !j.settings) throw 0; if (j.profile && (!j.profile.units || !j.profile.setupDate || !j.profile.heightCm)) throw 0; var nd = Object.keys(j.entries || {}).length, cd = Object.keys(D.entries || {}).length; if (!confirm(t('imp_q') + '\n\n' + t('imp_cnt') + ': ' + nd + ' ' + t('days_w') + (j.createdAt ? ' · ' + fmtDate(iso(new Date(j.createdAt))) : '') + '\n' + t('cur_cnt') + ': ' + cd + ' ' + t('days_w'))) { render(); return; } try { localStorage.setItem(KEY + '.prev', JSON.stringify(D)); } catch (e3) {} D = j; migrate(); if (!D.entries) D.entries = {}; if (!D.saved) D.saved = []; if (!D.days) D.days = {}; if (!D.weights) D.weights = []; D.createdAt = D.createdAt || Date.now(); lang = D.settings.lang || 'pt'; save(); toast(t('imp_ok')); } catch (e) { toast(t('imp_bad')); } render(); };
    r.readAsText(f);
  },
  resetAll: function () { if (confirm(t('reset_q'))) { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; D = defaults(); lang = D.settings.lang; ui = { tab:'hoje', screen:null, ob:null, obStep:0, wt:null, toast:null, update:ui.update, goalSel:null }; render(); } }
 };
 function readW() {
-  var w = ui.wt, v = num('w_v'); if (v != null) v = r1(v); if (v != null) w.kg = w.unit === 'lb' ? LB2KG(v) : v;
+  var w = ui.wt, v = num('w_v'); if (v != null) v = r1(v); if (v != null && v !== wShow(w.kg, w.unit)) w.kg = w.unit === 'lb' ? LB2KG(v) : v;
   var hc = readH(w.hu, 'w_h', 'w_ft', 'w_in'); if (hc) w.hcm = hc;
 }
 function readH(u, a, b, c) {
@@ -1331,7 +1338,7 @@ webOpen: function () {
    var c = copyIt(src); c.id = uid(); D.entries[date].splice(i + 1, 0, c); save(); ui.toast = t('dupd'); render();
  },
  rowDel: function (i) { var date = ui.nd || today(); if (locked(date)) return; var e = D.entries[date].splice(i, 1)[0]; save(); ui.undo = { date:date, idx:i, e:e }; ui.toast = t('deleted'); ui.toastAct = true; render(); },
- undo: function () { var u = ui.undo; if (!u) return; var arr = D.entries[u.date] || (D.entries[u.date] = []); arr.splice(Math.min(u.idx, arr.length), 0, u.e); ui.undo = null; save(); ui.toast = null; render(); },
+ undo: function () { var u = ui.undo; if (!u) return; if (locked(u.date)) { ui.undo = null; ui.toast = null; render(); return; } var arr = D.entries[u.date] || (D.entries[u.date] = []); arr.splice(Math.min(u.idx, arr.length), 0, u.e); ui.undo = null; save(); ui.toast = null; render(); },
  nEdit: function (i) {
    var date = ui.nd || today(), e = D.entries[date][i];
    if (e.grp) { ui.gr = { mode:'edit', date:date, idx:i, name:e.name, time:e.time, items:copyIt(e.items), adj:e.adj ? copyIt(e.adj) : null, sid:e.sid }; ui.screen = 'grp'; }
@@ -1358,6 +1365,7 @@ webOpen: function () {
  edRestore: function () { var it = ui.ed.it; if (!it.base) return; readEd(); ['k', 'p', 'c', 'g'].forEach(function (x) { it[x] = it.base[x]; }); render(); },
  edSave: function () {
    readEd(); var ed = ui.ed, it = ed.it;
+   if (ed.date && locked(ed.date)) { toast(t('locked_day')); ui.screen = null; render(); return; }
    if (ed.kind === 'saved' && !it.name.trim()) { toast(t('need_name')); render(); return; }
    if (ed.kind === 'new') {
      it.sid = register(it, true);
@@ -1412,7 +1420,8 @@ webOpen: function () {
  grUpd: function (v) { syncGr(); ui.gr.upd = v === '1'; render(); },
  gItemEdit: function (i) { syncGr(); ui.ed = { kind:'gitem', idx:i, ret:'grp', it:copyIt(ui.gr.items[i]) }; ui.screen = 'ned'; render(); },
  gSave: function (only) {
-   syncGr(); var g = ui.gr; if (!g.items.length) return; var name = g.name.trim() || t('mkgrp');
+   syncGr(); var g = ui.gr; if (!g.items.length) return;
+   if (g.mode !== 'saved' && g.date && locked(g.date)) { toast(t('locked_day')); ui.screen = null; render(); return; } var name = g.name.trim() || t('mkgrp');
    if (g.mode === 'new') {
      if (!D.saved) D.saved = [];
      var ex = D.saved.filter(function (s) { return s.grp && nrm(s.name) === nrm(name); })[0], sid = ex ? ex.id : uid();
