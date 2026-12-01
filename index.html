@@ -204,11 +204,14 @@ html,body{height:100lvh}
 #app{top:0;bottom:auto;height:100lvh}
 body.kb #app{height:var(--vvh)}
 .ob{padding-top:calc(var(--sat) + 10px)}
+
+.ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:14px;font-weight:700;line-height:1}
+.ck.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.23';
+<script>self.APP_VERSION = '0.5.24';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -319,6 +322,606 @@ window.FOODS = [
 window.TACO=[[2,"Arroz, integral, cru","g",360,7.3,77.5,1.9],[4,"Arroz, tipo 1, cru","g",358,7.2,78.8,0.3],[5,"Arroz, tipo 2, cozido","g",130,2.6,28.2,0.4],[6,"Arroz, tipo 2, cru","g",358,7.2,78.9,0.3],[8,"Biscoito, doce, maisena","g",443,8.1,75.2,12.0],[9,"Biscoito, doce, recheado com chocolate","g",472,6.4,70.5,19.6],[10,"Biscoito, doce, recheado com morango","g",471,5.7,71.0,19.6],[11,"Biscoito, doce, wafer, recheado de chocolate","g",502,5.6,67.5,24.7],[12,"Biscoito, doce, wafer, recheado de morango","g",513,4.5,67.4,26.4],[14,"Bolo, mistura para","g",419,6.2,84.7,6.1],[15,"Bolo, pronto, aipim","g",324,4.4,47.9,12.7],[16,"Bolo, pronto, chocolate","g",410,6.2,54.7,18.5],[17,"Bolo, pronto, coco","g",333,5.7,52.3,11.3],[18,"Bolo, pronto, milho","g",311,4.8,45.1,12.4],[19,"Canjica, branca, crua","g",358,7.2,78.1,1.0],[20,"Canjica, com leite integral","g",112,2.4,23.6,1.2],[21,"Cereais, milho, flocos, com sal","g",370,7.3,80.8,1.6],[22,"Cereais, milho, flocos, sem sal","g",363,6.9,80.4,1.2],[23,"Cereais, mingau, milho, infantil","g",394,6.4,87.3,1.1],[24,"Cereais, mistura para vitamina, trigo, cevada e aveia","g",381,8.9,81.6,2.1],[25,"Cereal matinal, milho","g",365,7.2,83.8,1.0],[26,"Cereal matinal, milho, açúcar","g",377,4.7,88.8,0.7],[27,"Creme de arroz, pó","g",386,7.0,83.9,1.2],[28,"Creme de milho, pó","g",333,4.8,86.1,1.6],[29,"Curau, milho verde","g",78,2.4,13.9,1.6],[30,"Curau, milho verde, mistura para","g",402,2.2,79.8,13.4],[31,"Farinha, de arroz, enriquecida","g",363,1.3,85.5,0.3],[32,"Farinha, de centeio, integral","g",336,12.5,73.3,1.8],[33,"Farinha, de milho, amarela","g",351,7.2,79.1,1.5],[34,"Farinha, de rosca","g",371,11.4,75.8,1.5],[35,"Farinha, de trigo","g",360,9.8,75.1,1.4],[36,"Farinha, láctea, de cereais","g",415,11.9,77.8,5.8],[37,"Lasanha, massa fresca, cozida","g",164,5.8,32.5,1.2],[38,"Lasanha, massa fresca, crua","g",220,7.0,45.1,1.3],[39,"Macarrão, instantâneo","g",436,8.8,62.4,17.2],[40,"Macarrão, trigo, cru","g",371,10.0,77.9,1.3],[41,"Macarrão, trigo, cru, com ovos","g",371,10.3,76.6,2.0],[42,"Milho, amido, cru","g",361,0.6,87.1,0.0],[43,"Milho, fubá, cru","g",353,7.2,78.9,1.9],[44,"Milho, verde, cru","g",138,6.6,28.6,0.6],[45,"Milho, verde, enlatado, drenado","g",98,3.2,17.1,2.4],[46,"Mingau tradicional, pó","g",373,0.6,89.3,0.4],[47,"Pamonha, barra para cozimento, pré-cozida","g",171,2.6,30.7,4.8],[48,"Pão, aveia, forma","g",343,12.4,59.6,5.7],[49,"Pão, de soja","g",309,11.3,56.5,3.6],[50,"Pão, glúten, forma","g",253,12.0,44.1,2.7],[51,"Pão, milho, forma","g",292,8.3,56.4,3.1],[52,"Pão, trigo, forma, integral","g",253,9.4,49.9,3.7],[54,"Pão, trigo, sovado","g",311,8.4,61.5,2.8],[55,"Pastel, de carne, cru","g",289,10.7,42.0,8.8],[56,"Pastel, de carne, frito","g",388,10.1,43.8,20.1],[57,"Pastel, de queijo, cru","g",308,9.9,45.9,9.6],[58,"Pastel, de queijo, frito","g",422,8.7,48.1,22.7],[59,"Pastel, massa, crua","g",310,6.9,57.4,5.5],[60,"Pastel, massa, frita","g",570,6.0,49.3,40.9],[61,"Pipoca, com óleo de soja, sem sal","g",448,9.9,70.3,15.9],[62,"Polenta, pré-cozida","g",103,2.3,23.3,0.3],[63,"Torrada, pão francês","g",377,10.5,74.6,3.3],[64,"Abóbora, cabotian, cozida","g",48,1.4,10.8,0.7],[65,"Abóbora, cabotian, crua","g",39,1.7,8.4,0.5],[66,"Abóbora, menina brasileira, crua","g",14,0.6,3.3,0.0],[67,"Abóbora, moranga, crua","g",12,1.0,2.7,0.1],[68,"Abóbora, moranga, refogada","g",29,0.4,6.0,0.8],[69,"Abóbora, pescoço, crua","g",24,0.7,6.1,0.1],[70,"Abobrinha, italiana, cozida","g",15,1.1,3.0,0.2],[72,"Abobrinha, italiana, refogada","g",24,1.1,4.2,0.8],[73,"Abobrinha, paulista, crua","g",31,0.6,7.9,0.1],[74,"Acelga, crua","g",21,1.4,4.6,0.1],[75,"Agrião, cru","g",17,2.7,2.3,0.2],[76,"Aipo, cru","g",19,0.8,4.3,0.1],[77,"Alface, americana, crua","g",9,0.6,1.7,0.1],[78,"Alface, crespa, crua","g",11,1.3,1.7,0.2],[80,"Alface, roxa, crua","g",13,0.9,2.5,0.2],[81,"Alfavaca, crua","g",29,2.7,5.2,0.5],[82,"Alho, cru","g",113,7.0,23.9,0.2],[83,"Alho-poró, cru","g",32,1.4,6.9,0.1],[84,"Almeirão, cru","g",18,1.8,3.3,0.2],[85,"Almeirão, refogado","g",65,1.7,5.7,4.8],[86,"Batata, baroa, cozida","g",80,0.9,18.9,0.2],[87,"Batata, baroa, crua","g",101,1.0,24.0,0.2],[89,"Batata, doce, crua","g",118,1.3,28.2,0.1],[92,"Batata, inglesa, crua","g",64,1.8,14.7,0.0],[94,"Batata, inglesa, sauté","g",68,1.3,14.1,0.9],[95,"Berinjela, cozida","g",19,0.7,4.5,0.1],[96,"Berinjela, crua","g",20,1.2,4.4,0.1],[97,"Beterraba, cozida","g",32,1.3,7.2,0.1],[98,"Beterraba, crua","g",49,1.9,11.1,0.1],[99,"Biscoito, polvilho doce","g",438,1.3,80.5,12.2],[101,"Brócolis, cru","g",25,3.6,4.0,0.3],[102,"Cará, cozido","g",78,1.5,18.9,0.1],[103,"Cará, cru","g",96,2.3,23.0,0.1],[104,"Caruru, cru","g",34,3.2,6.0,0.6],[105,"Catalonha, crua","g",24,1.9,4.8,0.3],[106,"Catalonha, refogada","g",63,2.0,4.8,4.8],[107,"Cebola, crua","g",39,1.7,8.9,0.1],[108,"Cebolinha, crua","g",20,1.9,3.4,0.4],[109,"Cenoura, cozida","g",30,0.8,6.7,0.2],[111,"Chicória, crua","g",14,1.1,2.9,0.1],[112,"Chuchu, cozido","g",19,0.4,4.8,0.0],[113,"Chuchu, cru","g",17,0.7,4.1,0.1],[114,"Coentro, folhas desidratadas","g",309,20.9,48.0,10.4],[115,"Couve, manteiga, crua","g",27,2.9,4.3,0.5],[116,"Couve, manteiga, refogada","g",90,1.7,8.7,6.6],[117,"Couve-flor, crua","g",23,1.9,4.5,0.2],[118,"Couve-flor, cozida","g",19,1.2,3.9,0.3],[120,"Espinafre, Nova Zelândia, refogado","g",67,2.7,4.2,5.4],[121,"Farinha, de mandioca, crua","g",361,1.6,87.9,0.3],[122,"Farinha, de mandioca, torrada","g",365,1.2,89.2,0.3],[123,"Farinha, de puba","g",360,1.6,87.3,0.5],[124,"Fécula, de mandioca","g",331,0.5,81.1,0.3],[125,"Feijão, broto, cru","g",39,4.2,7.8,0.1],[126,"Inhame, cru","g",97,2.1,23.2,0.2],[127,"Jiló, cru","g",27,1.4,6.2,0.2],[128,"Jurubeba, crua","g",126,4.4,23.1,3.9],[130,"Mandioca, crua","g",151,1.1,36.2,0.3],[131,"Mandioca, farofa, temperada","g",406,2.1,80.3,9.1],[132,"Mandioca, frita","g",300,1.4,50.3,11.2],[133,"Manjericão, cru","g",21,2.0,3.6,0.4],[134,"Maxixe, cru","g",14,1.4,2.7,0.1],[135,"Mostarda, folha, crua","g",18,2.1,3.2,0.2],[136,"Nhoque, batata, cozido","g",181,5.9,36.8,1.9],[137,"Nabo, cru","g",18,1.2,4.1,0.1],[138,"Palmito, juçara, em conserva","g",23,1.8,4.3,0.4],[139,"Palmito, pupunha, em conserva","g",29,2.5,5.5,0.5],[143,"Pimentão, amarelo, cru","g",28,1.2,6.0,0.4],[144,"Pimentão, verde, cru","g",21,1.1,4.9,0.2],[145,"Pimentão, vermelho, cru","g",23,1.0,5.5,0.1],[146,"Polvilho, doce","g",351,0.4,86.8,0.0],[147,"Quiabo, cru","g",30,1.9,6.4,0.3],[148,"Rabanete, cru","g",14,1.4,2.7,0.1],[149,"Repolho, branco, cru","g",17,0.9,3.9,0.1],[150,"Repolho, roxo, cru","g",31,1.9,7.2,0.1],[151,"Repolho, roxo, refogado","g",42,1.8,7.6,1.2],[152,"Rúcula, crua","g",13,1.8,2.2,0.1],[153,"Salsa, crua","g",33,3.3,5.7,0.6],[154,"Seleta de legumes, enlatada","g",57,3.4,12.7,0.4],[155,"Serralha, crua","g",30,2.7,4.9,0.7],[156,"Taioba, crua","g",34,2.9,5.4,0.9],[158,"Tomate, extrato","g",61,2.4,15.0,0.2],[159,"Tomate, molho industrializado","g",38,1.4,7.7,0.9],[160,"Tomate, purê","g",28,1.4,6.9,0.0],[161,"Tomate, salada","g",21,0.8,5.1,0.0],[162,"Vagem, crua","g",25,1.8,5.3,0.2],[165,"Abacaxi, polpa, congelada","g",31,0.5,7.8,0.1],[166,"Abiu, cru","g",62,0.8,14.9,0.7],[167,"Açaí, polpa, com xarope de guaraná e glucose","g",110,0.7,21.5,3.7],[168,"Açaí, polpa, congelada","g",58,0.8,6.2,3.9],[169,"Acerola, crua","g",33,0.9,8.0,0.2],[170,"Acerola, polpa, congelada","g",22,0.6,5.5,0.0],[171,"Ameixa, calda, enlatada","g",183,0.4,46.9,0.0],[172,"Ameixa, crua","g",53,0.8,13.9,0.0],[173,"Ameixa, em calda, enlatada, drenada","g",177,1.0,47.7,0.3],[174,"Atemóia, crua","g",97,1.0,25.3,0.3],[175,"Banana, da terra, crua","g",128,1.4,33.7,0.2],[176,"Banana, doce em barra","g",280,2.2,75.7,0.1],[177,"Banana, figo, crua","g",105,1.1,27.8,0.1],[178,"Banana, maçã, crua","g",87,1.8,22.3,0.1],[179,"Banana, nanica, crua","g",92,1.4,23.8,0.1],[180,"Banana, ouro, crua","g",112,1.5,29.3,0.2],[181,"Banana, pacova, crua","g",78,1.2,20.3,0.1],[182,"Banana, prata, crua","g",98,1.3,26.0,0.1],[183,"Cacau, cru","g",74,1.0,19.4,0.1],[184,"Cajá-Manga, cru","g",46,1.3,11.4,0.0],[185,"Cajá, polpa, congelada","g",26,0.6,6.4,0.2],[186,"Caju, cru","g",43,1.0,10.3,0.3],[187,"Caju, polpa, congelada","g",37,0.5,9.4,0.2],[188,"Caju, suco concentrado, envasado","g",45,0.4,10.7,0.2],[189,"Caqui, chocolate, cru","g",71,0.4,19.3,0.1],[190,"Carambola, crua","g",46,0.9,11.5,0.2],[191,"Ciriguela, crua","g",76,1.4,18.9,0.4],[192,"Cupuaçu, cru","g",49,1.2,10.4,1.0],[193,"Cupuaçu, polpa, congelada","g",49,0.8,11.4,0.6],[194,"Figo, cru","g",41,1.0,10.2,0.2],[195,"Figo, enlatado, em calda","g",184,0.6,50.3,0.2],[196,"Fruta-pão, crua","g",67,1.1,17.2,0.2],[197,"Goiaba, branca, com casca, crua","g",52,0.9,12.4,0.5],[198,"Goiaba, doce em pasta","g",269,0.6,74.1,0.0],[199,"Goiaba, doce, cascão","g",286,0.4,78.7,0.1],[200,"Goiaba, vermelha, com casca, crua","g",54,1.1,13.0,0.4],[201,"Graviola, crua","g",62,0.8,15.8,0.2],[202,"Graviola, polpa, congelada","g",38,0.6,9.8,0.1],[203,"Jabuticaba, crua","g",58,0.6,15.3,0.1],[204,"Jaca, crua","g",88,1.4,22.5,0.3],[205,"Jambo, cru","g",27,0.9,6.5,0.1],[206,"Jamelão, cru","g",41,0.5,10.6,0.1],[207,"Kiwi, cru","g",51,1.3,11.5,0.6],[208,"Laranja, baía, crua","g",45,1.0,11.5,0.1],[210,"Laranja, da terra, crua","g",51,1.1,12.9,0.2],[211,"Laranja, da terra, suco","g",41,0.7,9.6,0.1],[212,"Laranja, lima, crua","g",46,1.1,11.5,0.1],[213,"Laranja, lima, suco","g",39,0.7,9.2,0.1],[214,"Laranja, pêra, crua","g",37,1.0,8.9,0.1],[215,"Laranja, pêra, suco","g",33,0.7,7.6,0.1],[216,"Laranja, valência, crua","g",46,0.8,11.7,0.2],[217,"Laranja, valência, suco","g",36,0.5,8.6,0.1],[218,"Limão, cravo, suco","g",14,0.3,5.2,0.0],[219,"Limão, galego, suco","g",22,0.6,7.3,0.1],[220,"Limão, tahiti, cru","g",32,0.9,11.1,0.1],[221,"Maçã, Argentina, com casca, crua","g",63,0.2,16.6,0.2],[222,"Maçã, Fuji, com casca, crua","g",56,0.3,15.2,0.0],[223,"Macaúba, crua","g",404,2.1,13.9,40.7],[224,"Mamão, doce em calda, drenado","g",196,0.2,54.0,0.1],[226,"Mamão, Papaia, cru","g",40,0.5,10.4,0.1],[227,"Mamão verde, doce em calda, drenado","g",209,0.3,57.6,0.1],[228,"Manga, Haden, crua","g",64,0.4,16.7,0.3],[229,"Manga, Palmer, crua","g",72,0.4,19.4,0.2],[230,"Manga, polpa, congelada","g",48,0.4,12.5,0.2],[232,"Maracujá, cru","g",68,2.0,12.3,2.1],[233,"Maracujá, polpa, congelada","g",39,0.8,9.6,0.2],[234,"Maracujá, suco concentrado, envasado","g",42,0.8,9.6,0.2],[236,"Melão, cru","g",29,0.7,7.5,0.0],[237,"Mexerica, Murcote, crua","g",58,0.9,14.9,0.1],[238,"Mexerica, Rio, crua","g",37,0.7,9.3,0.1],[240,"Nêspera, crua","g",43,0.3,11.5,0.0],[241,"Pequi, cru","g",205,2.3,13.0,18.0],[242,"Pêra, Park, crua","g",61,0.2,16.1,0.2],[243,"Pêra, Williams, crua","g",53,0.6,14.0,0.1],[244,"Pêssego, Aurora, cru","g",36,0.8,9.3,0.0],[245,"Pêssego, enlatado, em calda","g",63,0.7,16.9,0.0],[246,"Pinha, crua","g",88,1.5,22.4,0.3],[247,"Pitanga, crua","g",41,0.9,10.2,0.2],[248,"Pitanga, polpa, congelada","g",19,0.3,4.8,0.1],[249,"Romã, crua","g",56,0.4,15.1,0.0],[250,"Tamarindo, cru","g",276,3.2,72.5,0.5],[251,"Tangerina, Poncã, crua","g",38,0.8,9.6,0.1],[252,"Tangerina, Poncã, suco","g",36,0.5,8.8,0.0],[253,"Tucumã, cru","g",262,2.1,26.5,19.1],[254,"Umbu, cru","g",37,0.8,9.4,0.0],[255,"Umbu, polpa, congelada","g",34,0.5,8.8,0.1],[257,"Uva, Rubi, crua","g",49,0.6,12.7,0.2],[258,"Uva, suco concentrado, envasado","g",58,0.0,14.7,0.0],[259,"Azeite, de dendê","g",884,0.0,0.0,100.0],[262,"Manteiga, sem sal","g",758,0.4,0.0,86.0],[263,"Margarina, com óleo hidrogenado, com sal (65% de lipídeos)","g",596,0.0,0.0,67.4],[264,"Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)","g",723,0.0,0.0,81.7],[265,"Margarina, com óleo interesterificado, com sal (65%de lipídeos)","g",594,0.0,0.0,67.2],[266,"Margarina, com óleo interesterificado, sem sal (65% de lipídeos)","g",593,0.0,0.0,67.1],[267,"Óleo, de babaçu","g",884,0.0,0.0,100.0],[268,"Óleo, de canola","g",884,0.0,0.0,100.0],[269,"Óleo, de girassol","g",884,0.0,0.0,100.0],[270,"Óleo, de milho","g",884,0.0,0.0,100.0],[271,"Óleo, de pequi","g",884,0.0,0.0,100.0],[273,"Abadejo, filé, congelado, assado","g",112,23.5,0.0,1.2],[274,"Abadejo, filé, congelado,cozido","g",91,19.3,0.0,0.9],[275,"Abadejo, filé, congelado, cru","g",59,13.1,0.0,0.4],[276,"Abadejo, filé, congelado, grelhado","g",130,27.6,0.0,1.3],[278,"Atum, fresco, cru","g",118,25.7,0.0,0.9],[279,"Bacalhau, salgado, cru","g",136,29.0,0.0,1.3],[280,"Bacalhau, salgado, refogado","g",140,24.0,1.2,3.6],[281,"Cação, posta, com farinha de trigo, frita","g",208,25.0,3.1,10.0],[282,"Cação, posta, cozida","g",116,25.6,0.0,0.7],[283,"Cação, posta, crua","g",83,17.9,0.0,0.8],[285,"Camarão, Rio Grande, grande, cru","g",47,10.0,0.0,0.5],[286,"Camarão, Sete Barbas, sem cabeça, com casca, frito","g",231,18.4,2.9,15.6],[287,"Caranguejo, cozido","g",83,18.5,0.0,0.4],[288,"Corimba, cru","g",128,17.4,0.0,6.0],[289,"Corimbatá, assado","g",261,19.9,0.0,19.6],[290,"Corimbatá, cozido","g",239,20.1,0.0,16.9],[291,"Corvina de água doce, crua","g",101,18.9,0.0,2.2],[292,"Corvina do mar, crua","g",94,18.6,0.0,1.6],[293,"Corvina grande, assada","g",147,26.8,0.0,3.6],[294,"Corvina grande, cozida","g",100,23.4,0.0,2.6],[295,"Dourada de água doce, fresca","g",131,18.8,0.0,5.6],[296,"Lambari, congelado, cru","g",131,16.8,0.0,6.5],[297,"Lambari, congelado, frito","g",327,28.4,0.0,22.8],[298,"Lambari, fresco, cru","g",152,15.7,0.0,9.4],[299,"Manjuba, com farinha de trigo, frita","g",344,23.5,10.2,22.6],[300,"Manjuba, frita","g",349,30.1,0.0,24.5],[301,"Merluza, filé, assado","g",122,26.6,0.0,0.9],[302,"Merluza, filé, cru","g",89,16.6,0.0,2.0],[303,"Merluza, filé, frito","g",192,26.9,0.0,8.5],[304,"Pescada, branca, crua","g",111,16.3,0.0,4.6],[305,"Pescada, branca, frita","g",223,27.4,0.0,11.8],[306,"Pescada, filé, com farinha de trigo, frito","g",283,21.4,5.0,19.1],[307,"Pescada, filé, cru","g",107,16.7,0.0,4.0],[308,"Pescada, filé, frito","g",154,28.6,0.0,3.6],[309,"Pescada, filé, molho escabeche","g",142,11.8,5.0,8.0],[310,"Pescadinha, crua","g",76,15.5,0.0,1.1],[311,"Pintado, assado","g",192,36.5,0.0,4.0],[312,"Pintado, cru","g",91,18.6,0.0,1.3],[313,"Pintado, grelhado","g",152,30.8,0.0,2.3],[314,"Porquinho, cru","g",93,20.5,0.0,0.6],[315,"Salmão, filé, com pele, fresco, grelhado","g",229,23.9,0.0,14.0],[316,"Salmão, sem pele, fresco, cru","g",170,19.3,0.0,9.7],[318,"Sardinha, assada","g",164,32.2,0.0,3.0],[319,"Sardinha, conserva em óleo","g",285,15.9,0.0,24.0],[320,"Sardinha, frita","g",257,33.4,0.0,12.7],[321,"Sardinha, inteira, crua","g",114,21.1,0.0,2.7],[322,"Tucunaré, filé, congelado, cru","g",88,18.0,0.0,1.2],[323,"Apresuntado","g",129,13.5,2.9,6.7],[324,"Caldo de carne, tablete","g",241,7.8,15.1,16.6],[325,"Caldo de galinha, tablete","g",251,6.3,10.6,20.4],[327,"Carne, bovina, acém, moído, cru","g",137,19.4,0.0,5.9],[328,"Carne, bovina, acém, sem gordura, cozido","g",215,27.3,0.0,10.9],[329,"Carne, bovina, acém, sem gordura, cru","g",144,20.8,0.0,6.1],[330,"Carne, bovina, almôndegas, cruas","g",189,12.3,9.8,11.2],[331,"Carne, bovina, almôndegas, fritas","g",272,18.2,14.3,15.8],[332,"Carne, bovina, bucho, cozido","g",133,21.6,0.0,4.5],[333,"Carne, bovina, bucho, cru","g",137,20.5,0.0,5.5],[334,"Carne, bovina, capa de contra-filé, com gordura, crua","g",217,19.2,0.0,15.0],[335,"Carne, bovina, capa de contra-filé, com gordura, grelhada","g",312,30.7,0.0,20.0],[336,"Carne, bovina, capa de contra-filé, sem gordura, crua","g",131,21.5,0.0,4.3],[337,"Carne, bovina, capa de contra-filé, sem gordura, grelhada","g",239,35.1,0.0,10.0],[338,"Carne, bovina, charque, cozido","g",263,36.4,0.0,11.9],[339,"Carne, bovina, charque, cru","g",249,22.7,0.0,16.8],[340,"Carne, bovina, contra-filé, à milanesa","g",352,20.6,12.2,24.0],[341,"Carne, bovina, contra-filé de costela, cru","g",202,19.8,0.0,13.1],[342,"Carne, bovina, contra-filé de costela, grelhado","g",275,29.9,0.0,16.3],[343,"Carne, bovina, contra-filé, com gordura, cru","g",206,21.2,0.0,12.8],[344,"Carne, bovina, contra-filé, com gordura, grelhado","g",278,32.4,0.0,15.5],[345,"Carne, bovina, contra-filé, sem gordura, cru","g",157,24.0,0.0,6.0],[346,"Carne, bovina, contra-filé, sem gordura, grelhado","g",194,35.9,0.0,4.5],[347,"Carne, bovina, costela, assada","g",373,28.8,0.0,27.7],[348,"Carne, bovina, costela, crua","g",358,16.7,0.0,31.8],[349,"Carne, bovina, coxão duro, sem gordura, cozido","g",217,31.9,0.0,8.9],[350,"Carne, bovina, coxão duro, sem gordura, cru","g",148,21.5,0.0,6.2],[351,"Carne, bovina, coxão mole, sem gordura, cozido","g",219,32.4,0.0,8.9],[352,"Carne, bovina, coxão mole, sem gordura, cru","g",169,21.2,0.0,8.7],[353,"Carne, bovina, cupim, assado","g",330,28.6,0.0,23.0],[354,"Carne, bovina, cupim, cru","g",221,19.5,0.0,15.3],[355,"Carne, bovina, fígado, cru","g",141,20.7,1.1,5.4],[356,"Carne, bovina, fígado, grelhado","g",225,29.9,4.2,9.0],[357,"Carne, bovina, filé mingnon, sem gordura, cru","g",143,21.6,0.0,5.6],[358,"Carne, bovina, filé mingnon, sem gordura, grelhado","g",220,32.8,0.0,8.8],[359,"Carne, bovina, flanco, sem gordura, cozido","g",196,29.4,0.0,7.8],[360,"Carne, bovina, flanco, sem gordura, cru","g",141,20.0,0.0,6.2],[361,"Carne, bovina, fraldinha, com gordura, cozida","g",338,24.2,0.0,26.0],[362,"Carne, bovina, fraldinha, com gordura, crua","g",221,17.6,0.0,16.1],[363,"Carne, bovina, lagarto, cozido","g",222,32.9,0.0,9.1],[364,"Carne, bovina, lagarto, cru","g",135,20.5,0.0,5.2],[365,"Carne, bovina, língua, cozida","g",315,21.4,0.0,24.8],[366,"Carne, bovina, língua, crua","g",215,17.1,0.0,15.8],[367,"Carne, bovina, maminha, crua","g",153,20.9,0.0,7.0],[368,"Carne, bovina, maminha, grelhada","g",153,30.7,0.0,2.4],[369,"Carne, bovina, miolo de alcatra, sem gordura, cru","g",163,21.6,0.0,7.8],[371,"Carne, bovina, músculo, sem gordura, cozido","g",194,31.2,0.0,6.7],[372,"Carne, bovina, músculo, sem gordura, cru","g",142,21.6,0.0,5.5],[373,"Carne, bovina, paleta, com gordura, crua","g",159,21.4,0.0,7.5],[374,"Carne, bovina, paleta, sem gordura, cozida","g",194,29.7,0.0,7.4],[375,"Carne, bovina, paleta, sem gordura, crua","g",141,21.0,0.0,5.7],[376,"Carne, bovina, patinho, sem gordura, cru","g",133,21.7,0.0,4.5],[378,"Carne, bovina, peito, sem gordura, cozido","g",338,22.2,0.0,27.0],[379,"Carne, bovina, peito, sem gordura, cru","g",259,17.6,0.0,20.4],[380,"Carne, bovina, picanha, com gordura, crua","g",213,18.8,0.0,14.7],[382,"Carne, bovina, picanha, sem gordura, crua","g",134,21.3,0.0,4.7],[383,"Carne, bovina, picanha, sem gordura, grelhada","g",238,31.9,0.0,11.3],[384,"Carne, bovina, seca, cozida","g",313,26.9,0.0,21.9],[385,"Carne, bovina, seca, crua","g",313,19.7,0.0,25.4],[387,"Croquete, de carne, cru","g",246,12.0,13.9,15.6],[388,"Croquete, de carne, frito","g",347,16.9,18.1,22.7],[389,"Empada de frango, pré-cozida, assada","g",358,6.9,47.5,15.6],[390,"Empada, de frango, pré-cozida","g",377,7.3,35.5,22.9],[391,"Frango, asa, com pele, crua","g",213,18.1,0.0,15.1],[392,"Frango, caipira, inteiro, com pele, cozido","g",243,23.9,0.0,15.6],[393,"Frango, caipira, inteiro, sem pele, cozido","g",196,29.6,0.0,7.7],[394,"Frango, coração, cru","g",222,12.6,0.0,18.6],[395,"Frango, coração, grelhado","g",207,22.4,0.6,12.1],[396,"Frango, coxa, com pele, assada","g",215,28.5,0.1,10.4],[397,"Frango, coxa, com pele, crua","g",161,17.1,0.0,9.8],[398,"Frango, coxa, sem pele, cozida","g",167,26.9,0.0,5.8],[399,"Frango, coxa, sem pele, crua","g",120,17.8,0.0,4.9],[400,"Frango, fígado, cru","g",106,17.6,0.0,3.5],[401,"Frango, filé, à milanesa","g",221,28.5,7.5,7.8],[402,"Frango, inteiro, com pele, cru","g",226,16.4,0.0,17.3],[403,"Frango, inteiro, sem pele, assado","g",187,28.0,0.0,7.5],[404,"Frango, inteiro, sem pele, cozido","g",170,25.0,0.0,7.1],[405,"Frango, inteiro, sem pele, cru","g",129,20.6,0.0,4.6],[406,"Frango, peito, com pele, assado","g",212,33.4,0.0,7.6],[407,"Frango, peito, com pele, cru","g",149,20.8,0.0,6.7],[408,"Frango, peito, sem pele, cozido","g",163,31.5,0.0,3.2],[409,"Frango, peito, sem pele, cru","g",119,21.5,0.0,3.0],[411,"Frango, sobrecoxa, com pele, assada","g",260,28.7,0.0,15.2],[412,"Frango, sobrecoxa, com pele, crua","g",255,15.5,0.0,20.9],[413,"Frango, sobrecoxa, sem pele, assada","g",233,29.2,0.0,12.0],[414,"Frango, sobrecoxa, sem pele, crua","g",162,17.6,0.0,9.6],[415,"Hambúrguer, bovino, cru","g",215,13.2,4.2,16.2],[416,"Hambúrguer, bovino, frito","g",258,20.0,6.3,17.0],[417,"Hambúrguer, bovino, grelhado","g",210,13.2,11.3,12.4],[418,"Lingüiça, frango, crua","g",218,14.2,0.0,17.4],[419,"Lingüiça, frango, frita","g",245,18.3,0.0,18.5],[420,"Lingüiça, frango, grelhada","g",244,18.2,0.0,18.4],[421,"Lingüiça, porco, crua","g",227,16.1,0.0,17.6],[422,"Lingüiça, porco, frita","g",280,20.5,0.0,21.3],[423,"Lingüiça, porco, grelhada","g",296,23.2,0.0,21.9],[424,"Mortadela","g",269,12.0,5.8,21.6],[425,"Peru, congelado, assado","g",163,26.2,0.0,5.7],[426,"Peru, congelado, cru","g",94,18.1,0.0,1.8],[427,"Porco, bisteca, crua","g",164,21.5,0.0,8.0],[428,"Porco, bisteca, frita","g",311,33.7,0.0,18.5],[429,"Porco, bisteca, grelhada","g",280,28.9,0.0,17.4],[430,"Porco, costela, assada","g",402,30.2,0.0,30.3],[431,"Porco, costela, crua","g",256,18.0,0.0,19.8],[433,"Porco, lombo, cru","g",176,22.6,0.0,8.8],[434,"Porco, orelha, salgada, crua","g",258,18.5,0.0,19.9],[435,"Porco, pernil, assado","g",262,32.1,0.0,13.9],[436,"Porco, pernil, cru","g",186,20.1,0.0,11.1],[437,"Porco, rabo, salgado, cru","g",377,15.6,0.0,34.5],[438,"Presunto, com capa de gordura","g",128,14.4,1.4,6.8],[440,"Quibe, assado","g",136,14.6,12.9,2.7],[441,"Quibe, cru","g",109,12.4,10.8,1.7],[442,"Quibe, frito","g",254,14.9,12.3,15.8],[443,"Salame","g",398,25.8,2.9,30.6],[444,"Toucinho, cru","g",593,11.5,0.0,60.3],[445,"Toucinho, frito","g",697,27.3,0.0,64.3],[446,"Bebida láctea, pêssego","ml",55,2.1,7.6,1.9],[447,"Creme de Leite","g",221,1.5,4.5,22.5],[449,"Iogurte, natural, desnatado","g",41,3.8,5.8,0.3],[451,"Iogurte, sabor morango","g",70,2.7,9.7,2.3],[452,"Iogurte, sabor pêssego","g",68,2.5,9.4,2.3],[453,"Leite, condensado","g",313,7.7,57.0,6.7],[454,"Leite, de cabra","ml",66,3.1,5.2,3.8],[455,"Leite, de vaca, achocolatado","ml",83,2.1,14.2,2.2],[456,"Leite, de vaca, desnatado, pó","g",362,34.7,53.0,0.9],[459,"Leite, de vaca, integral, pó","g",497,25.4,39.2,26.9],[460,"Leite, fermentado","ml",70,1.9,15.7,0.1],[462,"Queijo, minas, meia cura","g",321,21.2,3.6,24.6],[464,"Queijo, parmesão","g",453,35.6,1.7,33.5],[465,"Queijo, pasteurizado","g",303,9.4,5.7,27.4],[466,"Queijo, petit suisse, morango","g",121,5.8,18.5,2.8],[467,"Queijo, prato","g",360,22.7,1.9,29.1],[469,"Queijo, ricota","g",140,12.6,3.8,8.1],[470,"Bebida isotônica, sabores variados","ml",26,0.0,6.4,0.0],[472,"Cana, aguardente 1","ml",216,0,0,0],[473,"Cana, caldo de","ml",65,0.0,18.2,0.0],[475,"Chá, erva-doce, infusão 5%","ml",1,0.0,0.4,0.0],[476,"Chá, mate, infusão 5%","ml",3,0.0,0.6,0.1],[477,"Chá, preto, infusão 5%","ml",2,0.0,0.6,0.0],[478,"Coco, água de","ml",22,0.0,5.3,0.0],[479,"Refrigerante, tipo água tônica","ml",31,0.0,8.0,0.0],[481,"Refrigerante, tipo guaraná","ml",39,0.0,10.0,0.0],[482,"Refrigerante, tipo laranja","ml",46,0.0,11.8,0.0],[483,"Refrigerante, tipo limão","ml",40,0.0,10.3,0.0],[484,"Omelete, de queijo","g",268,15.6,0.4,22.0],[485,"Ovo, de codorna, inteiro, cru","g",177,13.7,0.8,12.7],[486,"Ovo, de galinha, clara, cozida/10minutos","g",59,13.4,0.0,0.1],[487,"Ovo, de galinha, gema, cozida/10minutos","g",353,15.9,1.6,30.8],[488,"Ovo, de galinha, inteiro, cozido/10minutos","g",146,13.3,0.6,9.5],[489,"Ovo, de galinha, inteiro, cru","g",143,13.0,1.6,8.9],[490,"Ovo, de galinha, inteiro, frito","g",240,15.6,1.2,18.6],[491,"Achocolatado, pó","g",401,4.2,91.2,2.2],[492,"Açúcar, cristal","g",387,0.3,99.6,0.0],[493,"Açúcar, mascavo","g",369,0.8,94.5,0.1],[496,"Chocolate, ao leite, com castanha do Pará","g",559,7.4,55.4,34.2],[497,"Chocolate, ao leite, dietético","g",557,6.9,56.3,33.8],[498,"Chocolate, meio amargo","g",475,4.9,62.4,29.9],[499,"Cocada branca","g",449,1.1,81.4,13.6],[500,"Doce, de abóbora, cremoso","g",199,0.9,54.6,0.2],[501,"Doce, de leite, cremoso","g",306,5.5,59.5,6.0],[502,"Geléia, mocotó, natural","g",106,2.1,24.2,0.1],[503,"Glicose de milho","g",292,0.0,79.4,0.0],[504,"Maria mole","g",301,3.8,73.6,0.2],[505,"Maria mole, coco queimado","g",307,3.9,75.1,0.1],[506,"Marmelada","g",257,0.4,70.8,0.1],[508,"Melado","g",297,0.0,76.6,0.0],[509,"Quindim","g",411,4.7,46.3,24.4],[510,"Rapadura","g",352,1.0,90.8,0.1],[511,"Café, pó, torrado","g",419,14.7,65.8,11.9],[512,"Capuccino, pó","g",417,11.3,73.6,8.6],[513,"Fermento em pó, químico","g",90,0.5,43.9,0.1],[514,"Fermento, biológico, levedura, tablete","g",90,17.0,7.7,1.5],[515,"Gelatina, sabores variados, pó","g",380,8.9,89.2,0.0],[518,"Shoyu","g",61,3.3,11.6,0.3],[519,"Tempero a base de sal","g",21,2.7,2.1,0.3],[520,"Azeitona, preta, conserva","g",194,1.2,5.5,20.3],[521,"Azeitona, verde, conserva","g",137,0.9,4.1,14.2],[522,"Chantilly, spray, com gordura vegetal","g",315,0.5,16.9,27.3],[523,"Leite, de coco","ml",166,1.0,2.2,18.4],[525,"Acarajé","g",289,8.3,19.1,19.9],[526,"Arroz carreteiro","g",154,10.8,11.6,7.1],[527,"Baião de dois, arroz e feijão-de-corda","g",136,6.2,20.4,3.2],[528,"Barreado","g",165,18.3,0.2,9.5],[529,"Bife à cavalo, com contra filé","g",291,23.7,0.0,21.1],[530,"Bolinho de arroz","g",274,8.0,41.7,8.3],[531,"Camarão à baiana","g",101,7.9,3.2,6.0],[532,"Charuto, de repolho","g",78,6.8,10.1,1.1],[534,"Cuscuz, paulista","g",142,2.6,22.5,4.6],[535,"Cuxá, molho","g",80,5.6,5.7,3.6],[536,"Dobradinha","g",125,19.8,0.0,4.4],[537,"Estrogonofe de carne","g",173,15.0,3.0,10.8],[538,"Estrogonofe de frango","g",157,17.6,2.6,8.0],[539,"Feijão tropeiro mineiro","g",152,10.2,19.6,6.8],[540,"Feijoada","g",117,8.7,11.6,6.5],[541,"Frango, com açafrão","g",113,9.7,4.1,6.2],[542,"Macarrão, molho bolognesa","g",120,4.9,22.5,0.9],[543,"Maniçoba","g",134,10.0,3.4,8.7],[544,"Quibebe","g",86,8.6,6.6,2.7],[545,"Salada, de legumes, com maionese","g",96,1.1,8.9,7.0],[546,"Salada, de legumes, cozida no vapor","g",35,2.0,7.1,0.3],[547,"Salpicão, de frango","g",148,13.9,4.6,7.8],[548,"Sarapatel","g",123,18.5,1.1,4.4],[549,"Tabule","g",57,2.0,10.6,1.2],[550,"Tacacá","g",47,7.0,3.4,0.4],[551,"Tapioca, com manteiga","g",348,0.1,63.6,10.9],[552,"Tucupi, com pimenta-de-cheiro","g",27,2.1,4.7,0.3],[553,"Vaca atolada","g",145,5.1,10.1,9.3],[554,"Vatapá","g",255,6.0,9.7,23.2],[555,"Virado à paulista","g",307,10.2,14.1,25.6],[556,"Yakisoba","g",113,7.5,18.3,2.6],[557,"Amendoim, grão, cru","g",544,27.2,20.3,43.9],[558,"Amendoim, torrado, salgado","g",606,22.5,18.7,54.0],[559,"Ervilha, em vagem","g",88,7.5,14.2,0.5],[560,"Ervilha, enlatada, drenada","g",74,4.6,13.4,0.4],[562,"Feijão, carioca, cru","g",329,20.0,61.2,1.3],[563,"Feijão, fradinho, cozido","g",78,5.1,13.5,0.6],[564,"Feijão, fradinho, cru","g",339,20.2,61.2,2.4],[565,"Feijão, jalo, cozido","g",93,6.1,16.5,0.5],[566,"Feijão, jalo, cru","g",328,20.1,61.5,0.9],[567,"Feijão, preto, cozido","g",77,4.5,14.0,0.5],[568,"Feijão, preto, cru","g",324,21.3,58.8,1.2],[569,"Feijão, rajado, cozido","g",85,5.5,15.3,0.4],[570,"Feijão, rajado, cru","g",326,17.3,62.9,1.2],[571,"Feijão, rosinha, cozido","g",68,4.5,11.8,0.5],[572,"Feijão, rosinha, cru","g",337,20.9,62.2,1.3],[573,"Feijão, roxo, cozido","g",77,5.7,12.9,0.5],[574,"Feijão, roxo, cru","g",331,22.2,60.0,1.2],[575,"Grão-de-bico, cru","g",355,21.2,57.9,5.4],[576,"Guandu, cru","g",344,19.0,64.0,2.1],[578,"Lentilha, crua","g",339,23.2,62.0,0.8],[579,"Paçoca, amendoim","g",487,16.0,52.4,26.1],[580,"Pé-de-moleque, amendoim","g",503,13.2,54.7,28.0],[581,"Soja, farinha","g",404,36.0,38.4,14.6],[582,"Soja, extrato solúvel, natural, fluido","g",39,2.4,4.3,1.6],[583,"Soja, extrato solúvel, pó","g",459,35.7,28.5,26.2],[585,"Tremoço, cru","g",381,33.6,43.8,10.3],[586,"Tremoço, em conserva","g",121,11.1,12.4,3.8],[587,"Amêndoa, torrada, salgada","g",581,18.6,29.5,47.3],[588,"Castanha-de-caju, torrada, salgada","g",570,18.5,29.1,46.3],[589,"Castanha-do-Brasil, crua","g",643,14.5,15.1,63.5],[590,"Coco, cru","g",406,3.7,10.4,42.0],[592,"Farinha, de mesocarpo de babaçu, crua","g",329,1.4,79.2,0.2],[593,"Gergelim, semente","g",584,21.2,21.6,50.4],[594,"Linhaça, semente","g",495,14.1,43.3,32.3],[595,"Pinhão, cozido","g",174,3.0,43.9,0.7],[596,"Pupunha, cozida","g",219,2.5,29.6,12.8],[597,"Noz, crua","g",620,14.0,18.4,59.4]];
 window.TACO_OVR={"Arroz branco cozido":[3,128,2.5,28.1,0.2],"Arroz integral cozido":[1,124,2.6,25.8,1.0],"Feijão cozido":[561,76,4.8,13.6,0.5],"Lentilha cozida":[577,93,6.3,16.3,0.5],"Mandioca cozida":[129,125,0.6,30.1,0.3],"Cuscuz cozido":[533,113,2.2,25.3,0.7],"Biscoito cream cracker":[13,432,10.1,68.7,14.4],"Aveia":[7,394,13.9,66.6,8.5],"Peito de frango grelhado":[410,159,32.0,0.0,2.5],"Patinho grelhado":[377,219,35.9,0.0,7.3],"Alcatra grelhada":[370,241,31.9,0.0,11.6],"Picanha":[381,289,26.4,0.0,19.5],"Carne moída cozida":[326,212,26.7,0.0,10.9],"Lombo suíno":[432,210,35.7,0.0,6.4],"Presunto":[439,94,14.3,2.1,2.7],"Batata cozida":[91,52,1.2,11.9,0.0],"Batata doce cozida":[88,77,0.6,18.4,0.1],"Batata frita":[93,267,5.0,35.6,13.1],"Batata chips":[90,543,5.6,51.2,36.6],"Queijo minas":[461,264,17.4,3.2,20.2],"Queijo mussarela":[463,330,22.6,3.0,25.2],"Requeijão":[468,257,9.6,2.4,23.4],"Iogurte natural":[448,51,4.1,1.9,3.0],"Manteiga":[261,726,0.4,0.1,82.4],"Azeite":[260,884,0.0,0.0,100.0],"Óleo":[272,884,0.0,0.0,100.0],"Maionese":[524,302,0.6,7.9,30.5],"Tofu":[584,64,6.6,2.1,4.0],"Salmão grelhado":[317,243,26.1,0.0,14.5],"Atum em lata":[277,166,26.2,0.0,6.0],"Camarão cozido":[284,90,19.0,0.0,1.0],"Morango":[239,30,0.9,6.8,0.3],"Melancia":[235,33,0.9,8.1,0.0],"Abacaxi":[164,48,0.9,12.3,0.1],"Abacate":[163,96,1.2,6.0,8.4],"Mamão":[225,45,0.8,11.6,0.1],"Manga":[231,51,0.9,12.8,0.2],"Uva":[256,53,0.7,13.6,0.2],"Brócolis cozido":[100,25,2.1,4.4,0.5],"Cenoura":[110,34,1.3,7.7,0.2],"Pepino":[142,10,0.9,2.0,0.0],"Alface":[79,14,1.7,2.4,0.1],"Tomate":[157,15,1.1,3.1,0.2],"Espinafre":[119,16,2.0,2.6,0.2],"Abobrinha":[71,19,1.1,4.3,0.1],"Café preto":[471,9,0.7,1.5,0.1],"Suco de laranja":[209,37,0.7,8.7,0.0],"Refrigerante":[480,34,0.0,8.7,0.0],"Cerveja":[474,41,0.6,3.3,0.0],"Chocolate ao leite":[495,540,7.2,59.6,30.3],"Mel":[507,309,0.0,84.0,0.0],"Açúcar":[494,387,0.3,99.5,0.0]};
 
+/* PondusApp - banco de exercicios e catalogo de equipamentos (ES5, global) */
+var EQ = [
+  // maquinas guiadas
+  ['leg_press_45', 'Leg press 45°', '45° leg press', 'maq'],
+  ['leg_press_horiz', 'Leg press horizontal', 'Horizontal leg press', 'maq'],
+  ['hack_squat', 'Hack squat (máquina)', 'Hack squat machine', 'maq'],
+  ['pendulo_squat', 'Agachamento pêndulo', 'Pendulum squat', 'maq'],
+  ['v_squat', 'Agachamento V-squat', 'V-squat machine', 'maq'],
+  ['agachamento_maq', 'Máquina de agachamento guiado', 'Guided squat machine', 'maq'],
+  ['cadeira_extensora', 'Cadeira extensora', 'Leg extension machine', 'maq'],
+  ['mesa_flexora', 'Mesa flexora', 'Lying leg curl machine', 'maq'],
+  ['cadeira_flexora', 'Cadeira flexora', 'Seated leg curl machine', 'maq'],
+  ['flexora_pe', 'Flexora em pé', 'Standing leg curl machine', 'maq'],
+  ['cadeira_adutora', 'Cadeira adutora', 'Hip adduction machine', 'maq'],
+  ['cadeira_abdutora', 'Cadeira abdutora', 'Hip abduction machine', 'maq'],
+  ['panturrilha_pe_maq', 'Panturrilha em pé (máquina)', 'Standing calf raise machine', 'maq'],
+  ['panturrilha_sentado', 'Panturrilha sentado (máquina)', 'Seated calf raise machine', 'maq'],
+  ['gluteo_maq', 'Máquina de glúteo (coice)', 'Glute kickback machine', 'maq'],
+  ['hip_thrust_maq', 'Máquina de elevação pélvica', 'Hip thrust machine', 'maq'],
+  ['supino_maq', 'Supino reto (máquina)', 'Chest press machine', 'maq'],
+  ['supino_inclinado_maq', 'Supino inclinado (máquina)', 'Incline chest press machine', 'maq'],
+  ['supino_declinado_maq', 'Supino declinado (máquina)', 'Decline chest press machine', 'maq'],
+  ['peck_deck', 'Peck deck / voador', 'Pec deck / reverse fly machine', 'maq'],
+  ['puxada_maq', 'Puxada articulada (máquina)', 'Plate-loaded pulldown machine', 'maq'],
+  ['remada_sentada_maq', 'Remada sentada (máquina)', 'Seated row machine', 'maq'],
+  ['remada_alta_maq', 'Remada alta (máquina)', 'High row machine', 'maq'],
+  ['remada_cavalinho_maq', 'Remada cavalinho (máquina)', 'T-bar row machine', 'maq'],
+  ['ombro_maq', 'Desenvolvimento (máquina)', 'Shoulder press machine', 'maq'],
+  ['elevacao_lateral_maq', 'Elevação lateral (máquina)', 'Lateral raise machine', 'maq'],
+  ['rosca_maq', 'Rosca Scott (máquina)', 'Preacher curl machine', 'maq'],
+  ['triceps_maq', 'Tríceps (máquina)', 'Triceps extension machine', 'maq'],
+  ['mergulho_maq', 'Mergulho (máquina)', 'Seated dip machine', 'maq'],
+  ['barra_assistida', 'Barra/paralela assistida (máquina)', 'Assisted pull-up/dip machine', 'maq'],
+  ['abdominal_maq', 'Abdominal (máquina)', 'Ab crunch machine', 'maq'],
+  ['rotacao_tronco_maq', 'Rotação de tronco (máquina)', 'Torso rotation machine', 'maq'],
+  ['lombar_maq', 'Extensão lombar (máquina)', 'Lower back extension machine', 'maq'],
+  ['pullover_maq', 'Pullover (máquina)', 'Pullover machine', 'maq'],
+  ['encolhimento_maq', 'Encolhimento (máquina)', 'Shrug machine', 'maq'],
+  // cabos e polias
+  ['polia_dupla', 'Polia dupla / crossover', 'Dual cable crossover', 'polia'],
+  ['polia_alta', 'Polia alta', 'High pulley', 'polia'],
+  ['polia_baixa', 'Polia baixa', 'Low pulley', 'polia'],
+  ['puxada_alta', 'Estação de puxada alta', 'Lat pulldown station', 'polia'],
+  ['remo_baixo', 'Estação de remada baixa', 'Seated cable row station', 'polia'],
+  ['corda', 'Corda (polia)', 'Rope attachment', 'polia'],
+  ['barra_pulley_reta', 'Barra reta curta (polia)', 'Straight cable bar', 'polia'],
+  ['barra_pulley_v', 'Barra V (polia)', 'V-bar cable attachment', 'polia'],
+  ['barra_lat', 'Barra de puxada (pegada larga)', 'Wide lat pulldown bar', 'polia'],
+  ['triangulo', 'Triângulo (pegada neutra)', 'Close-grip V-handle', 'polia'],
+  ['puxador_unilateral', 'Puxador unilateral (manopla)', 'Single handle', 'polia'],
+  ['tornozeleira', 'Tornozeleira (polia)', 'Ankle strap', 'polia'],
+  // livres
+  ['halteres', 'Halteres', 'Dumbbells', 'livre'],
+  ['barra_reta', 'Barra reta olímpica', 'Olympic barbell', 'livre'],
+  ['barra_w', 'Barra W', 'EZ curl bar', 'livre'],
+  ['barra_hex', 'Barra hexagonal', 'Hex / trap bar', 'livre'],
+  ['anilhas', 'Anilhas', 'Weight plates', 'livre'],
+  ['kettlebell', 'Kettlebell', 'Kettlebell', 'livre'],
+  ['landmine', 'Landmine (suporte de barra)', 'Landmine attachment', 'livre'],
+  ['cinto_lastro', 'Cinto de lastro', 'Dip belt', 'livre'],
+  // bancos
+  ['banco_reto', 'Banco reto', 'Flat bench', 'banco'],
+  ['banco_inclinado', 'Banco inclinado', 'Incline bench', 'banco'],
+  ['banco_declinado', 'Banco declinado', 'Decline bench', 'banco'],
+  ['banco_ajustavel', 'Banco ajustável (com encosto)', 'Adjustable bench', 'banco'],
+  ['banco_scott', 'Banco Scott', 'Preacher bench', 'banco'],
+  ['banco_45', 'Banco 45° (hiperextensão)', '45° hyperextension bench', 'banco'],
+  ['banco_abd', 'Banco abdominal declinado', 'Decline sit-up bench', 'banco'],
+  // infraestrutura
+  ['rack', 'Rack de agachamento', 'Squat rack / power rack', 'infra'],
+  ['smith', 'Smith machine', 'Smith machine', 'infra'],
+  ['barra_fixa', 'Barra fixa', 'Pull-up bar', 'infra'],
+  ['paralelas', 'Barras paralelas', 'Parallel dip bars', 'infra'],
+  ['caixote', 'Caixote (plyo box)', 'Plyo box', 'infra'],
+  ['step', 'Step / degrau', 'Step / platform', 'infra'],
+  ['cadeira_romana', 'Cadeira romana (elevação de pernas)', "Captain's chair", 'infra'],
+  // peso corporal / solo
+  ['peso_corporal', 'Peso corporal', 'Bodyweight', 'pc'],
+  ['tapete', 'Tapete / colchonete', 'Exercise mat', 'pc'],
+  ['bola_suica', 'Bola suíça', 'Stability ball', 'pc'],
+  ['elastico', 'Elástico (faixa longa)', 'Resistance band', 'pc'],
+  ['mini_band', 'Mini band', 'Mini band', 'pc'],
+  ['roda_abdominal', 'Roda abdominal', 'Ab wheel', 'pc'],
+  ['medicine_ball', 'Medicine ball', 'Medicine ball', 'pc'],
+  ['trx', 'TRX / fitas de suspensão', 'Suspension trainer', 'pc'],
+  ['slider', 'Sliders (discos deslizantes)', 'Gliding discs', 'pc']
+];
+
+var EXD = [
+// ===== PEITO =====
+'supino_reto_barra|Supino reto com barra|Barbell bench press|peito|triceps,ombros|hpush|C|barra_reta,banco_reto,rack|2|H||0|m',
+'supino_reto_halteres|Supino reto com halteres|Dumbbell bench press|peito|triceps,ombros|hpush|C|halteres,banco_reto|1|H|d,r|0|m',
+'supino_reto_halteres_neutra|Supino reto com halteres pegada neutra|Neutral-grip dumbbell bench press|peito|triceps,ombros|hpush|C|halteres,banco_reto|1|H|d,r|0|l',
+'supino_reto_unilateral_halter|Supino reto unilateral com halter|Single-arm dumbbell bench press|peito|triceps,ombros,abdomen|hpush|C|halteres,banco_reto|2|H|d,r|1|m',
+'supino_reto_smith|Supino reto no Smith|Smith machine bench press|peito|triceps,ombros|hpush|C|smith,banco_reto|1|H|d,r|0|m',
+'supino_reto_maq|Supino reto na máquina|Machine chest press|peito|triceps,ombros|hpush|C|supino_maq|1|H|d,r|0|l',
+'supino_reto_maq_unilateral|Supino na máquina unilateral|Single-arm machine chest press|peito|triceps,ombros|hpush|C|supino_maq|1|H|d,r|1|l',
+'supino_polia_em_pe|Supino na polia em pé|Standing cable chest press|peito|triceps,ombros,abdomen|hpush|C|polia_dupla|2|H|d,r|0|l',
+'supino_polia_unilateral|Supino unilateral na polia|Single-arm cable chest press|peito|triceps,ombros,abdomen|hpush|C|polia_baixa,puxador_unilateral|2|H|d,r|1|l',
+'supino_inclinado_barra|Supino inclinado com barra|Incline barbell bench press|peito|ombros,triceps|incline_push|C|barra_reta,banco_inclinado,rack|2|H||0|m',
+'supino_inclinado_halteres|Supino inclinado com halteres|Incline dumbbell press|peito|ombros,triceps|incline_push|C|halteres,banco_inclinado|1|H|d,r|0|m',
+'supino_inclinado_halteres_neutra|Supino inclinado com halteres pegada neutra|Neutral-grip incline dumbbell press|peito|ombros,triceps|incline_push|C|halteres,banco_inclinado|1|H|d,r|0|l',
+'supino_inclinado_unilateral_halter|Supino inclinado unilateral com halter|Single-arm incline dumbbell press|peito|ombros,triceps|incline_push|C|halteres,banco_inclinado|2|H|d,r|1|m',
+'supino_inclinado_smith|Supino inclinado no Smith|Smith machine incline press|peito|ombros,triceps|incline_push|C|smith,banco_inclinado|1|H|d,r|0|m',
+'supino_inclinado_maq|Supino inclinado na máquina|Incline machine chest press|peito|ombros,triceps|incline_push|C|supino_inclinado_maq|1|H|d,r|0|l',
+'supino_inclinado_polia|Supino inclinado na polia|Incline cable press|peito|ombros,triceps|incline_push|C|polia_dupla,banco_inclinado|2|H|d,r|0|l',
+'supino_declinado_barra|Supino declinado com barra|Decline barbell bench press|peito|triceps,ombros|decline_push|C|barra_reta,banco_declinado,rack|2|H||0|m',
+'supino_declinado_halteres|Supino declinado com halteres|Decline dumbbell press|peito|triceps,ombros|decline_push|C|halteres,banco_declinado|2|H|d,r|0|m',
+'supino_declinado_smith|Supino declinado no Smith|Smith machine decline press|peito|triceps,ombros|decline_push|C|smith,banco_declinado|2|H|d,r|0|m',
+'supino_declinado_maq|Supino declinado na máquina|Decline machine chest press|peito|triceps,ombros|decline_push|C|supino_declinado_maq|1|H|d,r|0|l',
+'crucifixo_reto_halteres|Crucifixo reto com halteres|Dumbbell fly|peito|ombros|adduction|I|halteres,banco_reto|2|L|d,r,m|0|m',
+'crucifixo_inclinado_halteres|Crucifixo inclinado com halteres|Incline dumbbell fly|peito|ombros|adduction|I|halteres,banco_inclinado|2|L|d,r,m|0|m',
+'crucifixo_declinado_halteres|Crucifixo declinado com halteres|Decline dumbbell fly|peito|ombros|adduction|I|halteres,banco_declinado|2|L|d,r,m|0|m',
+'crucifixo_reto_polia|Crucifixo reto na polia|Flat bench cable fly|peito|ombros|adduction|I|polia_dupla,banco_reto|2|L|d,r,m,p|0|l',
+'crucifixo_inclinado_polia|Crucifixo inclinado na polia|Incline cable fly|peito|ombros|adduction|I|polia_dupla,banco_inclinado|2|L|d,r,m,p|0|l',
+'peck_deck|Crucifixo na máquina (peck deck)|Pec deck fly|peito|ombros|adduction|I|peck_deck|1|L|d,r,m,p|0|l',
+'peck_deck_unilateral|Peck deck unilateral|Single-arm pec deck fly|peito|ombros|adduction|I|peck_deck|1|L|d,r,m|1|l',
+'crossover_alto|Crossover polia alta|High cable crossover|peito|ombros|adduction|I|polia_dupla|1|L|d,r,m,p|0|l',
+'crossover_medio|Crossover polia média|Mid cable crossover|peito|ombros|adduction|I|polia_dupla|1|L|d,r,m,p|0|l',
+'crossover_baixo|Crossover polia baixa (baixo para cima)|Low-to-high cable fly|peito|ombros|adduction|I|polia_dupla|1|L|d,r,m,p|0|l',
+'crossover_unilateral|Crossover unilateral|Single-arm cable fly|peito|ombros|adduction|I|polia_dupla|2|L|d,r,m|1|l',
+'svend_press|Svend press com anilha|Svend press|peito|ombros,triceps|adduction|I|anilhas|1|L|d,r|0|l',
+'supino_halteres_juntos|Supino com halteres juntos (squeeze press)|Dumbbell squeeze press|peito|triceps,ombros|adduction|C|halteres,banco_reto|1|L|d,r|0|l',
+'pullover_halter|Pullover com halter|Dumbbell pullover|peito|costas,triceps|pullover|C|halteres,banco_reto|2|L|d,r|0|m',
+'flexao_bracos|Flexão de braços|Push-up|peito|triceps,ombros,abdomen|hpush|C|peso_corporal|1|H||0|l',
+'flexao_joelhos|Flexão de braços com joelhos apoiados|Knee push-up|peito|triceps,ombros|hpush|C|peso_corporal|1|L||0|l',
+'flexao_maos_elevadas|Flexão com mãos elevadas|Incline push-up|peito|triceps,ombros|hpush|C|banco_reto|1|L||0|l',
+'flexao_pes_elevados|Flexão com pés elevados|Decline push-up|peito|ombros,triceps|incline_push|C|banco_reto|2|H||0|m',
+'flexao_declinada_suspensa|Flexão no TRX|TRX push-up|peito|triceps,ombros,abdomen|hpush|C|trx|2|H||0|m',
+'flexao_elastico|Flexão com elástico|Banded push-up|peito|triceps,ombros|hpush|C|elastico|2|H||0|m',
+'flexao_mergulho_assistido_peito|Mergulho assistido (peito)|Assisted chest dip|peito|triceps,ombros|decline_push|C|barra_assistida|2|H|d,r|0|m',
+'mergulho_paralelas_peito|Mergulho nas paralelas (peito)|Chest dip|peito|triceps,ombros|decline_push|C|paralelas|3|H||0|h',
+'crucifixo_elastico|Crucifixo com elástico|Banded chest fly|peito|ombros|adduction|I|elastico|1|L|d,r|0|l',
+// ===== COSTAS =====
+'puxada_frente_barra|Puxada frontal na polia|Lat pulldown|costas|biceps,ombros|vpull|C|puxada_alta,barra_lat|1|H|d,r|0|l',
+'puxada_frente_supinada|Puxada frontal supinada|Underhand lat pulldown|costas|biceps|vpull|C|puxada_alta,barra_pulley_reta|1|H|d,r|0|l',
+'puxada_frente_triangulo|Puxada frontal no triângulo|Close-grip neutral pulldown|costas|biceps|vpull|C|puxada_alta,triangulo|1|H|d,r|0|l',
+'puxada_frente_unilateral|Puxada unilateral na polia|Single-arm lat pulldown|costas|biceps|vpull|C|puxada_alta,puxador_unilateral|2|H|d,r|1|l',
+'puxada_atras_nuca|Puxada atrás da nuca|Behind-the-neck pulldown|costas|ombros,biceps|vpull|C|puxada_alta,barra_lat|3|L|d,r|0|h',
+'puxada_maq|Puxada articulada na máquina|Machine pulldown|costas|biceps|vpull|C|puxada_maq|1|H|d,r|0|l',
+'puxada_maq_unilateral|Puxada articulada unilateral|Single-arm machine pulldown|costas|biceps|vpull|C|puxada_maq|1|H|d,r|1|l',
+'puxada_elastico|Puxada com elástico|Banded lat pulldown|costas|biceps|vpull|C|elastico,barra_fixa|1|L|d,r|0|l',
+'pulldown_braco_reto|Pulldown braço reto na polia|Straight-arm pulldown|costas|triceps|pullover|I|polia_alta,barra_pulley_reta|2|L|d,r,m|0|l',
+'pulldown_braco_reto_corda|Pulldown braço reto com corda|Rope straight-arm pulldown|costas|triceps|pullover|I|polia_alta,corda|2|L|d,r,m|0|l',
+'pulldown_braco_reto_unilateral|Pulldown braço reto unilateral|Single-arm straight-arm pulldown|costas|triceps|pullover|I|polia_alta,puxador_unilateral|2|L|d,r,m|1|l',
+'pullover_polia_deitado|Pullover na polia baixa deitado|Lying cable pullover|costas|peito,triceps|pullover|I|polia_baixa,banco_reto,barra_pulley_reta|2|L|d,r|0|l',
+'pullover_maq|Pullover na máquina|Machine pullover|costas|peito,triceps|pullover|I|pullover_maq|1|L|d,r,m|0|l',
+'pullover_barra_w|Pullover com barra W|EZ-bar pullover|costas|peito,triceps|pullover|C|barra_w,banco_reto|2|L|d,r|0|m',
+'barra_fixa_pronada|Barra fixa pronada|Pull-up|costas|biceps,ombros,abdomen|vpull|C|barra_fixa|3|H||0|m',
+'barra_fixa_supinada|Barra fixa supinada|Chin-up|costas|biceps|vpull|C|barra_fixa|3|H||0|m',
+'barra_fixa_neutra|Barra fixa pegada neutra|Neutral-grip pull-up|costas|biceps|vpull|C|barra_fixa|3|H||0|m',
+'barra_fixa_assistida|Barra fixa assistida na máquina|Assisted pull-up|costas|biceps|vpull|C|barra_assistida|1|H|d,r|0|l',
+'barra_fixa_elastico|Barra fixa com elástico|Band-assisted pull-up|costas|biceps|vpull|C|barra_fixa,elastico|2|H||0|l',
+'barra_fixa_lastro|Barra fixa com peso adicional|Weighted pull-up|costas|biceps,ombros|vpull|C|barra_fixa,cinto_lastro,anilhas|3|H||0|m',
+'escapular_barra_fixa|Retração escapular na barra fixa|Scapular pull-up|costas|trapezio|vpull|I|barra_fixa|1|L||0|l',
+'remada_curvada_barra|Remada curvada com barra|Barbell bent-over row|costas|biceps,posteriores,trapezio|hpull|C|barra_reta|2|H||0|h',
+'remada_curvada_supinada|Remada curvada supinada|Underhand barbell row|costas|biceps,posteriores|hpull|C|barra_reta|3|H||0|h',
+'remada_curvada_smith|Remada curvada no Smith|Smith machine bent-over row|costas|biceps,trapezio|hpull|C|smith|2|H|d,r|0|m',
+'remada_curvada_halteres|Remada curvada com halteres|Bent-over dumbbell row|costas|biceps,trapezio,posteriores|hpull|C|halteres|2|H||0|m',
+'remada_cavalinho_maq|Remada cavalinho na máquina|Machine T-bar row|costas|biceps,trapezio|hpull|C|remada_cavalinho_maq|1|H|d,r|0|m',
+'remada_cavalinho_landmine|Remada cavalinho com landmine|Landmine T-bar row|costas|biceps,trapezio,posteriores|hpull|C|landmine,anilhas|2|H||0|m',
+'remada_meadows|Remada Meadows|Meadows row|costas|biceps,ombros|hpull|C|landmine,anilhas|3|H||1|m',
+'remada_unilateral_halter|Remada unilateral com halter (serrote)|One-arm dumbbell row|costas|biceps,trapezio|hpull|C|halteres,banco_reto|1|H|d,r|1|l',
+'remada_apoiada_halteres|Remada apoiada no banco inclinado|Chest-supported dumbbell row|costas|biceps,trapezio,ombros|hpull|C|halteres,banco_inclinado|1|H|d,r|0|l',
+'remada_apoiada_unilateral|Remada apoiada unilateral no banco inclinado|Single-arm chest-supported row|costas|biceps,trapezio|hpull|C|halteres,banco_inclinado|2|H|d,r|1|l',
+'remada_baixa_triangulo|Remada baixa no triângulo|Seated cable row|costas|biceps,trapezio|hpull|C|remo_baixo,triangulo|1|H|d,r|0|l',
+'remada_baixa_barra_reta|Remada baixa com barra reta|Straight-bar seated cable row|costas|biceps,trapezio|hpull|C|remo_baixo,barra_pulley_reta|1|H|d,r|0|l',
+'remada_baixa_pegada_aberta|Remada baixa pegada aberta|Wide-grip seated cable row|costas|trapezio,ombros,biceps|hpull|C|remo_baixo,barra_lat|1|H|d,r|0|l',
+'remada_baixa_unilateral|Remada baixa unilateral|Single-arm seated cable row|costas|biceps,trapezio|hpull|C|remo_baixo,puxador_unilateral|2|H|d,r|1|l',
+'remada_polia_em_pe_unilateral|Remada unilateral em pé na polia|Standing single-arm cable row|costas|biceps,abdomen|hpull|C|polia_baixa,puxador_unilateral|2|H|d,r|1|l',
+'remada_polia_dupla_em_pe|Remada em pé na polia dupla|Standing double cable row|costas|biceps,trapezio|hpull|C|polia_dupla|2|H|d,r|0|l',
+'remada_maq_neutra|Remada sentada na máquina (pegada neutra)|Seated machine row|costas|biceps,trapezio|hpull|C|remada_sentada_maq|1|H|d,r|0|l',
+'remada_maq_unilateral|Remada na máquina unilateral|Single-arm machine row|costas|biceps,trapezio|hpull|C|remada_sentada_maq|1|H|d,r|1|l',
+'remada_alta_maq|Remada alta na máquina|High row machine|costas|trapezio,ombros,biceps|hpull|C|remada_alta_maq|1|H|d,r|0|l',
+'remada_invertida_smith|Remada invertida no Smith|Smith machine inverted row|costas|biceps,trapezio,abdomen|hpull|C|smith|1|H||0|l',
+'remada_invertida_trx|Remada no TRX|TRX row|costas|biceps,trapezio|hpull|C|trx|1|H||0|l',
+'remada_elastico|Remada com elástico|Banded row|costas|biceps,trapezio|hpull|C|elastico|1|L|d,r|0|l',
+'rack_pull|Terra parcial no rack (rack pull)|Rack pull|costas|trapezio,posteriores,gluteos|hinge|C|barra_reta,rack|3|H||0|h',
+'extensao_lombar_banco45|Extensão lombar no banco 45°|45° back extension|costas|gluteos,posteriores|back_ext|C|banco_45|1|L||0|m',
+'extensao_lombar_anilha|Extensão lombar no banco 45° com anilha|Weighted 45° back extension|costas|gluteos,posteriores|back_ext|C|banco_45,anilhas|2|L||0|m',
+'extensao_lombar_maq|Extensão lombar na máquina|Machine back extension|costas|gluteos|back_ext|I|lombar_maq|1|L|d,r|0|m',
+'extensao_lombar_solo|Superman (extensão lombar no solo)|Superman|costas|gluteos|back_ext|I|tapete|1|L||0|l',
+// ===== OMBROS =====
+'desenvolvimento_barra_em_pe|Desenvolvimento militar com barra|Standing barbell overhead press|ombros|triceps,trapezio,abdomen|vpush|C|barra_reta,rack|3|L||0|h',
+'desenvolvimento_barra_sentado|Desenvolvimento com barra sentado|Seated barbell shoulder press|ombros|triceps|vpush|C|barra_reta,banco_ajustavel,rack|2|L||0|h',
+'desenvolvimento_halteres_sentado|Desenvolvimento com halteres sentado|Seated dumbbell shoulder press|ombros|triceps|vpush|C|halteres,banco_ajustavel|1|L|d,r|0|m',
+'desenvolvimento_halteres_em_pe|Desenvolvimento com halteres em pé|Standing dumbbell shoulder press|ombros|triceps,abdomen|vpush|C|halteres|2|L|d,r|0|m',
+'desenvolvimento_arnold|Desenvolvimento Arnold|Arnold press|ombros|triceps|vpush|C|halteres,banco_ajustavel|2|L|d,r|0|m',
+'desenvolvimento_unilateral_halter|Desenvolvimento unilateral com halter|Single-arm dumbbell press|ombros|triceps,abdomen|vpush|C|halteres|2|L|d,r|1|m',
+'desenvolvimento_smith|Desenvolvimento no Smith|Smith machine shoulder press|ombros|triceps|vpush|C|smith,banco_ajustavel|1|L|d,r|0|m',
+'desenvolvimento_maq|Desenvolvimento na máquina|Machine shoulder press|ombros|triceps|vpush|C|ombro_maq|1|L|d,r|0|l',
+'desenvolvimento_maq_unilateral|Desenvolvimento na máquina unilateral|Single-arm machine shoulder press|ombros|triceps|vpush|C|ombro_maq|1|L|d,r|1|l',
+'desenvolvimento_kettlebell|Desenvolvimento com kettlebell|Kettlebell overhead press|ombros|triceps,abdomen|vpush|C|kettlebell|2|L||1|m',
+'desenvolvimento_landmine|Desenvolvimento landmine unilateral|Landmine press|ombros|peito,triceps|vpush|C|landmine,anilhas|2|L||1|l',
+'desenvolvimento_polia|Desenvolvimento na polia sentado|Seated cable shoulder press|ombros|triceps|vpush|C|polia_baixa,banco_ajustavel,puxador_unilateral|2|L|d,r|1|l',
+'flexao_pike|Flexão pike|Pike push-up|ombros|triceps|vpush|C|peso_corporal|2|L||0|m',
+'flexao_pike_elevada|Flexão pike com pés elevados|Elevated pike push-up|ombros|triceps|vpush|C|caixote|3|L||0|m',
+'elevacao_lateral_halteres|Elevação lateral com halteres|Dumbbell lateral raise|ombros||lateral_raise|I|halteres|1|L|d,r,m,p|0|l',
+'elevacao_lateral_sentado|Elevação lateral sentado|Seated lateral raise|ombros||lateral_raise|I|halteres,banco_ajustavel|1|L|d,r,m|0|l',
+'elevacao_lateral_apoiada|Elevação lateral inclinada de lado no banco|Incline-bench side lying lateral raise|ombros||lateral_raise|I|halteres,banco_inclinado|2|L|d,r,m|1|l',
+'elevacao_lateral_polia_unilateral|Elevação lateral na polia unilateral|Single-arm cable lateral raise|ombros||lateral_raise|I|polia_baixa,puxador_unilateral|1|L|d,r,m,p|1|l',
+'elevacao_lateral_polia_cruzada|Elevação lateral na polia por trás do corpo|Behind-the-body cable lateral raise|ombros||lateral_raise|I|polia_dupla|2|L|d,r,m|1|l',
+'elevacao_lateral_maq|Elevação lateral na máquina|Machine lateral raise|ombros||lateral_raise|I|elevacao_lateral_maq|1|L|d,r,m,p|0|l',
+'elevacao_lateral_elastico|Elevação lateral com elástico|Banded lateral raise|ombros||lateral_raise|I|elastico|1|L|d,r|0|l',
+'remada_alta_barra_w|Remada alta com barra W|EZ-bar upright row|ombros|trapezio,biceps|lateral_raise|C|barra_w|2|L||0|m',
+'remada_alta_halteres|Remada alta com halteres|Dumbbell upright row|ombros|trapezio,biceps|lateral_raise|C|halteres|1|L|d,r|0|m',
+'remada_alta_polia|Remada alta na polia|Cable upright row|ombros|trapezio,biceps|lateral_raise|C|polia_baixa,barra_pulley_reta|1|L|d,r|0|l',
+'elevacao_frontal_halteres|Elevação frontal com halteres|Dumbbell front raise|ombros|peito|front_raise|I|halteres|1|L|d,r,m|0|l',
+'elevacao_frontal_barra|Elevação frontal com barra|Barbell front raise|ombros|peito|front_raise|I|barra_reta|1|L|d,r|0|l',
+'elevacao_frontal_anilha|Elevação frontal com anilha|Plate front raise|ombros|peito|front_raise|I|anilhas|1|L|d,r|0|l',
+'elevacao_frontal_polia|Elevação frontal na polia|Cable front raise|ombros|peito|front_raise|I|polia_baixa,barra_pulley_reta|1|L|d,r,m|0|l',
+'elevacao_frontal_corda|Elevação frontal com corda|Rope front raise|ombros|peito|front_raise|I|polia_baixa,corda|1|L|d,r,m|0|l',
+'crucifixo_inverso_halteres|Crucifixo inverso com halteres|Bent-over reverse fly|ombros|trapezio,costas|rear_delt|I|halteres|2|L|d,r,m|0|m',
+'crucifixo_inverso_apoiado|Crucifixo inverso apoiado no banco inclinado|Chest-supported reverse fly|ombros|trapezio,costas|rear_delt|I|halteres,banco_inclinado|1|L|d,r,m|0|l',
+'crucifixo_inverso_maq|Crucifixo inverso no peck deck|Reverse pec deck|ombros|trapezio,costas|rear_delt|I|peck_deck|1|L|d,r,m,p|0|l',
+'crucifixo_inverso_polia|Crucifixo inverso na polia dupla|Cable reverse fly|ombros|trapezio,costas|rear_delt|I|polia_dupla|2|L|d,r,m|0|l',
+'crucifixo_inverso_polia_unilateral|Crucifixo inverso unilateral na polia|Single-arm cable reverse fly|ombros|trapezio,costas|rear_delt|I|polia_dupla|2|L|d,r,m|1|l',
+'crucifixo_inverso_elastico|Crucifixo inverso com elástico|Banded reverse fly|ombros|trapezio|rear_delt|I|elastico|1|L|d,r|0|l',
+'face_pull|Face pull na polia|Face pull|ombros|trapezio,costas|rear_delt|I|polia_alta,corda|1|L|d,r,m|0|l',
+'face_pull_elastico|Face pull com elástico|Banded face pull|ombros|trapezio|rear_delt|I|elastico|1|L|d,r|0|l',
+'elevacao_y_inclinado|Elevação em Y no banco inclinado|Incline Y raise|ombros|trapezio|rear_delt|I|halteres,banco_inclinado|2|L|d,r|0|l',
+// ===== TRAPEZIO =====
+'encolhimento_halteres|Encolhimento com halteres|Dumbbell shrug|trapezio|antebraco|shrug|I|halteres|1|L|d,r|0|l',
+'encolhimento_barra|Encolhimento com barra|Barbell shrug|trapezio|antebraco|shrug|I|barra_reta|1|L|d,r|0|l',
+'encolhimento_smith|Encolhimento no Smith|Smith machine shrug|trapezio|antebraco|shrug|I|smith|1|L|d,r|0|l',
+'encolhimento_maq|Encolhimento na máquina|Machine shrug|trapezio||shrug|I|encolhimento_maq|1|L|d,r|0|l',
+'encolhimento_polia|Encolhimento na polia|Cable shrug|trapezio||shrug|I|polia_baixa,barra_pulley_reta|1|L|d,r|0|l',
+'encolhimento_barra_hex|Encolhimento com barra hexagonal|Trap bar shrug|trapezio|antebraco|shrug|I|barra_hex|1|L||0|l',
+'encolhimento_apoiado_halteres|Encolhimento apoiado no banco inclinado|Chest-supported shrug|trapezio||shrug|I|halteres,banco_inclinado|1|L|d,r|0|l',
+'encolhimento_unilateral_polia|Encolhimento unilateral na polia|Single-arm cable shrug|trapezio||shrug|I|polia_baixa,puxador_unilateral|1|L|d,r|1|l',
+'caminhada_fazendeiro|Caminhada do fazendeiro|Farmer carry|trapezio|antebraco,abdomen|shrug|C|halteres|1|L||0|m',
+// ===== BICEPS =====
+'rosca_direta_barra_reta|Rosca direta com barra reta|Barbell curl|biceps|antebraco|curl_neutral|I|barra_reta|1|L|d,r|0|l',
+'rosca_direta_barra_w|Rosca direta com barra W|EZ-bar curl|biceps|antebraco|curl_neutral|I|barra_w|1|L|d,r,m|0|l',
+'rosca_direta_halteres|Rosca direta com halteres|Dumbbell curl|biceps|antebraco|curl_neutral|I|halteres|1|L|d,r,m|0|l',
+'rosca_alternada_supinando|Rosca alternada com supinação|Alternating supinating curl|biceps|antebraco|curl_neutral|I|halteres|1|L|d,r|1|l',
+'rosca_martelo_halteres|Rosca martelo|Hammer curl|biceps|antebraco|curl_neutral|I|halteres|1|L|d,r,m|0|l',
+'rosca_martelo_cruzada|Rosca martelo cruzada|Cross-body hammer curl|biceps|antebraco|curl_neutral|I|halteres|1|L|d,r|1|l',
+'rosca_martelo_corda|Rosca martelo na polia com corda|Rope hammer curl|biceps|antebraco|curl_neutral|I|polia_baixa,corda|1|L|d,r,m|0|l',
+'rosca_inclinada_halteres|Rosca inclinada com halteres|Incline dumbbell curl|biceps|antebraco|curl_lengthened|I|halteres,banco_inclinado|2|L|d,r,m|0|l',
+'rosca_inclinada_polia|Rosca inclinada na polia baixa|Incline cable curl|biceps|antebraco|curl_lengthened|I|polia_baixa,banco_inclinado,barra_pulley_reta|2|L|d,r,m|0|l',
+'rosca_bayesian|Rosca Bayesian na polia|Bayesian cable curl|biceps|antebraco|curl_lengthened|I|polia_baixa,puxador_unilateral|2|L|d,r,m|1|l',
+'rosca_scott_barra_w|Rosca Scott com barra W|EZ-bar preacher curl|biceps|antebraco|curl_shortened|I|barra_w,banco_scott|1|L|d,r|0|m',
+'rosca_scott_barra_reta|Rosca Scott com barra reta|Straight-bar preacher curl|biceps|antebraco|curl_shortened|I|barra_reta,banco_scott|1|L|d,r|0|m',
+'rosca_scott_halter|Rosca Scott unilateral com halter|Single-arm dumbbell preacher curl|biceps|antebraco|curl_shortened|I|halteres,banco_scott|1|L|d,r,m|1|l',
+'rosca_scott_maq|Rosca Scott na máquina|Machine preacher curl|biceps|antebraco|curl_shortened|I|rosca_maq|1|L|d,r,m,p|0|l',
+'rosca_scott_polia|Rosca Scott na polia|Cable preacher curl|biceps|antebraco|curl_shortened|I|polia_baixa,banco_scott,barra_pulley_reta|2|L|d,r,m|0|l',
+'rosca_concentrada|Rosca concentrada|Concentration curl|biceps|antebraco|curl_shortened|I|halteres,banco_reto|1|L|d,r,m|1|l',
+'rosca_aranha|Rosca aranha (spider curl)|Spider curl|biceps|antebraco|curl_shortened|I|barra_w,banco_inclinado|2|L|d,r|0|l',
+'rosca_polia_barra|Rosca na polia baixa com barra|Cable curl|biceps|antebraco|curl_neutral|I|polia_baixa,barra_pulley_reta|1|L|d,r,m,p|0|l',
+'rosca_polia_corda|Rosca na polia com corda|Rope cable curl|biceps|antebraco|curl_neutral|I|polia_baixa,corda|1|L|d,r,m|0|l',
+'rosca_polia_unilateral|Rosca unilateral na polia|Single-arm cable curl|biceps|antebraco|curl_neutral|I|polia_baixa,puxador_unilateral|1|L|d,r,m|1|l',
+'rosca_polia_dupla_alta|Rosca bíceps na polia dupla alta|Double high cable curl|biceps||curl_shortened|I|polia_dupla|2|L|d,r,m|0|l',
+'rosca_zottman|Rosca Zottman|Zottman curl|biceps|antebraco|curl_neutral|I|halteres|2|L|d,r|0|l',
+'rosca_elastico|Rosca com elástico|Banded curl|biceps|antebraco|curl_neutral|I|elastico|1|L|d,r|0|l',
+'rosca_trx|Rosca no TRX|TRX biceps curl|biceps|antebraco|curl_lengthened|I|trx|2|L||0|l',
+'rosca_deitada_polia|Rosca deitada na polia baixa|Lying cable curl|biceps|antebraco|curl_lengthened|I|polia_baixa,banco_reto,barra_pulley_reta|2|L|d,r|0|l',
+// ===== TRICEPS =====
+'triceps_pulley_barra_reta|Tríceps pulley com barra reta|Straight-bar triceps pushdown|triceps||triceps_pushdown|I|polia_alta,barra_pulley_reta|1|L|d,r,m,p|0|l',
+'triceps_pulley_barra_v|Tríceps pulley com barra V|V-bar triceps pushdown|triceps||triceps_pushdown|I|polia_alta,barra_pulley_v|1|L|d,r,m,p|0|l',
+'triceps_pulley_corda|Tríceps corda|Rope triceps pushdown|triceps||triceps_pushdown|I|polia_alta,corda|1|L|d,r,m,p|0|l',
+'triceps_pulley_unilateral|Tríceps pulley unilateral|Single-arm triceps pushdown|triceps||triceps_pushdown|I|polia_alta,puxador_unilateral|1|L|d,r,m|1|l',
+'triceps_pulley_inverso|Tríceps pulley inverso (pegada supinada)|Reverse-grip triceps pushdown|triceps||triceps_pushdown|I|polia_alta,barra_pulley_reta|2|L|d,r,m|0|l',
+'triceps_maq|Tríceps na máquina|Machine triceps extension|triceps||triceps_pushdown|I|triceps_maq|1|L|d,r,m|0|l',
+'triceps_coice_halter|Tríceps coice com halter|Dumbbell triceps kickback|triceps||triceps_pushdown|I|halteres,banco_reto|1|L|d,r,m|1|l',
+'triceps_coice_polia|Tríceps coice na polia|Cable triceps kickback|triceps||triceps_pushdown|I|polia_baixa,puxador_unilateral|1|L|d,r,m|1|l',
+'triceps_elastico|Tríceps com elástico|Banded triceps pushdown|triceps||triceps_pushdown|I|elastico|1|L|d,r|0|l',
+'triceps_testa_barra_w|Tríceps testa com barra W|EZ-bar skull crusher|triceps||triceps_overhead|I|barra_w,banco_reto|2|L|d,r|0|m',
+'triceps_testa_halteres|Tríceps testa com halteres|Dumbbell skull crusher|triceps||triceps_overhead|I|halteres,banco_reto|2|L|d,r|0|m',
+'triceps_testa_polia|Tríceps testa na polia|Cable skull crusher|triceps||triceps_overhead|I|polia_baixa,banco_reto,barra_pulley_reta|2|L|d,r,m|0|l',
+'triceps_frances_halter|Tríceps francês com halter|Overhead dumbbell extension|triceps||triceps_overhead|I|halteres,banco_ajustavel|1|L|d,r,m|0|m',
+'triceps_frances_unilateral|Tríceps francês unilateral|Single-arm overhead extension|triceps||triceps_overhead|I|halteres,banco_ajustavel|1|L|d,r,m|1|l',
+'triceps_frances_barra_w|Tríceps francês com barra W|EZ-bar overhead extension|triceps||triceps_overhead|I|barra_w,banco_ajustavel|2|L|d,r|0|m',
+'triceps_frances_polia_corda|Tríceps francês na polia com corda|Overhead cable rope extension|triceps||triceps_overhead|I|polia_baixa,corda|1|L|d,r,m,p|0|l',
+'triceps_frances_polia_unilateral|Tríceps francês unilateral na polia|Single-arm overhead cable extension|triceps||triceps_overhead|I|polia_baixa,puxador_unilateral|2|L|d,r,m|1|l',
+'triceps_banco|Tríceps no banco (mergulho no banco)|Bench dip|triceps|ombros,peito|triceps_press|C|banco_reto|1|L||0|m',
+'mergulho_paralelas_triceps|Mergulho nas paralelas (tríceps)|Triceps dip|triceps|peito,ombros|triceps_press|C|paralelas|3|L||0|h',
+'mergulho_assistido_triceps|Mergulho assistido (tríceps)|Assisted triceps dip|triceps|peito,ombros|triceps_press|C|barra_assistida|1|L|d,r|0|m',
+'mergulho_maq|Mergulho na máquina|Machine dip|triceps|peito,ombros|triceps_press|C|mergulho_maq|1|L|d,r|0|l',
+'supino_fechado_barra|Supino fechado com barra|Close-grip bench press|triceps|peito,ombros|triceps_press|C|barra_reta,banco_reto,rack|2|L||0|m',
+'supino_fechado_smith|Supino fechado no Smith|Smith machine close-grip press|triceps|peito,ombros|triceps_press|C|smith,banco_reto|2|L|d,r|0|m',
+'supino_fechado_halteres|Supino fechado com halteres|Close-grip dumbbell press|triceps|peito,ombros|triceps_press|C|halteres,banco_reto|2|L|d,r|0|m',
+'flexao_diamante|Flexão diamante|Diamond push-up|triceps|peito,ombros|triceps_press|C|peso_corporal|2|L||0|m',
+'flexao_fechada|Flexão de braços fechada|Close-grip push-up|triceps|peito,ombros|triceps_press|C|peso_corporal|1|L||0|l',
+// ===== ANTEBRACO =====
+'rosca_punho_barra|Rosca de punho com barra|Barbell wrist curl|antebraco||forearm_flex|I|barra_reta,banco_reto|1|L|d,r|0|l',
+'rosca_punho_halteres|Rosca de punho com halteres|Dumbbell wrist curl|antebraco||forearm_flex|I|halteres,banco_reto|1|L|d,r|1|l',
+'rosca_punho_polia|Rosca de punho na polia|Cable wrist curl|antebraco||forearm_flex|I|polia_baixa,barra_pulley_reta|1|L|d,r|0|l',
+'rosca_punho_inversa_barra|Rosca de punho inversa com barra|Barbell reverse wrist curl|antebraco||forearm_ext|I|barra_reta,banco_reto|1|L|d,r|0|l',
+'rosca_punho_inversa_halteres|Rosca de punho inversa com halteres|Dumbbell reverse wrist curl|antebraco||forearm_ext|I|halteres,banco_reto|1|L|d,r|1|l',
+'rosca_inversa_barra|Rosca inversa com barra|Reverse barbell curl|antebraco|biceps|forearm_ext|I|barra_w|1|L|d,r|0|l',
+'rosca_inversa_polia|Rosca inversa na polia|Reverse cable curl|antebraco|biceps|forearm_ext|I|polia_baixa,barra_pulley_reta|1|L|d,r|0|l',
+'pendurado_barra_fixa|Pendurado na barra fixa|Dead hang|antebraco|costas|forearm_flex|I|barra_fixa|1|L||0|l',
+// ===== QUADRICEPS =====
+'agachamento_livre_barra|Agachamento livre com barra|Barbell back squat|quadriceps|gluteos,posteriores,abdomen|squat|C|barra_reta,rack|3|H||0|h',
+'agachamento_frontal_barra|Agachamento frontal|Barbell front squat|quadriceps|gluteos,abdomen|squat|C|barra_reta,rack|3|H||0|h',
+'agachamento_caixote|Agachamento no caixote|Box squat|quadriceps|gluteos,posteriores|squat|C|barra_reta,rack,caixote|3|H||0|h',
+'agachamento_barra_hex|Agachamento com barra hexagonal|Trap bar squat|quadriceps|gluteos,posteriores|squat|C|barra_hex|2|H||0|m',
+'agachamento_smith|Agachamento no Smith|Smith machine squat|quadriceps|gluteos|squat|C|smith|1|H|d,r|0|m',
+'agachamento_smith_pes_frente|Agachamento no Smith com pés à frente|Smith machine feet-forward squat|quadriceps|gluteos|squat|C|smith|2|H|d,r|0|m',
+'agachamento_hack|Agachamento hack|Hack squat|quadriceps|gluteos|squat|C|hack_squat|1|H|d,r|0|m',
+'agachamento_hack_unilateral|Agachamento hack unilateral|Single-leg hack squat|quadriceps|gluteos|squat|C|hack_squat|2|H|d,r|1|m',
+'agachamento_pendulo|Agachamento pêndulo|Pendulum squat|quadriceps|gluteos|squat|C|pendulo_squat|2|H|d,r|0|l',
+'agachamento_v_squat|Agachamento V-squat|V-squat|quadriceps|gluteos|squat|C|v_squat|1|H|d,r|0|m',
+'agachamento_maq|Agachamento na máquina guiada|Machine squat|quadriceps|gluteos|squat|C|agachamento_maq|1|H|d,r|0|m',
+'leg_press_45|Leg press 45°|45° leg press|quadriceps|gluteos,posteriores|squat|C|leg_press_45|1|H|d,r|0|m',
+'leg_press_45_pes_baixos|Leg press 45° pés baixos e juntos|Low-stance leg press|quadriceps|gluteos|squat|C|leg_press_45|1|H|d,r|0|m',
+'leg_press_45_unilateral|Leg press 45° unilateral|Single-leg 45° leg press|quadriceps|gluteos|squat|C|leg_press_45|2|H|d,r|1|m',
+'leg_press_horizontal|Leg press horizontal|Horizontal leg press|quadriceps|gluteos|squat|C|leg_press_horiz|1|H|d,r|0|l',
+'leg_press_horizontal_unilateral|Leg press horizontal unilateral|Single-leg horizontal leg press|quadriceps|gluteos|squat|C|leg_press_horiz|1|H|d,r|1|l',
+'agachamento_goblet|Agachamento goblet|Goblet squat|quadriceps|gluteos,abdomen|squat|C|halteres|1|H|d,r|0|l',
+'agachamento_goblet_kettlebell|Agachamento goblet com kettlebell|Kettlebell goblet squat|quadriceps|gluteos,abdomen|squat|C|kettlebell|1|H||0|l',
+'agachamento_halteres|Agachamento com halteres nas mãos|Dumbbell squat|quadriceps|gluteos|squat|C|halteres|1|H|d,r|0|l',
+'agachamento_peso_corporal|Agachamento livre sem carga|Bodyweight squat|quadriceps|gluteos|squat|C|peso_corporal|1|H||0|l',
+'agachamento_parede|Cadeirinha na parede|Wall sit|quadriceps|gluteos|squat|I|peso_corporal|1|L||0|l',
+'agachamento_pistol_caixote|Agachamento unilateral no caixote|Box pistol squat|quadriceps|gluteos|squat|C|caixote|3|H||1|m',
+'agachamento_bulgaro|Agachamento búlgaro com halteres|Bulgarian split squat|quadriceps|gluteos,posteriores|lunge|C|halteres,banco_reto|2|H|d,r|1|m',
+'agachamento_bulgaro_smith|Agachamento búlgaro no Smith|Smith machine Bulgarian split squat|quadriceps|gluteos|lunge|C|smith,banco_reto|2|H|d,r|1|m',
+'agachamento_bulgaro_peso_corporal|Agachamento búlgaro sem carga|Bodyweight Bulgarian split squat|quadriceps|gluteos|lunge|C|banco_reto|1|H||1|l',
+'afundo_halteres|Afundo com halteres|Dumbbell lunge|quadriceps|gluteos,posteriores|lunge|C|halteres|1|H|d,r|0|m',
+'afundo_barra|Afundo com barra|Barbell lunge|quadriceps|gluteos,posteriores|lunge|C|barra_reta,rack|3|H||0|h',
+'afundo_smith|Afundo no Smith|Smith machine lunge|quadriceps|gluteos|lunge|C|smith|2|H|d,r|0|m',
+'afundo_estacionario|Afundo estacionário (split squat)|Split squat|quadriceps|gluteos|lunge|C|halteres|1|H|d,r|1|m',
+'afundo_caminhando|Afundo caminhando|Walking lunge|quadriceps|gluteos,posteriores|lunge|C|halteres|2|H||0|m',
+'afundo_reverso_halteres|Afundo reverso com halteres|Reverse lunge|quadriceps|gluteos,posteriores|lunge|C|halteres|2|H|d,r|0|m',
+'afundo_reverso_smith|Afundo reverso no Smith|Smith machine reverse lunge|quadriceps|gluteos|lunge|C|smith|2|H|d,r|0|m',
+'afundo_peso_corporal|Afundo sem carga|Bodyweight lunge|quadriceps|gluteos|lunge|C|peso_corporal|1|H||0|l',
+'step_up_halteres|Subida no caixote com halteres|Dumbbell step-up|quadriceps|gluteos|lunge|C|halteres,caixote|1|H|d,r|1|m',
+'step_up_peso_corporal|Subida no step|Step-up|quadriceps|gluteos|lunge|C|step|1|L||1|l',
+'cadeira_extensora|Cadeira extensora|Leg extension|quadriceps||knee_ext|I|cadeira_extensora|1|L|d,r,m,p|0|m',
+'cadeira_extensora_unilateral|Cadeira extensora unilateral|Single-leg extension|quadriceps||knee_ext|I|cadeira_extensora|1|L|d,r,m|1|m',
+'extensao_joelho_polia|Extensão de joelho na polia|Cable leg extension|quadriceps||knee_ext|I|polia_baixa,tornozeleira,banco_reto|2|L|d,r|1|m',
+'sissy_squat|Sissy squat|Sissy squat|quadriceps||knee_ext|I|peso_corporal|3|L||0|h',
+// ===== POSTERIORES =====
+'mesa_flexora|Mesa flexora|Lying leg curl|posteriores|panturrilha|knee_flex|I|mesa_flexora|1|L|d,r,m,p|0|l',
+'mesa_flexora_unilateral|Mesa flexora unilateral|Single-leg lying curl|posteriores|panturrilha|knee_flex|I|mesa_flexora|1|L|d,r,m|1|l',
+'cadeira_flexora|Cadeira flexora|Seated leg curl|posteriores|panturrilha|knee_flex|I|cadeira_flexora|1|L|d,r,m,p|0|l',
+'cadeira_flexora_unilateral|Cadeira flexora unilateral|Single-leg seated curl|posteriores|panturrilha|knee_flex|I|cadeira_flexora|1|L|d,r,m|1|l',
+'flexora_em_pe|Flexora em pé|Standing leg curl|posteriores|panturrilha|knee_flex|I|flexora_pe|1|L|d,r,m|1|l',
+'flexora_polia|Flexora na polia com tornozeleira|Cable leg curl|posteriores||knee_flex|I|polia_baixa,tornozeleira|2|L|d,r|1|l',
+'flexora_bola_suica|Flexora com bola suíça|Stability ball leg curl|posteriores|gluteos|knee_flex|I|bola_suica|2|L||0|l',
+'flexora_slider|Flexora com sliders|Slider leg curl|posteriores|gluteos|knee_flex|I|slider|2|L||0|l',
+'flexora_halter_banco|Flexora com halter no banco|Dumbbell leg curl|posteriores||knee_flex|I|halteres,banco_reto|2|L|d,r|0|m',
+'flexora_nordica|Flexora nórdica|Nordic hamstring curl|posteriores|gluteos|knee_flex|C|peso_corporal|3|L||0|m',
+'stiff_barra|Stiff com barra|Barbell Romanian deadlift|posteriores|gluteos,costas|hinge|C|barra_reta|2|H||0|h',
+'stiff_halteres|Stiff com halteres|Dumbbell Romanian deadlift|posteriores|gluteos,costas|hinge|C|halteres|1|H|d,r|0|m',
+'stiff_smith|Stiff no Smith|Smith machine Romanian deadlift|posteriores|gluteos,costas|hinge|C|smith|2|H|d,r|0|m',
+'stiff_unilateral_halter|Stiff unilateral com halter|Single-leg Romanian deadlift|posteriores|gluteos,abdomen|hinge|C|halteres|2|H|d,r|1|m',
+'stiff_kettlebell|Stiff com kettlebell|Kettlebell Romanian deadlift|posteriores|gluteos,costas|hinge|C|kettlebell|1|H||0|m',
+'stiff_polia|Stiff na polia baixa|Cable Romanian deadlift|posteriores|gluteos|hinge|C|polia_baixa,barra_pulley_reta|2|H|d,r|0|m',
+'terra_romeno_barra|Terra romeno|Romanian deadlift|posteriores|gluteos,costas|hinge|C|barra_reta|2|H||0|h',
+'terra_convencional|Levantamento terra|Conventional deadlift|posteriores|gluteos,costas,quadriceps|hinge|C|barra_reta|3|H||0|h',
+'terra_sumo|Terra sumô|Sumo deadlift|posteriores|gluteos,quadriceps,costas|hinge|C|barra_reta|3|H||0|h',
+'terra_barra_hex|Terra com barra hexagonal|Trap bar deadlift|posteriores|gluteos,quadriceps,costas|hinge|C|barra_hex|2|H||0|m',
+'bom_dia_barra|Bom dia com barra|Barbell good morning|posteriores|costas,gluteos|hinge|C|barra_reta,rack|3|L||0|h',
+'bom_dia_smith|Bom dia no Smith|Smith machine good morning|posteriores|costas,gluteos|hinge|C|smith|3|L|d,r|0|h',
+'swing_kettlebell|Swing com kettlebell|Kettlebell swing|posteriores|gluteos,costas|hinge|C|kettlebell|2|H||0|m',
+'puxada_quadril_polia|Puxada de quadril na polia (pull-through)|Cable pull-through|posteriores|gluteos|hinge|C|polia_baixa,corda|2|L|d,r|0|l',
+// ===== GLUTEOS =====
+'elevacao_pelvica_barra|Elevação pélvica com barra|Barbell hip thrust|gluteos|posteriores,quadriceps|hip_thrust|C|barra_reta,banco_reto|2|H||0|m',
+'elevacao_pelvica_smith|Elevação pélvica no Smith|Smith machine hip thrust|gluteos|posteriores|hip_thrust|C|smith,banco_reto|2|H|d,r|0|m',
+'elevacao_pelvica_maq|Elevação pélvica na máquina|Machine hip thrust|gluteos|posteriores|hip_thrust|C|hip_thrust_maq|1|H|d,r|0|l',
+'elevacao_pelvica_halter|Elevação pélvica com halter|Dumbbell hip thrust|gluteos|posteriores|hip_thrust|C|halteres,banco_reto|1|H|d,r|0|l',
+'elevacao_pelvica_unilateral|Elevação pélvica unilateral|Single-leg hip thrust|gluteos|posteriores|hip_thrust|C|banco_reto|2|H||1|l',
+'elevacao_pelvica_mini_band|Elevação pélvica com mini band|Banded hip thrust|gluteos|posteriores|hip_thrust|C|banco_reto,mini_band|1|L||0|l',
+'ponte_gluteo|Ponte de glúteos no solo|Glute bridge|gluteos|posteriores|hip_thrust|C|tapete|1|L||0|l',
+'ponte_gluteo_unilateral|Ponte de glúteos unilateral|Single-leg glute bridge|gluteos|posteriores|hip_thrust|C|tapete|2|L||1|l',
+'ponte_gluteo_barra|Ponte de glúteos com barra|Barbell glute bridge|gluteos|posteriores|hip_thrust|C|barra_reta,tapete|2|H||0|m',
+'ponte_gluteo_bola|Ponte de glúteos com pés na bola|Stability ball glute bridge|gluteos|posteriores|hip_thrust|C|bola_suica|2|L||0|l',
+'gluteo_4_apoios_polia|Glúteo 4 apoios na polia|Cable glute kickback|gluteos|posteriores|hip_thrust|I|polia_baixa,tornozeleira|1|L|d,r,m|1|l',
+'gluteo_coice_polia_em_pe|Coice em pé na polia|Standing cable kickback|gluteos|posteriores|hip_thrust|I|polia_baixa,tornozeleira|1|L|d,r|1|l',
+'gluteo_maq|Glúteo na máquina (coice)|Glute kickback machine|gluteos|posteriores|hip_thrust|I|gluteo_maq|1|L|d,r,m|1|l',
+'gluteo_4_apoios_peso_corporal|Coice em 4 apoios (donkey kick)|Donkey kick|gluteos||hip_thrust|I|tapete|1|L||1|l',
+'gluteo_4_apoios_mini_band|Coice em 4 apoios com mini band|Banded donkey kick|gluteos||hip_thrust|I|tapete,mini_band|1|L||1|l',
+'extensao_quadril_banco45|Extensão de quadril no banco 45°|45° glute hip extension|gluteos|posteriores,costas|hinge|C|banco_45|1|L||0|m',
+'agachamento_sumo_halter|Agachamento sumô com halter|Dumbbell sumo squat|gluteos|quadriceps,posteriores|squat|C|halteres|1|H|d,r|0|l',
+'agachamento_sumo_kettlebell|Agachamento sumô com kettlebell|Kettlebell sumo squat|gluteos|quadriceps,posteriores|squat|C|kettlebell|1|H||0|l',
+'leg_press_pes_altos|Leg press 45° pés altos e afastados|High-stance leg press|gluteos|quadriceps,posteriores|squat|C|leg_press_45|1|H|d,r|0|m',
+'leg_press_horizontal_pes_altos|Leg press horizontal pés altos|High-stance horizontal leg press|gluteos|quadriceps,posteriores|squat|C|leg_press_horiz|1|H|d,r|0|l',
+'agachamento_smith_gluteo|Agachamento no Smith foco em glúteos|Smith machine glute squat|gluteos|quadriceps,posteriores|squat|C|smith|2|H|d,r|0|m',
+'afundo_cruzado|Afundo cruzado (curtsy lunge)|Curtsy lunge|gluteos|quadriceps|lunge|C|halteres|2|H|d,r|1|m',
+'afundo_cruzado_smith|Afundo cruzado no Smith|Smith machine curtsy lunge|gluteos|quadriceps|lunge|C|smith|2|H|d,r|1|m',
+'passada_gluteo_halteres|Passada longa com halteres (foco glúteo)|Long-stride lunge|gluteos|quadriceps,posteriores|lunge|C|halteres|2|H|d,r|0|m',
+'step_up_alto_gluteo|Subida em caixote alto (foco glúteo)|High box step-up|gluteos|quadriceps|lunge|C|halteres,caixote|2|H|d,r|1|m',
+'abdutora_maq|Cadeira abdutora|Hip abduction machine|gluteos||abduction|I|cadeira_abdutora|1|L|d,r,m,p|0|l',
+'abdutora_maq_inclinada|Cadeira abdutora com tronco inclinado à frente|Forward-lean hip abduction|gluteos||abduction|I|cadeira_abdutora|1|L|d,r,m|0|l',
+'abducao_polia|Abdução de quadril na polia|Cable hip abduction|gluteos||abduction|I|polia_baixa,tornozeleira|1|L|d,r,m|1|l',
+'abducao_deitado_lateral|Abdução lateral deitado|Side-lying hip abduction|gluteos||abduction|I|tapete|1|L||1|l',
+'abducao_elastico_em_pe|Abdução em pé com mini band|Standing banded hip abduction|gluteos||abduction|I|mini_band|1|L||1|l',
+'caminhada_lateral_mini_band|Caminhada lateral com mini band|Lateral band walk|gluteos||abduction|I|mini_band|1|L||0|l',
+'concha_mini_band|Concha (clamshell) com mini band|Banded clamshell|gluteos||abduction|I|mini_band,tapete|1|L||1|l',
+'fire_hydrant|Fire hydrant (abdução em 4 apoios)|Fire hydrant|gluteos||abduction|I|tapete|1|L||1|l',
+'abducao_sentado_mini_band|Abdução sentado com mini band|Seated banded abduction|gluteos||abduction|I|mini_band,banco_reto|1|L||0|l',
+// ===== ADUTORES =====
+'adutora_maq|Cadeira adutora|Hip adduction machine|quadriceps||hip_adduction|I|cadeira_adutora|1|L|d,r,m|0|l',
+'adutora_polia|Adução de quadril na polia|Cable hip adduction|quadriceps||hip_adduction|I|polia_baixa,tornozeleira|1|L|d,r|1|l',
+'aducao_deitado_lateral|Adução lateral deitado|Side-lying hip adduction|quadriceps||hip_adduction|I|tapete|1|L||1|l',
+'aducao_bola_entre_joelhos|Adução com bola entre os joelhos|Ball squeeze adduction|quadriceps||hip_adduction|I|medicine_ball,tapete|1|L||0|l',
+'aducao_slider_lateral|Afundo lateral deslizante|Slider lateral lunge|quadriceps|gluteos|hip_adduction|C|slider|2|L||1|m',
+'afundo_lateral_halter|Afundo lateral com halter|Dumbbell lateral lunge|quadriceps|gluteos|lunge|C|halteres|2|H|d,r|1|m',
+// ===== PANTURRILHA =====
+'panturrilha_em_pe_maq|Panturrilha em pé na máquina|Standing calf raise|panturrilha||calf_stand|I|panturrilha_pe_maq|1|L|d,r,m,p|0|l',
+'panturrilha_smith|Panturrilha em pé no Smith|Smith machine calf raise|panturrilha||calf_stand|I|smith,step|1|L|d,r,m|0|l',
+'panturrilha_halteres_degrau|Panturrilha em pé com halteres no degrau|Dumbbell standing calf raise|panturrilha||calf_stand|I|halteres,step|1|L|d,r|0|l',
+'panturrilha_unilateral_degrau|Panturrilha unilateral no degrau|Single-leg calf raise|panturrilha||calf_stand|I|step|1|L|d,r|1|l',
+'panturrilha_barra_rack|Panturrilha em pé com barra|Barbell calf raise|panturrilha||calf_stand|I|barra_reta,rack,step|2|L||0|m',
+'panturrilha_leg_press_45|Panturrilha no leg press 45°|Leg press calf raise|panturrilha||calf_stand|I|leg_press_45|1|L|d,r,m|0|l',
+'panturrilha_leg_press_horizontal|Panturrilha no leg press horizontal|Horizontal leg press calf raise|panturrilha||calf_stand|I|leg_press_horiz|1|L|d,r,m|0|l',
+'panturrilha_hack|Panturrilha no hack squat|Hack squat calf raise|panturrilha||calf_stand|I|hack_squat|1|L|d,r,m|0|l',
+'panturrilha_peso_corporal|Panturrilha em pé sem carga|Bodyweight calf raise|panturrilha||calf_stand|I|peso_corporal|1|L||0|l',
+'panturrilha_sentado_maq|Panturrilha sentado na máquina|Seated calf raise|panturrilha||calf_seat|I|panturrilha_sentado|1|L|d,r,m,p|0|l',
+'panturrilha_sentado_halteres|Panturrilha sentado com halteres|Dumbbell seated calf raise|panturrilha||calf_seat|I|halteres,banco_reto|1|L|d,r|0|l',
+// ===== ABDOMEN =====
+'abdominal_crunch|Abdominal supra (crunch)|Crunch|abdomen||core_flex|I|tapete|1|L||0|l',
+'abdominal_crunch_bola|Abdominal na bola suíça|Stability ball crunch|abdomen||core_flex|I|bola_suica|1|L||0|l',
+'abdominal_infra_solo|Elevação de pernas deitado|Lying leg raise|abdomen||core_flex|I|tapete|1|L||0|m',
+'abdominal_canivete|Abdominal canivete (V-up)|V-up|abdomen||core_flex|I|tapete|2|L||0|l',
+'abdominal_declinado|Abdominal no banco declinado|Decline sit-up|abdomen||core_flex|I|banco_abd|2|L||0|m',
+'abdominal_declinado_anilha|Abdominal declinado com anilha|Weighted decline sit-up|abdomen||core_flex|I|banco_abd,anilhas|2|L||0|m',
+'abdominal_maq|Abdominal na máquina|Machine crunch|abdomen||core_flex|I|abdominal_maq|1|L|d,r,m|0|l',
+'abdominal_polia_ajoelhado|Abdominal na polia (ajoelhado)|Cable crunch|abdomen||core_flex|I|polia_alta,corda|1|L|d,r,m|0|l',
+'abdominal_barra_fixa_pernas|Elevação de pernas na barra fixa|Hanging leg raise|abdomen|antebraco|core_flex|I|barra_fixa|3|L||0|m',
+'abdominal_barra_fixa_joelhos|Elevação de joelhos na barra fixa|Hanging knee raise|abdomen|antebraco|core_flex|I|barra_fixa|2|L||0|l',
+'abdominal_romana_joelhos|Elevação de joelhos na cadeira romana|Captain\'s chair knee raise|abdomen||core_flex|I|cadeira_romana|1|L||0|l',
+'abdominal_romana_pernas|Elevação de pernas na cadeira romana|Captain\'s chair leg raise|abdomen||core_flex|I|cadeira_romana|2|L||0|l',
+'abdominal_paralelas_joelhos|Elevação de joelhos nas paralelas|Parallel bar knee raise|abdomen||core_flex|I|paralelas|2|L||0|l',
+'abdominal_trx_canivete|Abdominal canivete no TRX|TRX pike|abdomen|ombros|core_flex|I|trx|3|L||0|m',
+'abdominal_medicine_ball|Abdominal com medicine ball|Medicine ball sit-up|abdomen||core_flex|C|medicine_ball|2|L||0|l',
+'abdominal_bicicleta|Abdominal bicicleta|Bicycle crunch|abdomen||core_rot|I|tapete|1|L||0|l',
+'rotacao_russa|Rotação russa|Russian twist|abdomen||core_rot|I|tapete|1|L||0|l',
+'rotacao_russa_anilha|Rotação russa com anilha|Weighted Russian twist|abdomen||core_rot|I|tapete,anilhas|2|L||0|l',
+'rotacao_tronco_maq|Rotação de tronco na máquina|Machine torso rotation|abdomen||core_rot|I|rotacao_tronco_maq|1|L|d,r|0|l',
+'lenhador_polia_alta|Lenhador na polia (alto para baixo)|High-to-low cable woodchop|abdomen||core_rot|I|polia_alta,puxador_unilateral|2|L|d,r|1|l',
+'lenhador_polia_baixa|Lenhador na polia (baixo para cima)|Low-to-high cable woodchop|abdomen||core_rot|I|polia_baixa,puxador_unilateral|2|L|d,r|1|l',
+'flexao_lateral_halter|Flexão lateral de tronco com halter|Dumbbell side bend|abdomen||core_rot|I|halteres|1|L|d,r|1|l',
+'flexao_lateral_polia|Flexão lateral de tronco na polia|Cable side bend|abdomen||core_rot|I|polia_baixa,puxador_unilateral|1|L|d,r|1|l',
+'abdominal_obliquo_solo|Abdominal oblíquo no solo|Oblique crunch|abdomen||core_rot|I|tapete|1|L||1|l',
+'prancha|Prancha abdominal|Plank|abdomen|ombros,gluteos|core_stab|I|tapete|1|L||0|l',
+'prancha_lateral|Prancha lateral|Side plank|abdomen|ombros,gluteos|core_stab|I|tapete|1|L||1|l',
+'prancha_toque_ombro|Prancha com toque no ombro|Plank shoulder tap|abdomen|ombros|core_stab|I|tapete|2|L||0|l',
+'prancha_bola_suica|Prancha na bola suíça|Stability ball plank|abdomen|ombros|core_stab|I|bola_suica|2|L||0|l',
+'prancha_trx|Prancha no TRX|TRX plank|abdomen|ombros|core_stab|I|trx|3|L||0|m',
+'roda_abdominal|Rolinho abdominal (ab wheel)|Ab wheel rollout|abdomen|ombros,costas|core_stab|I|roda_abdominal|3|L||0|m',
+'mountain_climber|Escalador (mountain climber)|Mountain climber|abdomen|ombros,quadriceps|core_stab|C|tapete|1|L||0|l',
+'dead_bug|Dead bug|Dead bug|abdomen||core_stab|I|tapete|1|L||0|l',
+'bird_dog|Bird dog|Bird dog|abdomen|costas,gluteos|core_stab|I|tapete|1|L||1|l',
+'hollow_hold|Hollow hold (isometria em barquinha)|Hollow hold|abdomen||core_stab|I|tapete|2|L||0|l',
+'pallof_press|Pallof press na polia|Pallof press|abdomen||core_stab|I|polia_dupla|1|L||0|l',
+'pallof_rotacao|Pallof press com rotação|Pallof rotation|abdomen||core_stab|I|polia_dupla|2|L||0|l'
+];
+
+/* PondusApp – gerador de treino (puro, sem acesso ao estado do app) */
+var TR = (function () {
+  var BASE = { ABC:['A', 'B', 'C'], ABCD:['A', 'B', 'C', 'D'], ABCDE:['A', 'B', 'C', 'D', 'E'], ABCDEF:['A', 'B', 'C', 'D', 'E', 'F'], UL:['A', 'B', 'C', 'D'] };
+  var MAP = {
+    ABC:{ A:['peito', 'ombros', 'triceps'], B:['costas', 'trapezio', 'biceps', 'antebraco'], C:['quadriceps', 'posteriores', 'gluteos', 'panturrilha', 'abdomen'] },
+    ABCD:{ A:['peito', 'triceps'], B:['costas', 'biceps', 'trapezio'], C:['quadriceps', 'gluteos', 'panturrilha'], D:['ombros', 'posteriores', 'abdomen', 'antebraco'] },
+    ABCDE:{ A:['peito', 'triceps'], B:['costas', 'trapezio', 'biceps'], C:['quadriceps', 'gluteos', 'panturrilha'], D:['ombros', 'abdomen', 'antebraco'], E:['posteriores', 'gluteos', 'biceps', 'panturrilha'] },
+    ABCDEF:{ A:['peito', 'triceps'], B:['costas', 'biceps'], C:['quadriceps', 'panturrilha'], D:['ombros', 'trapezio'], E:['triceps', 'biceps', 'antebraco', 'peito'], F:['posteriores', 'gluteos', 'abdomen'] },
+    UL:{ A:['peito', 'costas', 'ombros', 'biceps', 'triceps'], B:['quadriceps', 'posteriores', 'gluteos', 'panturrilha', 'abdomen'], C:['costas', 'peito', 'ombros', 'triceps', 'biceps', 'trapezio'], D:['posteriores', 'quadriceps', 'gluteos', 'panturrilha', 'abdomen'] }
+  };
+  var SLOTS = {
+    peito:['hpush', 'incline_push', 'adduction', 'decline_push'], costas:['vpull', 'hpull', 'pullover', 'hpull'], ombros:['lateral_raise', 'vpush', 'rear_delt', 'front_raise'],
+    quadriceps:['squat', 'knee_ext', 'lunge', 'squat'], posteriores:['knee_flex', 'hinge', 'back_ext', 'knee_flex'], gluteos:['hip_thrust', 'abduction', 'lunge', 'hinge'],
+    biceps:['curl_lengthened', 'curl_shortened', 'curl_neutral'], triceps:['triceps_overhead', 'triceps_pushdown', 'triceps_press'], panturrilha:['calf_stand', 'calf_seat'],
+    abdomen:['core_flex', 'core_rot', 'core_stab'], trapezio:['shrug'], antebraco:['forearm_flex', 'forearm_ext']
+  };
+  var W = { peito:1.2, costas:1.3, ombros:1.1, trapezio:.5, biceps:.8, triceps:.8, antebraco:.4, quadriceps:1.3, posteriores:1, gluteos:1, panturrilha:.6, abdomen:.6 };
+  var BUDGET = { 45:13, 60:17, 75:21, 90:25, 120:30 };
+  var HEAVY = { squat:1, hinge:1, hpush:1, incline_push:1, vpush:1, hpull:1, vpull:1, hip_thrust:1 };
+  var DB = null, DBI = {}, EQI = {};
+
+  function init() {
+    if (DB) return;
+    DB = []; DBI = {}; EQI = {};
+    (typeof EQ !== 'undefined' ? EQ : []).forEach(function (e) { EQI[e[0]] = e; });
+    (typeof EXD !== 'undefined' ? EXD : []).forEach(function (s) {
+      var f = s.split('|'); if (f.length < 13) return;
+      var x = { id:f[0], pt:f[1], en:f[2], m:f[3], sec:f[4] ? f[4].split(',') : [], pat:f[5], mec:f[6], eq:f[7].split(','), lv:+f[8] || 1, en2:f[9], tec:f[10] ? f[10].split(',') : [], uni:f[11] === '1', risk:f[12] };
+      DB.push(x); DBI[x.id] = x;
+    });
+  }
+  function exById(id) { init(); return DBI[id] || null; }
+  function allEx() { init(); return DB; }
+  function eqList() { init(); return typeof EQ !== 'undefined' ? EQ : []; }
+
+  function has(eq, ex) { if (!eq) return true; for (var i = 0; i < ex.eq.length; i++) { var q = ex.eq[i]; if (q !== 'peso_corporal' && !eq[q]) return false; } return true; }
+  function banned(ex, r) {
+    if (!r) return false;
+    if (r.lombar && (ex.pat === 'hinge' || ex.pat === 'back_ext' || ex.risk === 'h')) return true;
+    if (r.ombro && (ex.pat === 'vpush' || ex.pat === 'front_raise' || (ex.risk === 'h' && (ex.m === 'ombros' || ex.m === 'peito')))) return true;
+    if (r.joelho && (ex.pat === 'lunge' || (ex.risk === 'h' && (ex.m === 'quadriceps' || ex.m === 'gluteos')))) return true;
+    return false;
+  }
+  function kind(ex, phase) {
+    var heavy = ex.mec === 'C' && ex.en2 === 'H' && HEAVY[ex.pat] && (ex.eq.indexOf('barra_reta') >= 0 || ex.eq.indexOf('barra_w') >= 0 || ex.eq.indexOf('halteres') >= 0 || ex.eq.indexOf('smith') >= 0 || ex.eq.indexOf('rack') >= 0);
+    if (heavy) return { reps:phase === 'str' ? [4, 6] : [6, 10], rest:150 };
+    if (ex.mec === 'C') return { reps:phase === 'str' ? [6, 8] : [8, 12], rest:ex.en2 === 'H' ? 120 : 90 };
+    return { reps:[10, 15], rest:ex.en2 === 'H' ? 120 : 90 };
+  }
+  function pick(pool, slots, used, usedAll, need) {
+    var out = [], tried = {};
+    function take(list) {
+      for (var i = 0; i < list.length && out.length < need; i++) {
+        var c = list[i]; if (out.indexOf(c) >= 0) continue; out.push(c);
+      }
+    }
+    slots.forEach(function (pat) {
+      if (out.length >= need) return;
+      var c = pool.filter(function (x) { return x.pat === pat && out.indexOf(x) < 0; });
+      c.sort(function (a, b) { return (usedAll[a.id] || 0) - (usedAll[b.id] || 0) || (a.mec === 'C' ? 0 : 1) - (b.mec === 'C' ? 0 : 1) || a.lv - b.lv; });
+      if (c.length) take([c[0]]);
+    });
+    if (out.length < need) {
+      var rest = pool.filter(function (x) { return out.indexOf(x) < 0; });
+      rest.sort(function (a, b) { return (usedAll[a.id] || 0) - (usedAll[b.id] || 0) || (a.mec === 'C' ? 0 : 1) - (b.mec === 'C' ? 0 : 1); });
+      take(rest);
+    }
+    return out;
+  }
+  function est(exs) {
+    var s = 3;
+    exs.forEach(function (e) { s += 1.2 + e.wu * 1.3 + e.sets * ((45 + e.rest) / 60); });
+    return Math.round(s);
+  }
+
+  /* opts: split, dur, muscles{k:1|2}, level 1-3, restr{lombar,ombro,joelho}, eq{id:1}|null, phase 'hyp'|'str' */
+  function gen(o) {
+    init();
+    var split = BASE[o.split] ? o.split : 'ABC', lvl = o.level || 2, phase = o.phase || 'hyp', letters = BASE[split], map = MAP[split];
+    var sel = o.muscles || {}, selected = Object.keys(sel).filter(function (k) { return sel[k]; });
+    var cap = lvl === 1 ? 8 : lvl === 2 ? 10 : 12, budget = BUDGET[o.dur] || 17, usedAll = {}, plan = { v:1, split:split, dur:o.dur, level:lvl, phase:phase, order:[], letters:{}, restr:o.restr || {}, created:o.created || '' };
+    var maxLvl = lvl === 1 ? 1 : lvl === 2 ? 2 : 3, techLeft;
+    var asg = {};
+    letters.forEach(function (L) { asg[L] = (map[L] || []).filter(function (m) { return sel[m]; }); });
+    var left = selected.filter(function (m) { return !letters.some(function (L) { return asg[L].indexOf(m) >= 0; }); });
+    left.forEach(function (m, i) { var L = letters.slice().sort(function (a, b) { return asg[a].length - asg[b].length; })[0]; asg[L].push(m); });
+    letters.forEach(function (L) {
+      var ms = asg[L]; if (!ms.length) return;
+      var wsum = 0, wt = {};
+      ms.forEach(function (m) { wt[m] = (W[m] || .7) * (sel[m] === 2 ? 1.7 : 1); wsum += wt[m]; });
+      var sets = {};
+      ms.forEach(function (m) { sets[m] = Math.max(2, Math.min(cap, Math.round(budget * wt[m] / wsum))); });
+      var exs = [];
+      ms.sort(function (a, b) { return (sel[b] === 2 ? 1 : 0) - (sel[a] === 2 ? 1 : 0) || (W[b] || 0) - (W[a] || 0); });
+      ms.forEach(function (m) {
+        var pool = null, lv = maxLvl;
+        for (; lv <= 3; lv++) { pool = DB.filter(function (x) { return x.m === m && x.lv <= lv && has(o.eq, x) && !banned(x, o.restr); }); if (pool.length >= Math.ceil(sets[m] / 3)) break; }
+        if (!pool || !pool.length) return;
+        var n = sets[m] <= 3 ? 1 : sets[m] <= 6 ? 2 : 3, ch = pick(pool, SLOTS[m] || [], {}, usedAll, n);
+        ch.sort(function (a, b) { return (a.mec === 'C' ? 0 : 1) - (b.mec === 'C' ? 0 : 1); });
+        var tot = Math.max(sets[m], ch.length * 2), base = Math.floor(tot / ch.length), extra = tot - base * ch.length;
+        ch.forEach(function (x, i) { var k = kind(x, phase); usedAll[x.id] = (usedAll[x.id] || 0) + 1; exs.push({ id:x.id, m:m, sets:base + (i < extra ? 1 : 0), reps:k.reps, rest:k.rest, wu:0, tec:'' }); });
+      });
+      exs.forEach(function (e, i) { var x = DBI[e.id]; var first = !exs.slice(0, i).some(function (y) { return y.m === e.m; }); if (first && (x.mec === 'C' || x.en2 === 'H')) e.wu = i === 0 ? 2 : 1; else if (first && i === 0) e.wu = 1; });
+      /* técnicas */
+      techLeft = lvl === 1 || phase === 'str' ? 0 : lvl === 2 ? 2 : 4;
+      for (var i = exs.length - 1; i >= 0 && techLeft > 0; i--) {
+        var xx = DBI[exs[i].id]; if (!xx.tec.length || exs[i].sets < 3 || exs[i].rest >= 150) continue;
+        exs[i].tec = xx.tec.indexOf('d') >= 0 ? 'd' : xx.tec.indexOf('r') >= 0 ? 'r' : xx.tec[0]; techLeft--; i--;
+      }
+      /* preenche o tempo disponível */
+      var g2 = 60, byM = function (m) { var n = 0; exs.forEach(function (e) { if (e.m === m) n += e.sets; }); return n; };
+      while (est(exs) < o.dur - 7 && g2-- > 0) {
+        var up = exs.filter(function (e) { return e.sets < 4 && byM(e.m) < cap; }).sort(function (a, b) { return (sel[b.m] === 2 ? 1 : 0) - (sel[a.m] === 2 ? 1 : 0) || a.sets - b.sets || (W[b.m] || 0) - (W[a.m] || 0); })[0];
+        if (up) { up.sets++; continue; }
+        var added = false;
+        for (var mi = 0; mi < ms.length && !added; mi++) {
+          var mm = ms[mi]; if (exs.filter(function (e) { return e.m === mm; }).length >= 3) continue;
+          var pool2 = DB.filter(function (x) { return x.m === mm && x.lv <= 3 && has(o.eq, x) && !banned(x, o.restr) && !exs.some(function (e) { return e.id === x.id; }); });
+          var nx = pick(pool2, SLOTS[mm] || [], {}, usedAll, 1)[0]; if (!nx) continue;
+          var k2 = kind(nx, phase); usedAll[nx.id] = (usedAll[nx.id] || 0) + 1;
+          var at = exs.map(function (e) { return e.m; }).lastIndexOf(mm) + 1; exs.splice(at, 0, { id:nx.id, m:mm, sets:3, reps:k2.reps, rest:k2.rest, wu:0, tec:'' }); added = true;
+        }
+        if (!added) break;
+      }
+      /* ajuste ao tempo */
+      var guard = 40;
+      while (est(exs) > o.dur && guard-- > 0) {
+        var cand = exs.filter(function (e) { return e.sets > 2; }).sort(function (a, b) { return (sel[a.m] === 2 ? 1 : 0) - (sel[b.m] === 2 ? 1 : 0) || b.sets - a.sets; })[0];
+        if (cand) { cand.sets--; continue; }
+        var drop = exs.map(function (e, i) { return i; }).filter(function (i) { return sel[exs[i].m] !== 2; }).pop(); if (drop == null) drop = exs.length - 1; if (exs.length <= 3) break; exs.splice(drop, 1);
+      }
+      plan.order.push(L); plan.letters[L] = { muscles:ms.slice(), ex:exs, min:est(exs) };
+    });
+    return plan;
+  }
+
+  /* substitui um exercício: mesmo músculo, padrão e mecânica; relaxa na ordem */
+  function alt(exId, eq, restr, lvl, avoid) {
+    init(); var x = DBI[exId]; if (!x) return null;
+    var base = DB.filter(function (y) { return y.id !== exId && y.m === x.m && has(eq, y) && !banned(y, restr) && y.lv <= Math.max(lvl || 2, 1) + 0 && (!avoid || avoid.indexOf(y.id) < 0); });
+    var c = base.filter(function (y) { return y.pat === x.pat && y.mec === x.mec; });
+    if (!c.length) c = base.filter(function (y) { return y.pat === x.pat; });
+    if (!c.length) c = base.filter(function (y) { return y.mec === x.mec; });
+    return c;
+  }
+  return { gen:gen, ex:exById, all:allEx, eqList:eqList, alt:alt, has:has, est:est };
+})();
+
 (function () {
 'use strict';
 var VER = (typeof self !== 'undefined' && self.APP_VERSION) || '0.1.0';
@@ -352,7 +955,7 @@ pt: {
  hfmt:'Formato da hora', units:'Unidades', loads:'Cargas', lang:'Idioma', backup:'Backup', export:'Exportar dados', import:'Importar dados',
  lastbk:'Último backup', never:'nunca', adv:'Avançado', adv_s:'IA e compartilhamento: em breve', version:'Versão',
  cycle:'Treinos de cada letra no ciclo', cycle_h:'Depois que todas as letras chegarem a esse número, o app pergunta sobre o próximo plano.',
- plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
+ plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme seu nível e restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
  prot_gkg:'Proteína (g por kg)', metric:'Métrico', us:'EUA', sunday:'dom',
  reset:'Apagar todos os dados', reset_q:'Apagar todos os dados deste aparelho? Isso não pode ser desfeito.',
  saved:'Salvo',
@@ -388,7 +991,7 @@ en: {
  hfmt:'Time format', units:'Units', loads:'Loads', lang:'Language', backup:'Backup', export:'Export data', import:'Import data',
  lastbk:'Last backup', never:'never', adv:'Advanced', adv_s:'AI and sharing: coming soon', version:'Version',
  cycle:'Workouts of each letter per cycle', cycle_h:'Once every letter reaches this number, the app asks about the next plan.',
- plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
+ plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm your level and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
  prot_gkg:'Protein (g per kg)', metric:'Metric', us:'US', sunday:'Sun',
  reset:'Erase all data', reset_q:'Erase all data on this device? This cannot be undone.',
  saved:'Saved',
@@ -433,6 +1036,7 @@ function migrate() {
   try {
     (D.saved || []).forEach(function (x) { if (!x.u && !x.grp) x.u = 'un'; if (!x.grp && !(x.dq > 0)) x.dq = 1; });
     Object.keys(D.entries || {}).forEach(function (d) { if (!Array.isArray(D.entries[d])) { delete D.entries[d]; return; } D.entries[d].forEach(function (e) { if (!e.grp && !e.u) e.u = 'un'; if (!e.grp && !(e.q > 0)) e.q = 1; if (!e.time) e.time = '12:00'; }); });
+    if (!D.train) D.train = { level:2, restr:{}, eq:null, plan:null };
     var p = D.profile; if (p) { if (!p.goalSince) p.goalSince = p.setupDate; if (!p.planX) p.planX = 12; if (!p.muscles && !p.mus) p.muscles = {}; if (!p.units) p.units = { weight:'kg', height:'cm', load:'kg' }; }
   } catch (e) {}
 }
@@ -650,6 +1254,7 @@ function viewTab() {
   var tab = ui.tab, h = '<div class="top"><h1>' + t('app') + '</h1><button class="ib" onclick="PA.open(\'cfg\')" aria-label="' + t('cfg') + '">' + ico('gear') + '</button></div><main' + (tab === 'nutri' ? ' class="fx tb"' : '') + '>';
   if (tab === 'hoje') h += viewHoje();
   else if (tab === 'nutri') h += viewNutri();
+  else if (tab === 'treino') h += viewTreino();
   else {
     var names = { nutri:'nutri', treino:'treino', rel:'rel' };
     h += '<h2>' + t(names[tab]) + '</h2><div class="card" style="text-align:center;padding:40px 16px"><b>' + t('soon_t') + '</b><p class="sub">' + t('soon') + '</p></div>';
@@ -695,7 +1300,72 @@ function viewScreen() {
   else if (s === 'web') h += viewWeb();
   else if (s === 'ned') h += viewEd();
   else if (s === 'grp') h += viewGrp();
+  else if (s === 'tplan') h += viewTplan();
+  else if (s === 'tw') h += viewTw();
+  else if (s === 'gym') h += viewGym();
   return h + '</main>';
+}
+
+/* ================= Treino ================= */
+function exName(x) { return lang === 'pt' ? x.pt : x.en; }
+function gyAllIds() { return TR.eqList().map(function (e) { return e[0]; }); }
+function gyCount() { var tot = TR.eqList().length; if (!D.train.eq) return tot; var n = 0; Object.keys(D.train.eq).forEach(function (k) { if (D.train.eq[k]) n++; }); return n; }
+function eqEnsure() { if (!D.train.eq) { D.train.eq = {}; gyAllIds().forEach(function (i) { D.train.eq[i] = 1; }); } return D.train.eq; }
+function exLine(e) {
+  var x = TR.ex(e.id); if (!x) return '';
+  var tg = e.tec ? ' <span class="tg">' + t('tec_' + e.tec) + '</span>' : '';
+  return '<div class="item" style="display:block"><b>' + esc(exName(x)) + '</b>' + tg + '<br><span class="sub sm">' + e.sets + ' ' + t('tr_sets') + ' · ' + e.reps[0] + '–' + e.reps[1] + ' · ' + t('tr_rest') + ' ' + e.rest + ' s' + (e.wu ? ' · ' + t('tr_wu') + ' ×' + e.wu : '') + '</span></div>';
+}
+function mLabel(k) { return MUS[k] ? MUS[k][lang === 'pt' ? 0 : 1] : k; }
+function viewTreino() {
+  var tr = D.train, pl = tr.plan, h = '<h2>' + t('treino') + '</h2>';
+  if (!pl || !pl.order || !pl.order.length) {
+    return h + '<div class="card" style="text-align:center;padding:28px 16px"><b>' + t('tr_none_t') + '</b><p class="sub">' + t('tr_none_s') + '</p><button class="btn" onclick="PA.tpOpen()">' + t('tr_create') + '</button></div>' +
+      '<div class="card list"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen()"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button></div>';
+  }
+  h += '<div class="sub sm" style="margin:-6px 2px 0">' + t('ph_' + pl.phase) + ' · ' + pl.split + ' · ' + pl.dur + ' ' + t('min') + ' · ' + t('lv' + pl.level) + '</div>';
+  pl.order.forEach(function (Lt, i) {
+    var w = pl.letters[Lt];
+    h += '<button class="card row" style="text-align:left;padding:14px 16px' + (i === 0 ? ';border-color:var(--ac)' : '') + '" onclick="PA.tOpen(\'' + Lt + '\')"><span><b style="font-size:18px">' + t('treino') + ' ' + Lt + '</b>' + (i === 0 ? ' <span class="tg" style="color:var(--ac);border-color:var(--ac)">' + t('tr_next') + '</span>' : '') + '<br><span class="sub sm">' + w.muscles.map(mLabel).join(', ') + '</span><br><span class="sub sm">' + w.ex.length + ' ' + t('tr_ex') + ' · ~' + w.min + ' ' + t('min') + '</span></span><span class="sub">›</span></button>';
+  });
+  h += '<div class="card list"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen()"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.tpOpen()"><span>' + t('tr_regen') + '</span><span class="sub">›</span></button></div>';
+  return h;
+}
+function viewTw() {
+  var pl = D.train.plan, Lt = ui.tw, w = pl && pl.letters[Lt]; if (!w) return '';
+  var h = '<h2>' + t('treino') + ' ' + Lt + '</h2><div class="sub sm" style="margin:-6px 2px 0">' + w.muscles.map(mLabel).join(', ') + ' · ~' + w.min + ' ' + t('min') + '</div><div class="card list">';
+  w.ex.forEach(function (e) { h += exLine(e); });
+  return h + '</div><div class="sub sm" style="text-align:center">' + t('tr_soon') + '</div>';
+}
+function viewTplan() {
+  var p = D.profile, tp = ui.tp, mus = Object.keys(p.muscles || {}).filter(function (k) { return p.muscles[k]; }).map(function (k) { return mLabel(k) + (p.muscles[k] === 2 ? ' ★' : ''); }).join(', ');
+  var h = '<h2>' + t('tr_create') + '</h2><div class="card col"><span class="sub">' + t('tr_level') + '</span>' + chips([[1, t('lv1')], [2, t('lv2')], [3, t('lv3')]], tp.level, 'tLevel') + '</div>' +
+    '<div class="card col"><span class="sub">' + t('tr_restr') + '</span><span class="sm sub">' + t('tr_restr_h') + '</span><div class="chips">' + ['lombar', 'ombro', 'joelho'].map(function (k) { return '<button class="chip ' + (tp.restr[k] ? 'on' : '') + '" onclick="PA.tRestr(\'' + k + '\')">' + t('r_' + k) + '</button>'; }).join('') + '</div></div>' +
+    '<div class="card col"><span class="sub">' + t('tr_sum') + '</span><span>' + p.split + ' · ' + p.duration + ' ' + t('min') + '</span><span class="sm sub">' + esc(mus) + '</span><span class="sm sub">' + t('tr_my_gym') + ': ' + gyCount() + ' ' + t('gy_cnt') + '</span></div>' +
+    '<div style="flex:1"></div><button class="btn" onclick="PA.tGen()">' + t('tr_gen') + '</button>';
+  return h;
+}
+var GY_GROUPS = ['maq', 'polia', 'livre', 'banco', 'infra', 'pc'];
+function gyList() {
+  var g = ui.gy, q = nrm(g.q || ''), eq = D.train.eq, h = '';
+  GY_GROUPS.forEach(function (gr) {
+    var items = TR.eqList().filter(function (e) { return e[3] === gr; }); if (!items.length) return;
+    var shown = q ? items.filter(function (e) { return nrm(e[1] + ' ' + e[2]).indexOf(q) >= 0; }) : items; if (!shown.length) return;
+    var on = items.filter(function (e) { return !eq || eq[e[0]]; }).length, open = q || g.open[gr];
+    h += '<div class="card list" style="padding:0"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpenG(\'' + gr + '\')"><b>' + t('g_' + gr) + '</b><span class="sub">' + on + '/' + items.length + (open ? ' ˄' : ' ˅') + '</span></button>';
+    if (open) {
+      h += '<div class="item" style="gap:8px"><button class="btn sec" style="width:auto;padding:6px 12px" onclick="PA.gyGrp(\'' + gr + '\',1)">' + t('gy_all') + '</button><button class="btn sec" style="width:auto;padding:6px 12px" onclick="PA.gyGrp(\'' + gr + '\',0)">' + t('gy_none') + '</button></div>';
+      shown.forEach(function (e) { var c = !eq || eq[e[0]]; h += '<button class="item" style="background:none;border:0;width:100%;text-align:left;gap:10px" onclick="PA.gyTog(\'' + e[0] + '\')"><span class="ck ' + (c ? 'on' : '') + '">' + (c ? '✓' : '') + '</span><span style="flex:1">' + esc(lang === 'pt' ? e[1] : e[2]) + '</span></button>'; });
+    }
+    h += '</div>';
+  });
+  return h;
+}
+function viewGym() {
+  var g = ui.gy;
+  return '<h2>' + t('tr_my_gym') + '</h2><div class="sub sm" style="margin:-6px 2px 0">' + t('gy_h') + '</div>' +
+    '<div class="chips"><button class="chip" onclick="PA.gyPre(\'full\')">' + t('gy_p_full') + '</button><button class="chip" onclick="PA.gyPre(\'free\')">' + t('gy_p_free') + '</button><button class="chip" onclick="PA.gyPre(\'home\')">' + t('gy_p_home') + '</button></div>' +
+    '<input id="gy_q" type="text" placeholder="' + t('gy_search') + '" value="' + esc(g.q || '') + '" oninput="PA.gyQ(this.value)"><div id="gy_list" class="col">' + gyList() + '</div>';
 }
 function wSeen() { var ref = refFor(today()); if (weightPending() && D.settings.wtSeen !== ref) { D.settings.wtSeen = ref; save(); } }
 function viewWeight() {
@@ -718,7 +1388,8 @@ function viewCfg() {
   h += '<h3>' + t('prof') + '</h3><div class="card list">' +
     link('pdata', t('pdata'), wShow(p.weightKg, p.units.weight) + ' ' + p.units.weight + ' · ' + Math.round(p.heightCm) + ' cm · ' + ageOf(p)) +
     link('goal', t('goal'), goalName(p.goal) + (p.pending ? ' → ' + goalName(p.pending.goal) : '')) +
-    link('tmus', t('tmus'), p.split + ' · ' + p.duration + ' ' + t('min')) + '</div>';
+    link('tmus', t('tmus'), p.split + ' · ' + p.duration + ' ' + t('min')) +
+    '<button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen(\'cfg\')"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button></div>';
   h += '<h3>' + t('appear') + '</h3><div class="card list"><div class="item"><span>' + t('theme') + '</span></div><div class="item" style="padding-top:0;border:0">' + chips([['auto', t('t_auto')], ['light', t('t_light')], ['dark', t('t_dark')], ['soft', t('t_soft')]], S.theme, 'setTheme') + '</div>' +
     '<div class="item"><span>' + t('hfmt') + '</span>' + sw([['24', '24h'], ['12', 'AM/PM']], S.hour12 ? '12' : '24', 'setHour', true) + '</div></div>';
   h += '<h3>' + t('units') + '</h3><div class="card list"><div class="item"><span>' + t('loads') + '</span>' + sw([['kg', 'kg'], ['lb', 'lb']], p.units.load, 'setLoad', true) + '</div></div>';
@@ -1087,10 +1758,33 @@ function cycleMus(m, k) { m[k] = ((m[k] || 0) + 1) % 3; }
 var PA = window.PA = {
  tab: function (x) { ui.tab = x; render(); window.scrollTo(0, 0); },
  open: function (x) { ui.screen = x; ui.wt = null; ui.goalSel = null; render(); window.scrollTo(0, 0); },
- close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
+ close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'gym') { ui.screen = ui.gy && ui.gy.from === 'cfg' ? 'cfg' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
  setLang: function (l) { lang = l; D.settings.lang = l; save(); render(); },
  instX: function () { D.settings.instHide = Date.now(); save(); render(); },
  instGo: function () { if (instEv) { instEv.prompt(); instEv = null; } D.settings.instHide = Date.now(); save(); render(); },
+ gyOpen: function (from) { ui.gy = { q:'', open:{}, from:from || null }; ui.screen = 'gym'; render(); window.scrollTo(0, 0); },
+ gyOpenG: function (g) { ui.gy.open[g] = !ui.gy.open[g]; render(); },
+ gyQ: function (v) { ui.gy.q = v; var l = $('gy_list'); if (l) l.innerHTML = gyList(); },
+ gyTog: function (id) { var e = eqEnsure(); e[id] = e[id] ? 0 : 1; save(); render(); },
+ gyGrp: function (g, on) { var e = eqEnsure(); TR.eqList().forEach(function (x) { if (x[3] === g) e[x[0]] = on ? 1 : 0; }); save(); render(); },
+ gyPre: function (p) {
+   if (p === 'full') { D.train.eq = null; } else {
+     var e = {}; TR.eqList().forEach(function (x) { var id = x[0], g = x[3]; var ok = p === 'free' ? (g === 'livre' || g === 'banco' || g === 'infra' || g === 'pc') : (g === 'pc' || /halter|kettle|elastic|banco_reto|banco_ajust|barra_fixa|tapete|bola/.test(id)); e[id] = ok ? 1 : 0; });
+     e.peso_corporal = 1; D.train.eq = e;
+   }
+   save(); render();
+ },
+ tpOpen: function () { var tr = D.train; ui.tp = { level:tr.level || 2, restr:JSON.parse(JSON.stringify(tr.restr || {})) }; ui.screen = 'tplan'; render(); window.scrollTo(0, 0); },
+ tLevel: function (x) { ui.tp.level = +x; render(); },
+ tRestr: function (k) { ui.tp.restr[k] = !ui.tp.restr[k]; render(); },
+ tGen: function () {
+   var tr = D.train, p = D.profile, tp = ui.tp; if (tr.plan && !confirm(t('tr_confirm_regen'))) return;
+   var phase = tr.plan ? (tr.plan.phase === 'hyp' ? 'str' : 'hyp') : 'hyp';
+   var pl = TR.gen({ split:p.split, dur:p.duration, muscles:p.muscles, level:tp.level, restr:tp.restr, eq:tr.eq, phase:phase, created:today() });
+   if (!pl.order.length) { toast(t('tr_empty')); render(); return; }
+   tr.level = tp.level; tr.restr = tp.restr; tr.plan = pl; save(); ui.screen = null; ui.tab = 'treino'; render(); window.scrollTo(0, 0);
+ },
+ tOpen: function (Lt) { ui.tw = Lt; ui.screen = 'tw'; render(); window.scrollTo(0, 0); },
  setTheme: function (x) { D.settings.theme = x; save(); render(); },
  setHour: function (x) { D.settings.hour12 = x === '12'; save(); render(); },
  setLoad: function (x) { D.profile.units.load = x; save(); render(); },
