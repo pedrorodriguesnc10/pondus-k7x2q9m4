@@ -207,7 +207,7 @@ body.kb #app{height:var(--vvh)}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.20';
+<script>self.APP_VERSION = '0.5.21';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1420,7 +1420,7 @@ webOpen: function () {
      if (only === 1) { save(); ui.screen = null; toast(t('saved')); render(); return; }
      pushEntry(g.date, { id:uid(), name:name, time:defaultTime(g.date), grp:1, items:copyIt(g.items), adj:g.adj, sid:sid });
    } else if (g.mode === 'edit') {
-     var e = D.entries[g.date][g.idx]; e.name = name; e.time = g.time; e.items = copyIt(g.items); e.adj = g.adj;
+     var e = D.entries[g.date][g.idx]; if (g.upd && g.sid && D.saved.some(function (x) { return x.id === g.sid && x.grp; })) g.items.forEach(function (it) { it.base = { k:it.k, p:it.p, c:it.c, g:it.g }; }); e.name = name; e.time = g.time; e.items = copyIt(g.items); e.adj = g.adj;
      if (g.upd && g.sid) { var sg = D.saved.filter(function (x) { return x.id === g.sid && x.grp; })[0]; if (sg) { sg.items = copyIt(g.items); var dp = dupSaved2(name, sg.id); if (dp) toast(t('exists') + ': ' + dp.name); else sg.name = name; } }
      sortDay(g.date); save();
    } else { var s2 = D.saved[g.idx]; s2.name = name; s2.items = copyIt(g.items); save(); }
