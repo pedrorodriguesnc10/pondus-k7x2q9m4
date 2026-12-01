@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<style>:root{--sb:calc(env(safe-area-inset-bottom) * .3)}
+<style>:root{--sb:min(calc(env(safe-area-inset-bottom) * .3), 10px)}
 :root{--ok:#2FB36D;--no:#E5535B;--am:#E0A030;--pu:#8B6CE8;color-scheme:dark}
 :root,[data-theme=dark]{--bg:#000;--card:#111119;--card2:#1A1A26;--tx:#F2F3F8;--sub:#8E93A8;--bd:#25253A;--ac:#4B9CD3;--onac:#06111F;--ic:#4B9CD3}
 [data-theme=light]{color-scheme:light;--bg:#F5F8FC;--card:#FFFFFF;--card2:#EAF0F8;--tx:#0F1424;--sub:#5C647A;--bd:#D9E1EE;--ac:#2F86C4;--onac:#FFFFFF;--ic:#000}
@@ -181,7 +181,7 @@ body.kb .tabbar{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.12';
+<script>self.APP_VERSION = '0.5.13';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -689,7 +689,7 @@ function viewCfg() {
   h += '<h3>' + t('backup') + '</h3><div class="card list"><div class="item"><span>' + t('lastbk') + '</span><span class="sub">' + (D.lastBackup ? fmtDate(iso(new Date(D.lastBackup)), { day:'numeric', month:'short', year:'numeric' }) : t('never')) + '</span></div>' +
     '<div class="item"><button class="btn sec" onclick="PA.exportData()">' + t('export') + '</button></div><div class="item"><button class="btn sec" onclick="document.getElementById(\'imp\').click()">' + t('import') + '</button><input id="imp" type="file" accept="application/json,.json" style="display:none" onchange="PA.importData(this)"></div></div>';
   h += '<h3>' + t('adv') + '</h3><div class="card"><span class="sub">' + t('adv_s') + '</span></div>';
-  h += '<div class="card list"><div class="item"><span>' + t('version') + '</span><b>' + VER + '</b></div><div class="item"><span class="sub sm">' + esc(diag()) + '</span></div><div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
+  h += '<div class="card list"><div class="item" onclick="PA.dg()"><span>' + t('version') + '</span><b>' + VER + '</b></div>' + (ui.dg ? '<div class="item"><span class="sub sm">' + esc(diag()) + '</span></div>' : '') + '<div class="item"><button class="btn sec" onclick="PA.chkUpd()">' + (ui.chk === 'busy' ? t('chk_busy') : t('chk_upd')) + '</button></div>' + (ui.chk && ui.chk !== 'busy' ? '<div class="sub sm" style="padding:0 14px 10px">' + t('chk_' + ui.chk) + '</div>' : '') + (ui.update ? '<div class="item"><button class="btn" onclick="PA.reload()">' + t('new_ver') + ' · ' + t('upd_now') + '</button></div>' : '') + '</div>';
   h += '<button class="btn ghost" style="color:var(--no)" onclick="PA.resetAll()">' + t('reset') + '</button>';
   return h;
 }
@@ -1255,6 +1255,7 @@ webOpen: function () {
      ui.toast = t('ai_done') + ' [s' + (j.ver || 1) + (j.peso ? ', ' + j.peso + ' g/un' : '') + ']'; webApply(it, 'ia');
    }).catch(function (e) { clearTimeout(to); ui.aiBusy = false; ui.aiMsg = t('ai_err') + ' [' + ((e && e.name === 'AbortError') ? 'timeout' : String((e && e.message) || 'erro').slice(0, 150)) + ']'; if (ui.screen === 'web') render(); });
  },
+ dg: function () { ui.dg = !ui.dg; render(); },
  chkUpd: function () {
    if (ui.chk === 'busy') return; ui.chk = 'busy'; render();
    var end = function (r) { ui.chk = r; if (r === 'new') ui.update = true; try { softRender(); } catch (e) {} render(); };
