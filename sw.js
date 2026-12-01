@@ -2,6 +2,7 @@ importScripts('version.js');
 const CACHE = 'pafit-' + self.APP_VERSION;
 const FILES = ['./', 'index.html', 'version.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(function (f) { return new Request(f, { cache:'reload' }); }))));
 });
 self.addEventListener('activate', e => {
