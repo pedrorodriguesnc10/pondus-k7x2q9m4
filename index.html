@@ -207,11 +207,20 @@ body.kb #app{height:var(--vvh)}
 
 .ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:14px;font-weight:700;line-height:1}
 .ck.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+
+.srow{display:flex;align-items:center;gap:8px}.srow .sn{width:28px;text-align:center;font-weight:700;color:var(--sub);font-size:14px}
+.srow .sf{display:flex;gap:8px;flex:1}.srow .sf input{flex:1;min-width:0;text-align:center;padding:12px 6px;font-size:18px}
+.srow.dn .sf input{opacity:.55}
+.ckb{width:48px;height:48px;border-radius:14px;border:2px solid var(--bd);background:var(--card2);color:var(--onac);font-size:22px;font-weight:700;flex:none}
+.ckb.on{background:var(--ok);border-color:var(--ok)}
+.rtbar{flex:none;background:var(--card2);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.rtbar.fl{background:var(--ok);color:#fff}
+.rtp{height:4px;border-radius:3px;background:var(--bd);overflow:hidden}.rtp i{display:block;height:100%;width:0;background:var(--ac)}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.25';
+<script>self.APP_VERSION = '0.5.26';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -931,7 +940,7 @@ var TR = (function () {
     if (!c.length) c = base.filter(function (y) { return y.mec === x.mec; });
     return c;
   }
-  return { gen:gen, ex:exById, all:allEx, eqList:eqList, alt:alt, has:has, est:est };
+  return { gen:gen, ex:exById, all:allEx, eqList:eqList, alt:alt, has:has, est:est, kind:kind };
 })();
 
 (function () {
@@ -967,7 +976,7 @@ pt: {
  hfmt:'Formato da hora', units:'Unidades', loads:'Cargas', lang:'Idioma', backup:'Backup', export:'Exportar dados', import:'Importar dados',
  lastbk:'Último backup', never:'nunca', adv:'Avançado', adv_s:'IA e compartilhamento: em breve', version:'Versão',
  cycle:'Treinos de cada letra no ciclo', cycle_h:'Depois que todas as letras chegarem a esse número, o app pergunta sobre o próximo plano.',
- plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tr_skipped:'Sem equipamento para:', tr_outdated:'Sua divisão, duração ou músculos mudaram. Refaça o plano para aplicar.', tr_phase:'Foco do plano', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme seu nível e restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
+ plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tx_ex:'Exercício', tx_prev:'Anterior', tx_next:'Próximo', tx_finish:'Concluir treino', tx_swap:'Trocar', tx_end:'Encerrar', tx_add:'+ Série', tx_kg:'carga', tx_reps:'reps', tx_side:'reps por lado', tx_last:'última', tx_wu_s:'Aq.', tx_start:'Iniciar', tx_resume:'Retomar', tx_skip:'Pular', tx_draft:'Treino em andamento', tx_discard:'Descartar', tx_expired:'Treino aberto há mais de 12 h', tx_expired_do:'Concluir com o que foi feito', tx_need_reps:'Informe as repetições', tx_end_q:'Encerrar sem registrar? Conta como um treino a menos no plano, sem calorias.', tx_discard_q:'Descartar este treino em andamento?', tx_other_q:'Já há um treino em andamento. Descartar e iniciar este?', td_t:'Treino concluído', td_min:'Duração (min)', td_kcal:'Calorias gastas (kcal)', td_met:'Intensidade (MET)', td_h:'Estimativa pelo tempo e peso. Se preferir, digite as calorias ativas do seu relógio.', td_warn:'Valor alto. Confira antes de salvar.', td_save:'Salvar treino', td_done:'Treino registrado', rest_t:'Descanso', rest_skip:'Pular', tec_hint_d:'Última série: ao falhar, reduza 20–25% da carga e continue.', tec_hint_r:'Última série: ao falhar, descanse 15–20 s e faça mais repetições.', tec_hint_m:'Série de ativação e depois mini-séries curtas.', tec_hint_p:'Aumente ou reduza a carga a cada série.', tr_cnt:'feitos', tr_plan_done:'Plano concluído. Crie o próximo.', tr_pick:'Escolha o substituto', tr_locked:'Fixo', tx_sw_none:'Sem substituto disponível.', tr_tw_start:'Iniciar este treino', tx_back_ok:'Treino salvo como rascunho', tr_ex_kcal:'de treino', tr_skipped:'Sem equipamento para:', tr_outdated:'Sua divisão, duração ou músculos mudaram. Refaça o plano para aplicar.', tr_phase:'Foco do plano', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme seu nível e restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
  prot_gkg:'Proteína (g por kg)', metric:'Métrico', us:'EUA', sunday:'dom',
  reset:'Apagar todos os dados', reset_q:'Apagar todos os dados deste aparelho? Isso não pode ser desfeito.',
  saved:'Salvo',
@@ -1003,7 +1012,7 @@ en: {
  hfmt:'Time format', units:'Units', loads:'Loads', lang:'Language', backup:'Backup', export:'Export data', import:'Import data',
  lastbk:'Last backup', never:'never', adv:'Advanced', adv_s:'AI and sharing: coming soon', version:'Version',
  cycle:'Workouts of each letter per cycle', cycle_h:'Once every letter reaches this number, the app asks about the next plan.',
- plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tr_skipped:'No equipment for:', tr_outdated:'Your split, length or muscles changed. Rebuild the plan to apply.', tr_phase:'Plan focus', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm your level and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
+ plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tx_ex:'Exercise', tx_prev:'Previous', tx_next:'Next', tx_finish:'Finish workout', tx_swap:'Swap', tx_end:'End', tx_add:'+ Set', tx_kg:'load', tx_reps:'reps', tx_side:'reps per side', tx_last:'last', tx_wu_s:'WU', tx_start:'Start', tx_resume:'Resume', tx_skip:'Skip', tx_draft:'Workout in progress', tx_discard:'Discard', tx_expired:'Workout open for over 12 h', tx_expired_do:'Finish with what was done', tx_need_reps:'Enter the reps', tx_end_q:'End without logging? It counts as one less workout in the plan, no calories.', tx_discard_q:'Discard this workout in progress?', tx_other_q:'A workout is already in progress. Discard it and start this one?', td_t:'Workout done', td_min:'Duration (min)', td_kcal:'Calories burned (kcal)', td_met:'Intensity (MET)', td_h:'Estimated from time and weight. You can type active calories from your watch instead.', td_warn:'High value. Check before saving.', td_save:'Save workout', td_done:'Workout logged', rest_t:'Rest', rest_skip:'Skip', tec_hint_d:'Last set: at failure, drop the load 20–25% and keep going.', tec_hint_r:'Last set: at failure, rest 15–20 s and do more reps.', tec_hint_m:'Activation set, then short mini-sets.', tec_hint_p:'Raise or lower the load each set.', tr_cnt:'done', tr_plan_done:'Plan complete. Create the next one.', tr_pick:'Choose the replacement', tr_locked:'Fixed', tx_sw_none:'No replacement available.', tr_tw_start:'Start this workout', tx_back_ok:'Workout saved as draft', tr_ex_kcal:'from workouts', tr_skipped:'No equipment for:', tr_outdated:'Your split, length or muscles changed. Rebuild the plan to apply.', tr_phase:'Plan focus', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm your level and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
  prot_gkg:'Protein (g per kg)', metric:'Metric', us:'US', sunday:'Sun',
  reset:'Erase all data', reset_q:'Erase all data on this device? This cannot be undone.',
  saved:'Saved',
@@ -1049,7 +1058,7 @@ function migrate() {
     (D.saved || []).forEach(function (x) { if (!x.u && !x.grp) x.u = 'un'; if (!x.grp && !(x.dq > 0)) x.dq = 1; });
     Object.keys(D.entries || {}).forEach(function (d) { if (!Array.isArray(D.entries[d])) { delete D.entries[d]; return; } D.entries[d].forEach(function (e) { if (!e.grp && !e.u) e.u = 'un'; if (!e.grp && !(e.q > 0)) e.q = 1; if (!e.time) e.time = '12:00'; }); });
     if (!D.train || typeof D.train !== 'object') D.train = { level:2, restr:{}, eq:null, plan:null };
-    try { if (!D.train.restr) D.train.restr = {}; if (D.train.eq) { var ok = {}; TR.eqList().forEach(function (q) { ok[q[0]] = 1; }); Object.keys(D.train.eq).forEach(function (k) { if (!ok[k]) delete D.train.eq[k]; }); } var pl0 = D.train.plan; if (pl0 && (!Array.isArray(pl0.order) || !pl0.letters || pl0.order.some(function (Lx) { return !pl0.letters[Lx] || !Array.isArray(pl0.letters[Lx].ex); }))) D.train.plan = null; } catch (e5) { D.train.plan = null; }
+    try { if (!D.train.restr) D.train.restr = {}; if (!Array.isArray(D.train.log)) D.train.log = []; if (D.train.eq) { var ok = {}; TR.eqList().forEach(function (q) { ok[q[0]] = 1; }); Object.keys(D.train.eq).forEach(function (k) { if (!ok[k]) delete D.train.eq[k]; }); } var pl0 = D.train.plan; if (pl0 && (!Array.isArray(pl0.order) || !pl0.letters || pl0.order.some(function (Lx) { return !pl0.letters[Lx] || !Array.isArray(pl0.letters[Lx].ex); }))) D.train.plan = null; } catch (e5) { D.train.plan = null; }
     var p = D.profile; if (p) { if (!p.goalSince) p.goalSince = p.setupDate; if (!p.planX) p.planX = 12; if (!p.muscles && !p.mus) p.muscles = {}; if (!p.units) p.units = { weight:'kg', height:'cm', load:'kg' }; }
   } catch (e) {}
 }
@@ -1185,7 +1194,7 @@ function render() {
   window.__rk = rkey;
   if (keepSc) [].forEach.call(root.querySelectorAll('main, .scr'), function (el, i) { if (keepSc[i]) el.scrollTop = keepSc[i]; });
   if (D.profile) { if (ui.screen && !ui._h) { try { history.pushState({ pa:1 }, ''); ui._h = 1; } catch (e) {} } else if (!ui.screen && ui._h) { ui._h = 0; try { history.back(); } catch (e) {} } }
-  fitList();
+  fitList(); if (ui.rt) rtTick();
   var sp = $('strip'), son = sp && sp.querySelector('.sd.on'); if (sp && son) sp.scrollLeft = son.offsetLeft - sp.clientWidth / 2 + son.offsetWidth / 2;
   if (ui.toast) {
     var d = document.createElement('div'); d.className = 'toast'; var act = ui.toastAct; ui.toastAct = false;
@@ -1283,6 +1292,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 function instShow() { try { if (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) return false; var d = D.settings.instHide; if (d && Date.now() - d < 14 * 864e5) return false; return true; } catch (e) { return false; } }
 function viewHoje() {
   var p = D.profile, td = today(), m = macros(p), tot = dayTotals(td), h = '';
+  var exk = exK(td); if (exk) m.k += Math.round(exk * (p.goal === 'def' ? 0.85 : p.goal === 'sup' ? 1.10 : 1.0) / 5) * 5;
   h += '<div class="sub" style="margin:0 2px;text-transform:capitalize">' + fmtDate(td, { weekday:'long', day:'numeric', month:'short' }) + '</div>';
   if (instShow()) h += '<div class="banner sm" style="display:block"><b>' + t('inst_t') + '</b><div class="sub sm" style="margin:4px 0 8px">' + (instEv ? '' : t('inst_ios')) + '</div><div style="display:flex;gap:8px">' + (instEv ? '<button class="btn" style="width:auto;padding:8px 14px" onclick="PA.instGo()">' + t('inst_btn') + '</button>' : '') + '<button class="btn sec" style="width:auto;padding:8px 14px" onclick="PA.instX()">' + t('inst_x') + '</button></div></div>';
   if (ui.update) h += '<button class="banner ac" onclick="PA.reload()"><span>' + t('new_ver') + '</span><span class="go">' + t('upd_now') + '</span></button>';
@@ -1303,7 +1313,7 @@ function viewHoje() {
 
 /* ================= screens ================= */
 function viewScreen() {
-  var s = ui.screen, h = '<div class="top"><button class="back" onclick="PA.close()">‹ ' + t('back') + '</button><span></span></div><main' + (['ned', 'grp', 'sav', 'weight', 'pdata', 'web'].indexOf(s) >= 0 ? ' class="fx"' : '') + '>';
+  var s = ui.screen, h = '<div class="top"><button class="back" onclick="PA.close()">‹ ' + t('back') + '</button><span></span></div><main' + (['ned', 'grp', 'sav', 'weight', 'pdata', 'web', 'tx', 'tdone'].indexOf(s) >= 0 ? ' class="fx"' : '') + '>';
   if (s === 'weight') h += viewWeight();
   else if (s === 'cfg') h += viewCfg();
   else if (s === 'pdata') h += viewPData();
@@ -1316,6 +1326,9 @@ function viewScreen() {
   else if (s === 'tplan') h += viewTplan();
   else if (s === 'tw') h += viewTw();
   else if (s === 'gym') h += viewGym();
+  else if (s === 'tx') h += viewTx();
+  else if (s === 'tdone') h += viewTdone();
+  else if (s === 'tsw') h += viewTsw();
   return h + '</main>';
 }
 
@@ -1324,34 +1337,110 @@ function exName(x) { return lang === 'pt' ? x.pt : x.en; }
 function gyAllIds() { return TR.eqList().map(function (e) { return e[0]; }); }
 function gyCount() { var tot = TR.eqList().length; if (!D.train.eq) return tot; var n = 0; Object.keys(D.train.eq).forEach(function (k) { if (D.train.eq[k]) n++; }); return n; }
 function eqEnsure() { if (!D.train.eq) { D.train.eq = {}; gyAllIds().forEach(function (i) { D.train.eq[i] = 1; }); } return D.train.eq; }
-function exLine(e) {
+function exLine(e, i, Lt) {
   var x = TR.ex(e.id); if (!x) return '<div class="item"><span class="sub">' + esc(e.id) + '</span></div>';
   var tg = e.tec ? ' <span class="tg">' + t('tec_' + e.tec) + '</span>' : '';
-  return '<div class="item" style="display:block"><b>' + esc(exName(x)) + '</b>' + tg + '<br><span class="sub sm">' + e.sets + ' ' + t('tr_sets') + ' · ' + e.reps[0] + '–' + e.reps[1] + ' · ' + t('tr_rest') + ' ' + e.rest + ' s' + (e.wu ? ' · ' + t('tr_wu') + ' ×' + e.wu : '') + '</span></div>';
+  return '<div class="item" style="display:block"><b>' + esc(exName(x)) + '</b>' + tg + '<br><span class="sub sm">' + e.sets + ' ' + t('tr_sets') + ' · ' + e.reps[0] + '–' + e.reps[1] + ' · ' + t('tr_rest') + ' ' + e.rest + ' s' + (e.wu ? ' · ' + t('tr_wu') + ' ×' + e.wu : '') + '</span>' + (Lt ? (e.locked ? ' <span class="sub sm">🔒 ' + t('tr_locked') + '</span>' : ' <button class="chip" style="float:right;padding:4px 10px" onclick="PA.tSwapOpen(\'' + Lt + '\',' + i + ')">' + t('tx_swap') + '</button>') : '') + '</div>';
 }
 function mLabel(k) { return MUS[k] ? MUS[k][lang === 'pt' ? 0 : 1] : k; }
+function advance(d, st) {
+  var tr = D.train, pl = tr.plan, L = d.letter; tr.cnt = tr.cnt || {}; tr.cnt[L] = (tr.cnt[L] || 0) + 1; tr.pend = tr.pend || [];
+  var pi = tr.pend.indexOf(L); if (pi >= 0) tr.pend.splice(pi, 1);
+  if (d.exp && d.exp !== L && tr.pend.indexOf(d.exp) < 0) tr.pend.push(d.exp);
+  tr.ptr = pl.order.indexOf(L) + 1; tr.over = tr.pend.length ? tr.pend.shift() : null;
+}
+function ldU() { return (D.profile.units || {}).load === 'lb' ? 'lb' : 'kg'; }
+function ldShow(kg) { if (kg === '' || kg == null) return ''; return ldU() === 'lb' ? r1(KG2LB(kg)) : r1(kg); }
+function ldKg(v) { v = parseFloat(String(v).replace(',', '.')); if (isNaN(v)) return ''; return ldU() === 'lb' ? LB2KG(v) : v; }
+function trNext() { var tr = D.train, pl = tr.plan; if (!pl || !pl.order.length) return null; if (tr.over && pl.letters[tr.over]) return tr.over; return pl.order[(tr.ptr || 0) % pl.order.length]; }
+function cntOf(Lt) { return (D.train.cnt && D.train.cnt[Lt]) || 0; }
+function draftFresh() { var d = D.train.draft; return d && Date.now() - d.startedAt < 12 * 36e5; }
+function lastSess(Lt, id) {
+  var lg = D.train.log || [], pick = null;
+  for (var i = lg.length - 1; i >= 0; i--) { var s = lg[i]; if (s.status !== 'done') continue; var e = s.ex.filter(function (x) { return x.id === id && x.sets.some(function (z) { return !z.w; }); })[0]; if (!e) continue; if (s.letter === Lt) return e; if (!pick) pick = e; }
+  return pick;
+}
 function viewTreino() {
   var tr = D.train, pl = tr.plan, h = '<h2>' + t('treino') + '</h2>';
   if (!pl || !pl.order || !pl.order.length) {
     return h + '<div class="card" style="text-align:center;padding:28px 16px"><b>' + t('tr_none_t') + '</b><p class="sub">' + t('tr_none_s') + '</p><button class="btn" onclick="PA.tpOpen()">' + t('tr_create') + '</button></div>' +
       '<div class="card list"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen()"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button></div>';
   }
-  h += '<div class="sub sm" style="margin:-6px 2px 0">' + t('ph_' + pl.phase) + ' · ' + pl.split + ' · ' + pl.dur + ' ' + t('min') + ' · ' + t('lv' + pl.level) + '</div>';
+  var dr = tr.draft;
+  if (dr) {
+    if (draftFresh()) h += '<div class="card" style="border-color:var(--ac)"><b>' + t('tx_draft') + ' · ' + t('treino') + ' ' + dr.letter + '</b><div class="sub sm" style="margin:2px 0 10px">' + dr.ex.filter(function (e) { return e.sets.some(function (s) { return s.done; }); }).length + '/' + dr.ex.length + '</div><div class="foot"><button class="btn" onclick="PA.txResume()">' + t('tx_resume') + '</button><button class="btn sec" style="width:auto" onclick="PA.txDiscard()">' + t('tx_discard') + '</button></div></div>';
+    else h += '<div class="card"><b>' + t('tx_expired') + '</b><div class="foot" style="margin-top:10px"><button class="btn" onclick="PA.txFinish()">' + t('tx_expired_do') + '</button><button class="btn sec" style="width:auto" onclick="PA.txDiscard()">' + t('tx_discard') + '</button></div></div>';
+  }
   var curMus = Object.keys(D.profile.muscles || {}).filter(function (k) { return D.profile.muscles[k]; }).sort().join(',');
   if (pl.split !== D.profile.split || pl.dur !== D.profile.duration || (pl.mus != null && pl.mus !== curMus)) h += '<button class="banner am sm" onclick="PA.tpOpen()"><span>' + t('tr_outdated') + '</span><span class="go">' + t('tr_regen') + '</span></button>';
   if (pl.skipped && pl.skipped.length) h += '<div class="banner sm"><span class="sub">' + t('tr_skipped') + ' ' + pl.skipped.map(mLabel).join(', ') + '</span></div>';
-  pl.order.forEach(function (Lt, i) {
+  var X = D.profile.planX || 12, alld = pl.order.every(function (L) { return cntOf(L) >= X; });
+  if (alld) h += '<button class="banner ac" onclick="PA.tpOpen()"><span>' + t('tr_plan_done') + '</span><span class="go">' + t('tr_create') + '</span></button>';
+  h += '<div class="sub sm" style="margin:-6px 2px 0">' + t('ph_' + pl.phase) + ' · ' + pl.split + ' · ' + pl.dur + ' ' + t('min') + ' · ' + t('lv' + pl.level) + '</div>';
+  var nx = trNext(), nw = pl.letters[nx];
+  if (nw && !dr) h += '<div class="card" style="border-color:var(--ac)"><span class="sub sm">' + t('tr_next') + '</span><br><b style="font-size:22px">' + t('treino') + ' ' + nx + '</b><br><span class="sub sm">' + nw.muscles.map(mLabel).join(', ') + ' · ' + nw.ex.length + ' ' + t('tr_ex') + ' · ~' + nw.min + ' ' + t('min') + '</span><div class="foot" style="margin-top:12px"><button class="btn" onclick="PA.txStart(\'' + nx + '\')">' + t('tx_start') + '</button><button class="btn sec" style="width:auto" onclick="PA.txSkip()">' + t('tx_skip') + '</button></div></div>';
+  pl.order.forEach(function (Lt) {
     var w = pl.letters[Lt];
-    h += '<button class="card row" style="text-align:left;padding:14px 16px' + (i === 0 ? ';border-color:var(--ac)' : '') + '" onclick="PA.tOpen(\'' + Lt + '\')"><span><b style="font-size:18px">' + t('treino') + ' ' + Lt + '</b>' + (i === 0 ? ' <span class="tg" style="color:var(--ac);border-color:var(--ac)">' + t('tr_next') + '</span>' : '') + '<br><span class="sub sm">' + w.muscles.map(mLabel).join(', ') + '</span><br><span class="sub sm">' + w.ex.length + ' ' + t('tr_ex') + ' · ~' + w.min + ' ' + t('min') + '</span></span><span class="sub">›</span></button>';
+    h += '<button class="card row" style="text-align:left;padding:14px 16px" onclick="PA.tOpen(\'' + Lt + '\')"><span><b style="font-size:18px">' + t('treino') + ' ' + Lt + '</b> <span class="sub sm">' + cntOf(Lt) + '/' + X + ' ' + t('tr_cnt') + '</span><br><span class="sub sm">' + w.muscles.map(mLabel).join(', ') + '</span><br><span class="sub sm">' + w.ex.length + ' ' + t('tr_ex') + ' · ~' + w.min + ' ' + t('min') + '</span></span><span class="sub">›</span></button>';
   });
   h += '<div class="card list"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen()"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.tpOpen()"><span>' + t('tr_regen') + '</span><span class="sub">›</span></button></div>';
   return h;
 }
+function tecHint(e) { return e.tec ? '<div class="sub sm" style="margin:0 2px"><span class="tg">' + t('tec_' + e.tec) + '</span> ' + t('tec_hint_' + e.tec) + '</div>' : ''; }
+function viewTx() {
+  var d = D.train.draft; if (!d) return ''; var e = d.ex[d.cur], x = TR.ex(e.id), n = d.ex.length, ref = lastSess(d.letter, e.id);
+  var h = '<div class="row" style="margin:0 2px"><b style="font-size:20px">' + t('treino') + ' ' + d.letter + '</b><span class="sub sm">' + t('tx_ex') + ' ' + (d.cur + 1) + '/' + n + '</span></div>' +
+    '<div class="steps">' + d.ex.map(function (z, i) { return '<i class="' + (i <= d.cur ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+    '<div class="card" style="padding:12px 14px"><b style="font-size:19px">' + esc(x ? exName(x) : e.id) + '</b><br><span class="sub sm">' + mLabel(e.m) + (x && x.uni ? ' · ' + t('tx_side') : '') + ' · ' + e.reps[0] + '–' + e.reps[1] + ' · ' + t('tr_rest') + ' ' + e.rest + ' s</span></div>' + tecHint(e);
+  h += '<div class="scr card col" style="padding:10px 12px;gap:8px">';
+  var wn = 0, k = 0;
+  e.sets.forEach(function (s, i) {
+    var lab = s.w ? t('tx_wu_s') : String(++k), rs = ref && ref.sets.filter(function (z) { return !!z.w === !!s.w; })[s.w ? wn : k - 1];
+    if (s.w) wn++;
+    var hint = rs ? t('tx_last') + ' ' + (rs.kg !== '' && rs.kg != null ? ldShow(rs.kg) + '×' : '') + rs.reps : '';
+    h += '<div class="srow' + (s.done ? ' dn' : '') + '"><span class="sn">' + lab + '</span><div class="sf"><input id="tx_k' + i + '" type="text" inputmode="decimal" placeholder="' + ldU() + '" value="' + esc(s.kg === '' ? '' : ldShow(s.kg)) + '" oninput="PA.txIn(' + i + ',\'k\',this.value)"><input id="tx_r' + i + '" type="text" inputmode="numeric" placeholder="' + t('tx_reps') + '" value="' + esc(s.reps === '' ? '' : s.reps) + '" oninput="PA.txIn(' + i + ',\'r\',this.value)"></div><button class="ckb' + (s.done ? ' on' : '') + '" aria-label="ok" onclick="PA.txDone(' + i + ')">' + (s.done ? '✓' : '') + '</button></div>' + (hint ? '<div class="sub sm" style="margin:-4px 0 0 36px">' + hint + '</div>' : '');
+  });
+  h += '<div class="foot" style="padding-top:2px"><button class="btn sec" onclick="PA.txAdd()">' + t('tx_add') + '</button>' + (e.locked || (D.train.log || []).some(function (s) { return s.status === 'done' && s.letter === d.letter && s.ex.some(function (z) { return z.id === e.id; }); }) ? '' : '') + '<button class="btn sec" onclick="PA.txEnd()">' + t('tx_end') + '</button></div></div>';
+  h += txRest();
+  h += '<div class="foot"><button class="btn sec" ' + (d.cur === 0 ? 'disabled style="opacity:.4"' : '') + ' onclick="PA.txGo(-1)">‹ ' + t('tx_prev') + '</button><button class="btn" onclick="' + (d.cur === n - 1 ? 'PA.txFinish()' : 'PA.txGo(1)') + '">' + (d.cur === n - 1 ? t('tx_finish') : t('tx_next') + ' ›') + '</button></div>';
+  return h;
+}
+function txRest() {
+  var r = ui.rt; if (!r) return '<div id="rt" style="display:none"></div>';
+  return '<div id="rt" class="rtbar"><div class="rtp"><i id="rt_b"></i></div><div class="row"><b>' + t('rest_t') + ' <span id="rt_t">0:00</span></b><span style="display:flex;gap:6px"><button class="chip" onclick="PA.rtAdj(-15)">−15</button><button class="chip" onclick="PA.rtAdj(15)">+15</button><button class="chip" onclick="PA.rtStop()">' + t('rest_skip') + '</button></span></div></div>';
+}
+var rtTimer = null, actx = null;
+function beep() { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); var o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(actx.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(actx.currentTime + 0.25); } catch (e) {} }
+function rtTick() {
+  var r = ui.rt; if (!r) { clearInterval(rtTimer); rtTimer = null; return; }
+  var left = Math.max(0, Math.ceil((r.end - Date.now()) / 1000)), te = $('rt_t'), b = $('rt_b');
+  if (te) te.textContent = Math.floor(left / 60) + ':' + pad(left % 60); if (b) b.style.width = Math.min(100, Math.max(0, 100 * (1 - left / r.total))) + '%';
+  if (left <= 0) { beep(); ui.rt = null; clearInterval(rtTimer); rtTimer = null; var bar = $('rt'); if (bar) { bar.classList.add('fl'); setTimeout(function () { var q = $('rt'); if (q) q.style.display = 'none'; }, 900); } }
+}
+function rtStart(sec) { ui.rt = { end:Date.now() + sec * 1000, total:sec }; clearInterval(rtTimer); rtTimer = setInterval(rtTick, 250); }
+var wl = null;
+function wakeOn() { try { if (navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(function (l) { wl = l; l.addEventListener('release', function () { wl = null; }); }).catch(function () {}); } catch (e) {} }
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && ui.screen === 'tx') wakeOn(); if (ui.rt) rtTick(); });
+var saveT = null;
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 400); }
+function viewTdone() {
+  var td = ui.td;
+  return '<h2>' + t('td_t') + '</h2><div class="card col"><label class="f c">' + t('td_min') + '<input id="td_min" type="text" inputmode="numeric" value="' + td.min + '" oninput="PA.tdMin(this.value)"></label><label class="f c">' + t('td_kcal') + '<input id="td_kcal" type="text" inputmode="numeric" value="' + td.kcal + '" oninput="PA.tdKcal(this.value)"></label><label class="f c">' + t('td_met') + '<input id="td_met" type="text" inputmode="decimal" value="' + td.met + '" oninput="PA.tdMet(this.value)"></label><span class="sub sm">' + t('td_h') + '</span><span id="td_w" class="sm" style="color:var(--no)">' + (td.kcal > 1500 ? t('td_warn') : '') + '</span></div><div style="flex:1"></div><div class="foot"><button class="btn" onclick="PA.tdSave()">' + t('td_save') + '</button></div>';
+}
+function viewTsw() {
+  var s = ui.sw, w = D.train.plan.letters[s.L], e = w.ex[s.i], x = TR.ex(e.id), avoid = w.ex.map(function (z) { return z.id; });
+  var c = TR.alt(e.id, D.train.eq, D.train.restr, Math.min(3, (D.train.level || 2) + 1), avoid) || [];
+  c.sort(function (p, q) { return exName(p).localeCompare(exName(q), lang); });
+  var h = '<h2>' + t('tx_swap') + '</h2><div class="sub sm" style="margin:-6px 2px 0">' + esc(x ? exName(x) : e.id) + ' · ' + t('tr_pick') + '</div><div class="card list">';
+  if (!c.length) h += '<div class="item"><span class="sub">' + t('tx_sw_none') + '</span></div>';
+  c.forEach(function (y) { h += '<button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.tSwap(\'' + y.id + '\')"><span>' + esc(exName(y)) + '</span><span class="sub sm">' + (y.mec === 'C' ? '' : '') + '›</span></button>'; });
+  return h + '</div>';
+}
 function viewTw() {
   var pl = D.train.plan, Lt = ui.tw, w = pl && pl.letters[Lt]; if (!w) return '';
   var h = '<h2>' + t('treino') + ' ' + Lt + '</h2><div class="sub sm" style="margin:-6px 2px 0">' + w.muscles.map(mLabel).join(', ') + ' · ~' + w.min + ' ' + t('min') + '</div><div class="card list">';
-  w.ex.forEach(function (e) { h += exLine(e); });
-  return h + '</div><div class="sub sm" style="text-align:center">' + t('tr_soon') + '</div>';
+  w.ex.forEach(function (e, i) { h += exLine(e, i, Lt); });
+  return h + '</div><div class="foot"><button class="btn" onclick="PA.txStart(\'' + Lt + '\')">' + t('tr_tw_start') + '</button></div>';
 }
 function viewTplan() {
   var p = D.profile, tp = ui.tp, mus = Object.keys(p.muscles || {}).filter(function (k) { return p.muscles[k]; }).map(function (k) { return mLabel(k) + (p.muscles[k] === 2 ? ' ★' : ''); }).join(', ');
@@ -1581,15 +1670,16 @@ function closeDays() {
   if (D.daysUpTo !== td) { D.daysUpTo = td; ch = true; } if (ch) save();
 }
 function hasEntries(d) { return (D.entries[d] || []).length > 0; }
+function exK(date) { var n = 0; ((D.train && D.train.log) || []).forEach(function (s) { if (s.date === date && s.status === 'done') n += s.kcal || 0; }); return n; }
 function classify(date) {
   var p = D.profile, rec = (D.days && D.days[date]) || { maint:maintenance(p), goal:p.goal };
-  var k = dayTotals(date).k, r = k / rec.maint - 1, c = [];
+  var k = dayTotals(date).k, r = k / (rec.maint + exK(date)) - 1, c = [];
   if (r < -0.05) c.push('def'); if (r >= -0.10 && r <= 0.10) c.push('man'); if (r > 0.05) c.push('sup');
   var best = null; c.forEach(function (x) { if (best === null || RANK[COL[rec.goal][x]] < RANK[COL[rec.goal][best]]) best = x; });
   return { cls:best, color:COL[rec.goal][best], maint:rec.maint };
 }
 function intraday() {
-  var p = D.profile, k = dayTotals(today()).k, m = maintenance(p);
+  var p = D.profile, k = dayTotals(today()).k, m = maintenance(p) + exK(today());
   return (p.goal !== 'sup' && k > m * 1.10) ? 'no' : 'am';
 }
 
@@ -1775,7 +1865,7 @@ function cycleMus(m, k) { m[k] = ((m[k] || 0) + 1) % 3; }
 var PA = window.PA = {
  tab: function (x) { ui.tab = x; render(); window.scrollTo(0, 0); },
  open: function (x) { ui.screen = x; ui.wt = null; ui.goalSel = null; render(); window.scrollTo(0, 0); },
- close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'gym') { ui.screen = ui.gy && ui.gy.from === 'cfg' ? 'cfg' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
+ close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'tdone') { ui.screen = 'tx'; } else if (sc === 'tx') { save(); ui.screen = null; ui.tab = 'treino'; } else if (sc === 'tsw') { ui.screen = 'tw'; } else if (sc === 'tw') { ui.screen = null; ui.tab = 'treino'; } else if (sc === 'gym') { ui.screen = ui.gy && ui.gy.from === 'cfg' ? 'cfg' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
  setLang: function (l) { lang = l; D.settings.lang = l; save(); render(); },
  instX: function () { D.settings.instHide = Date.now(); save(); render(); },
  instGo: function () { if (instEv) { instEv.prompt(); instEv = null; } D.settings.instHide = Date.now(); save(); render(); },
@@ -1801,6 +1891,70 @@ var PA = window.PA = {
    var pl = TR.gen({ split:p.split, dur:p.duration, muscles:p.muscles, level:tp.level, restr:tp.restr, eq:tr.eq, phase:phase, created:today() });
    if (!pl.order.length) { toast(t('tr_empty')); render(); return; }
    tr.level = tp.level; tr.restr = tp.restr; tr.plan = pl; save(); ui.screen = null; ui.tab = 'treino'; render(); window.scrollTo(0, 0);
+ },
+
+ txStart: function (Lt) {
+   var tr = D.train, pl = tr.plan, w = pl.letters[Lt]; if (!w) return;
+   if (tr.draft && draftFresh()) { if (tr.draft.letter === Lt) { PA.txResume(); return; } if (!confirm(t('tx_other_q'))) return; }
+   var ex = w.ex.map(function (e) {
+     var ref = lastSess(Lt, e.id), wr = ref ? ref.sets.filter(function (z) { return z.w; }) : [], rr = ref ? ref.sets.filter(function (z) { return !z.w; }) : [], sets = [];
+     for (var i = 0; i < e.wu; i++) sets.push({ w:1, kg:wr[i] ? wr[i].kg : '', reps:wr[i] ? wr[i].reps : '', done:false });
+     for (var j = 0; j < e.sets; j++) sets.push({ w:0, kg:rr[j] ? rr[j].kg : '', reps:rr[j] ? rr[j].reps : '', done:false });
+     return { id:e.id, m:e.m, reps:e.reps, rest:e.rest, tec:e.tec, sets:sets };
+   });
+   tr.draft = { letter:Lt, date:today(), startedAt:Date.now(), exp:trNext(), cur:0, ex:ex }; save();
+   ui.rt = null; ui.screen = 'tx'; wakeOn(); render(); window.scrollTo(0, 0);
+ },
+ txResume: function () { if (!draftFresh()) return; ui.rt = null; ui.screen = 'tx'; wakeOn(); render(); },
+ txDiscard: function () { if (!confirm(t('tx_discard_q'))) return; D.train.draft = null; ui.rt = null; save(); ui.screen = null; render(); },
+ txIn: function (i, f, v) { var d = D.train.draft, s = d.ex[d.cur].sets[i]; if (f === 'k') s.kg = ldKg(v); else { var n = parseInt(v, 10); s.reps = isNaN(n) ? '' : n; } saveSoon(); },
+ txDone: function (i) {
+   try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {}
+   var d = D.train.draft, e = d.ex[d.cur], s = e.sets[i];
+   var kv = $('tx_k' + i), rv = $('tx_r' + i); if (kv) { s.kg = ldKg(kv.value); } if (rv) { var n = parseInt(rv.value, 10); s.reps = isNaN(n) ? '' : n; }
+   if (!s.done && !(s.reps > 0)) { toast(t('tx_need_reps')); render(); return; }
+   s.done = !s.done; save();
+   if (s.done && !s.w) rtStart(e.rest); else if (!s.done) ui.rt = null;
+   render();
+ },
+ txAdd: function () { var d = D.train.draft, e = d.ex[d.cur], last = e.sets[e.sets.length - 1]; e.sets.push({ w:0, kg:last ? last.kg : '', reps:last ? last.reps : '', done:false }); save(); render(); },
+ txGo: function (dx) { var d = D.train.draft; d.cur = Math.max(0, Math.min(d.ex.length - 1, d.cur + dx)); ui.rt = null; save(); render(); window.scrollTo(0, 0); },
+ rtAdj: function (s) { if (ui.rt) { ui.rt.end += s * 1000; ui.rt.total = Math.max(ui.rt.total, ui.rt.total + (s > 0 ? s : 0)); rtTick(); } },
+ rtStop: function () { ui.rt = null; render(); },
+ txSkip: function () {
+   var tr = D.train, pl = tr.plan, Lt = trNext(); if (!Lt) return; tr.pend = tr.pend || [];
+   if (tr.pend.indexOf(Lt) < 0) tr.pend.push(Lt); tr.ptr = pl.order.indexOf(Lt) + 1; tr.over = null; save(); render();
+ },
+ txEnd: function () {
+   var d = D.train.draft; if (!d) return; if (!confirm(t('tx_end_q'))) return;
+   var any = d.ex.some(function (e) { return e.sets.some(function (s) { return s.done && !s.w; }); });
+   if (any) { PA.txFinish(); return; }
+   advance(d, 'ended'); D.train.log.push({ id:uid(), letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:Date.now(), status:'ended', ex:[], kcal:0, min:0 });
+   D.train.draft = null; ui.rt = null; save(); ui.screen = null; ui.tab = 'treino'; render();
+ },
+ txFinish: function () {
+   var d = D.train.draft; if (!d) return;
+   var any = d.ex.some(function (e) { return e.sets.some(function (s) { return s.done && !s.w; }); });
+   if (!any) { PA.txEnd(); return; }
+   var el = (Date.now() - d.startedAt) / 6e4, w = D.train.plan.letters[d.letter], min = el > 200 || el < 10 ? (w ? w.min : 60) : Math.round(el), met = D.train.met || 5;
+   ui.td = { min:min, met:met, kcal:Math.round(met * D.profile.weightKg * min / 60), manual:false }; ui.screen = 'tdone'; ui.rt = null; render();
+ },
+ tdMin: function (v) { var td = ui.td; td.min = parseInt(v, 10) || 0; if (!td.manual) { td.kcal = Math.round(td.met * D.profile.weightKg * td.min / 60); var k = $('td_kcal'); if (k) k.value = td.kcal; PA.tdW(); } },
+ tdMet: function (v) { var m = parseFloat(String(v).replace(',', '.')); if (!(m > 0)) return; var td = ui.td; td.met = m; if (!td.manual) { td.kcal = Math.round(m * D.profile.weightKg * td.min / 60); var k = $('td_kcal'); if (k) k.value = td.kcal; PA.tdW(); } },
+ tdKcal: function (v) { var td = ui.td; td.kcal = parseInt(v, 10) || 0; td.manual = true; PA.tdW(); },
+ tdW: function () { var w = $('td_w'); if (w) w.textContent = ui.td.kcal > 1500 ? t('td_warn') : ''; },
+ tdSave: function () {
+   var d = D.train.draft, td = ui.td, tr = D.train; if (!d) return;
+   var ex = d.ex.map(function (e) { return { id:e.id, tec:e.tec, sets:e.sets.filter(function (s) { return s.done; }).map(function (s) { return { w:s.w, kg:s.kg, reps:s.reps }; }) }; }).filter(function (e) { return e.sets.length; });
+   tr.log.push({ id:uid(), letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:Date.now(), status:'done', ex:ex, kcal:td.kcal, min:td.min, met:td.met });
+   tr.met = td.met;
+   tr.plan.letters[d.letter].ex.forEach(function (e) { if (ex.some(function (z) { return z.id === e.id; })) e.locked = 1; });
+   advance(d, 'done'); tr.draft = null; ui.rt = null; save(); ui.screen = null; ui.tab = 'treino'; toast(t('td_done')); render(); window.scrollTo(0, 0);
+ },
+ tSwapOpen: function (Lt, i) { ui.sw = { L:Lt, i:i }; ui.screen = 'tsw'; render(); window.scrollTo(0, 0); },
+ tSwap: function (id) {
+   var s = ui.sw, e = D.train.plan.letters[s.L].ex[s.i], x = TR.ex(id), k = TR.kind(x, D.train.plan.phase);
+   e.id = id; e.reps = k.reps; e.rest = k.rest; e.sw = (e.sw || 0) + 1; save(); ui.screen = 'tw'; render();
  },
  tOpen: function (Lt) { ui.tw = Lt; ui.screen = 'tw'; render(); window.scrollTo(0, 0); },
  setTheme: function (x) { D.settings.theme = x; save(); render(); },
