@@ -237,7 +237,7 @@ body.kb button[aria-label="Mais ações"],body.kb button[aria-label="More action
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.30';
+<script>self.APP_VERSION = '0.5.31';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1475,11 +1475,10 @@ function audOn() { try { if (navigator.audioSession) navigator.audioSession.type
 function beep() {
   try {
     audOn(); var t0 = actx.currentTime + 0.02;
-    [[880, 0], [1175, 0.22]].forEach(function (q) {
-      var o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = q[0]; o.connect(g); g.connect(actx.destination);
-      g.gain.setValueAtTime(0.0001, t0 + q[1]); g.gain.exponentialRampToValueAtTime(0.25, t0 + q[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + q[1] + 0.18);
-      o.start(t0 + q[1]); o.stop(t0 + q[1] + 0.2);
-    });
+    var o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.connect(g); g.connect(actx.destination);
+    o.frequency.setValueAtTime(1100, t0); o.frequency.exponentialRampToValueAtTime(1900, t0 + 0.09); o.frequency.exponentialRampToValueAtTime(1500, t0 + 0.22);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.55, t0 + 0.02); g.gain.setValueAtTime(0.55, t0 + 0.14); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
+    o.start(t0); o.stop(t0 + 0.28);
   } catch (e) {}
   try { if (navigator.vibrate) navigator.vibrate(150); } catch (e2) {}
 }
