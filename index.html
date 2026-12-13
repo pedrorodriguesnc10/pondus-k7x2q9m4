@@ -237,7 +237,7 @@ body.kb button[aria-label="Mais ações"],body.kb button[aria-label="More action
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.5.29';
+<script>self.APP_VERSION = '0.5.30';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1471,7 +1471,18 @@ function txRest() {
   return '<div id="rt" class="rtbar"><div class="rtp"><i id="rt_b"></i></div><div class="row"><b>' + t('rest_t') + ' <span id="rt_t">0:00</span></b><span style="display:flex;gap:6px"><button class="chip" onclick="PA.rtAdj(-15)">−15</button><button class="chip" onclick="PA.rtAdj(15)">+15</button><button class="chip" onclick="PA.rtStop()">' + t('rest_skip') + '</button></span></div></div>';
 }
 var rtTimer = null, actx = null;
-function beep() { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); var o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(actx.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(actx.currentTime + 0.25); } catch (e) {} }
+function audOn() { try { if (navigator.audioSession) navigator.audioSession.type = 'transient'; if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }
+function beep() {
+  try {
+    audOn(); var t0 = actx.currentTime + 0.02;
+    [[880, 0], [1175, 0.22]].forEach(function (q) {
+      var o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = q[0]; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.0001, t0 + q[1]); g.gain.exponentialRampToValueAtTime(0.25, t0 + q[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + q[1] + 0.18);
+      o.start(t0 + q[1]); o.stop(t0 + q[1] + 0.2);
+    });
+  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate(150); } catch (e2) {}
+}
 function rtTick() {
   var r = ui.rt; if (!r) { clearInterval(rtTimer); rtTimer = null; return; }
   var left = Math.max(0, Math.ceil((r.end - Date.now()) / 1000)), te = $('rt_t'), b = $('rt_b');
@@ -1978,6 +1989,7 @@ var PA = window.PA = {
    save(); ui.screen = 'tw'; toast(t('ex_added')); render(); window.scrollTo(0, 0);
  },
  txF: function (i, f, el) {
+   audOn();
    ui.tf = { i:i, f:f }; try { el.select(); } catch (eS) {}
    var d = D.train.draft, e = d.ex[d.cur], s = e.sets[i], k = 0, lab;
    e.sets.forEach(function (z, j) { if (!z.w && j <= i) k++; }); lab = s.w ? t('tx_wu_s') : t('tx_serie') + ' ' + k;
@@ -1988,6 +2000,7 @@ var PA = window.PA = {
    setTimeout(function () { var sc = $('tx_scr'), r2 = $('tx_row' + i); if (sc && r2) sc.scrollTop = Math.max(0, r2.offsetTop - 8); }, 60);
  },
  txSeg: function () {
+   audOn();
    var tf = ui.tf, d = D.train.draft; if (!tf || !d) return; var e = d.ex[d.cur], s = e.sets[tf.i]; if (!s) return;
    if (tf.f === 'k') { var r = $('tx_r' + tf.i); if (r) r.focus(); return; }
    var rv = $('tx_r' + tf.i), kv = $('tx_k' + tf.i), rt = rv ? rv.value.trim() : '', kt = kv ? kv.value.trim() : '';
@@ -2036,7 +2049,7 @@ var PA = window.PA = {
  txIn: function (i, f, v) { var d = D.train.draft, s = d.ex[d.cur].sets[i]; if (f === 'k') s.kg = ldKg(v); else { var n = parseInt(v, 10); s.reps = isNaN(n) ? '' : n; } saveSoon(); },
  txDone: function (i) {
    var now = Date.now(); if (ui.dnT && ui.dnT.i === i && now - ui.dnT.t < 450) return;
-   try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {}
+   audOn();
    var d = D.train.draft; if (!d) return; var e = d.ex[d.cur], s = e.sets[i]; if (!s) return;
    var kv = $('tx_k' + i), rv = $('tx_r' + i), kt = kv ? kv.value.trim() : '', rt = rv ? rv.value.trim() : '';
    if (kt !== '') s.kg = ldKg(kt); if (rt !== '') { var n = parseInt(rt, 10); if (!isNaN(n)) s.reps = n; }
