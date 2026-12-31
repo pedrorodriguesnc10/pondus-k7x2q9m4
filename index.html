@@ -1995,7 +1995,7 @@ function viewWeb() {
 }
 function viewSaved() {
   return '<div class="row" style="margin:0 2px"><b style="font-size:22px">' + t('reg') + '</b></div><button class="btn sec" onclick="PA.savNew()">+ ' + t('new_food') + '</button>' +
-    '<input id="sf" type="text" placeholder="' + t('search') + '" value="' + esc(ui.sf || '') + '" oninput="PA.savFilter(this.value)"><p class="sub sm" style="margin:0 2px">' + t('tap_add') + ' ' + fmtDate(ui.nd || today()) + '. ' + t('saved_note') + ' <span class="mn">' + t('man_leg') + '</span></p>' +
+    '<input id="sf" type="text" placeholder="' + t('search') + '" value="' + esc(ui.sf || '') + '" oninput="PA.savFilter(this.value)"><p class="sub sm" style="margin:0 2px">' + t('tap_add') + ' ' + fmtDate(ui.nd || today()).replace(/\.$/, '') + '. ' + t('saved_note') + ' <span class="mn">' + t('man_leg') + '</span></p>' +
     '<div id="sl" class="scr card list" style="padding:4px 14px">' + savList() + '</div>';
 }
 function scaleOf(u) { return u === 'un' ? 1 : 100; }
