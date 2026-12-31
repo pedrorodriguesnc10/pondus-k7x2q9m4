@@ -244,7 +244,7 @@ body.kb button[aria-label="Mais ações"],body.kb button[aria-label="More action
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.6.3-r2';
+<script>self.APP_VERSION = '0.6.3-r3';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -2822,7 +2822,9 @@ Object.assign(L.pt, {
  r_track:'Itens acompanhados', r_track_none:'Nenhum item. Toque em Editar para escolher (ex.: Creatina).', r_edit:'Editar', r_done:'Pronto',
  r_track_ph:'Nome do item (ex.: Creatina)', r_add:'Adicionar', r_weight:'Peso', r_nodata:'Sem registros neste período', r_bw:'PC',
  r_legend:'Uma bolinha por semana: verde = cardio batido, amarelo = perto (85 a 99%), vermelho = não atingido. Vazada = semana em andamento ou primeira semana; tracejada = semana futura.',
- r_vs_prev:'melhor série vs. semana anterior', r_vs:'vs.', r_vs_month:'início vs. fim do mês, no mesmo plano'
+ r_vs_prev:'melhor série vs. semana anterior', r_vs:'vs.', r_vs_month:'início vs. fim do mês, no mesmo plano',
+ r_sets:'Séries por músculo', r_sets_h:'séries feitas / pedidas pelo plano por semana', r_sets_hm:'média por semana / pedidas pelo plano', r_low:'abaixo', r_pr:'recorde', r_prs:'recordes', r_stall:'sem progresso há', r_stalled:'sem progresso', r_sess:'treinos', r_hist:'últimos treinos (melhor série)',
+ r_rate:'Ritmo', r_rate_u:'% do peso/sem', r_real:'gasto real', r_est:'estimativa entre as pesagens', r_est_need:'Gasto real aparece com pesagens no início e no fim e 80% dos dias registrados'
 });
 Object.assign(L.en, {
  r_week:'Week', r_month:'Month', r_diet:'Diet', r_train:'Training', r_in:'on target', r_of:'of', r_days:'days', r_nolog:'not logged',
@@ -2832,7 +2834,9 @@ Object.assign(L.en, {
  r_track:'Tracked items', r_track_none:'No items. Tap Edit to choose (e.g. Creatine).', r_edit:'Edit', r_done:'Done',
  r_track_ph:'Item name (e.g. Creatine)', r_add:'Add', r_weight:'Weight', r_nodata:'No logs in this period', r_bw:'BW',
  r_legend:'One dot per week: green = cardio met, yellow = close (85 to 99%), red = missed. Hollow = week in progress or first week; dashed = future week.',
- r_vs_prev:'best set vs. previous week', r_vs:'vs.', r_vs_month:'start vs. end of month, same plan'
+ r_vs_prev:'best set vs. previous week', r_vs:'vs.', r_vs_month:'start vs. end of month, same plan',
+ r_sets:'Sets per muscle', r_sets_h:'sets done / planned per week', r_sets_hm:'weekly average / planned', r_low:'low', r_pr:'PR', r_prs:'PRs', r_stall:'no progress for', r_stalled:'stalled', r_sess:'workouts', r_hist:'last workouts (best set)',
+ r_rate:'Rate', r_rate_u:'% of weight/wk', r_real:'real burn', r_est:'estimate between weigh-ins', r_est_need:'Real burn shows with weigh-ins at start and end and 80% of days logged'
 });
 (function () { try { var st = document.createElement('style'); st.textContent = '.rnav{margin:-4px 2px 0}.rnav .ib{font-size:24px;line-height:1;min-width:40px}.rnav .ib[disabled]{opacity:.25}' +
   '.rsqs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.rsq{display:flex;flex-direction:column;align-items:center;gap:4px}.rsq i{display:block;width:100%;max-width:32px;aspect-ratio:1;border-radius:9px;border:2px solid transparent;box-sizing:border-box}.rsq.td span{color:var(--ac);font-weight:700}' +
@@ -2843,8 +2847,11 @@ Object.assign(L.en, {
   '.rlink{position:relative;background:none;border:0;padding:0;color:var(--ac);font-weight:600;font-size:14px}.rlink::after{content:"";position:absolute;inset:-13px -10px}' +
   '.rv{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:4px;text-align:right}.rv>.sub{white-space:nowrap}' +
   '.rper{display:flex;flex-direction:column;gap:3px;padding-top:8px;border-top:1px solid var(--bd)}.rper.f{border-top:0;padding-top:0}' +
+  '.rtag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}.rtag.pr{background:var(--ok);color:#06111F}.rtag.st{background:var(--card2);color:var(--am);border:1px solid var(--bd)}.rex{cursor:pointer}.rhist svg{width:100%;height:64px;display:block}.rms .row{padding:2px 0}' +
   '.rdots{display:inline-flex;gap:5px;margin-left:8px;vertical-align:-1px}.rdots .dot{box-sizing:border-box}.rw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}'; document.head.appendChild(st); } catch (e) {} })();
 var RU = { m:'w', o:null, open:{}, ed:false };
+/* guarda a meta de proteína de cada dia fechado, para o passado não mudar quando o peso ou a meta mudam */
+closeDays = (function (orig) { return function () { var r = orig.apply(this, arguments); try { var td = today(), pt = rProtT(), ch = false; if (pt && D.days) Object.keys(D.days).forEach(function (d) { var x = D.days[d]; if (x && d < td && !(x.prot > 0)) { x.prot = pt; ch = true; } }); if (ch) save(); } catch (e) {} return r; }; })(closeDays);
 function rFmt(n) { return Math.round(n).toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US'); }
 function rDec(n) { return (Math.round(n * 10) / 10).toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', { minimumFractionDigits:1, maximumFractionDigits:1 }); }
 function rFirst() {
@@ -2874,8 +2881,8 @@ function rDiet(days, first) {
   days.forEach(function (d) {
     if (d >= td) return;
     if (!hasEntries(d)) { if (d >= first) r.nolog++; return; }
-    var c = classify(d), tot = dayTotals(d);
-    r.n++; if (c.color === 'ok') r.ok++; if (c.cls) r.cls[c.cls]++; r.k += tot.k; r.p += tot.p; r.mt += c.maint + exK(d); if (pt && tot.p >= pt * 0.95) r.ph++;
+    var c = classify(d), tot = dayTotals(d), pd = (D.days && D.days[d] && D.days[d].prot) || pt; r.pt = (r.pt || 0) + pd;
+    r.n++; if (c.color === 'ok') r.ok++; if (c.cls) r.cls[c.cls]++; r.k += tot.k; r.p += tot.p; r.mt += c.maint + exK(d); if (pd && tot.p >= pd * 0.95) r.ph++;
   });
   return r;
 }
@@ -2955,7 +2962,13 @@ function rLoads(a, b, month) {
       if (ref.pid && cur.pid && ref.pid !== cur.pid) np = true;
     }
     var dir = np ? 0 : rDir(ref.b, cur.b), x = TR.ex(id);
-    out.push({ id:id, nm:x ? exName(x) : id, ref:ref.b, cur:cur.b, dir:dir, np:np, refD:refD, ch:np ? -9 : (cur.b.e - ref.b.e) / ref.b.e });
+    /* recorde: melhor que todos os treinos anteriores (precisa de 2 ou mais antes) */
+    var pr = inP.some(function (sx) { var bef = all.filter(function (z) { return z.d < sx.d || (z.d === sx.d && z.t < sx.t); }); return bef.length >= 2 && bef.every(function (z) { return sx.b.e > z.b.e && !!sx.b.bw === !!z.b.bw; }); });
+    /* estagnação: dentro do plano atual, treinos seguidos sem bater o melhor anterior */
+    var last = all[all.length - 1], pp = all.filter(function (z) { return z.pid === last.pid; }), bi = 0, mx = -1;
+    pp.forEach(function (z, i) { if (z.b.e > mx) { mx = z.b.e; bi = i; } });
+    var stall = pp.length >= 4 && (pp.length - 1 - bi) >= 3 ? pp.length - 1 - bi : 0;
+    out.push({ id:id, nm:x ? exName(x) : id, ref:ref.b, cur:cur.b, dir:dir, np:np, refD:refD, pr:pr, stall:stall, hist:all.slice(-8), ch:np ? -9 : (cur.b.e - ref.b.e) / ref.b.e });
   });
   out.sort(function (x, y) { return y.ch - x.ch; });
   return out;
@@ -2964,6 +2977,45 @@ function rSet(b) {
   if (b.bw) return t('r_bw') + ' × ' + b.reps;
   var v = ldU() === 'lb' ? KG2LB(b.kg) : b.kg; v = Math.round(v * 100) / 100;
   return v.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US') + ' ' + ldU() + ' × ' + b.reps;
+}
+/* mini gráfico dos últimos treinos de um exercício (1RM estimado, ou repetições no peso corporal) */
+function rHist(hs) {
+  if (!hs || hs.length < 2) return '';
+  var v = hs.map(function (z) { return z.b.e; }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), W = 300, H = 56, n = v.length;
+  var pts = v.map(function (y, i) { return [8 + i * (W - 16) / (n - 1), mx === mn ? H / 2 : 6 + (mx - y) / (mx - mn) * (H - 12)]; });
+  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ac)" stroke-width="2" vector-effect="non-scaling-stroke" points="' + pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>' + pts.map(function (q, i) { return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3" fill="' + (v[i] === mx ? 'var(--ok)' : 'var(--ac)') + '"/>'; }).join('') + '</svg>';
+  return '<div class="rhist col" style="gap:2px;padding:4px 0 6px"><span class="sub sm">' + t('r_hist') + '</span>' + svg + '<div class="row sub sm"><span>' + fmtDate(hs[0].d) + ' · ' + rSet(hs[0].b) + '</span><span>' + fmtDate(hs[n - 1].d) + ' · ' + rSet(hs[n - 1].b) + '</span></div></div>';
+}
+/* séries de trabalho por músculo principal, por semana, vs. o que o plano pede */
+function rSets(a, b, first) {
+  var tr = D.train || {}, pl = tr.plan, got = {}, td = today();
+  (tr.log || []).forEach(function (z) {
+    if (z.kind === 'c' || z.status !== 'done' || z.date < a || z.date > b || !Array.isArray(z.ex)) return;
+    z.ex.forEach(function (e) { var x = TR.ex(e.id); if (!x || !x.m) return; var n = (e.sets || []).filter(function (s) { return !s.w && s.reps > 0; }).length; if (n) got[x.m] = (got[x.m] || 0) + n; });
+  });
+  var plan = {}, pw = 1;
+  if (pl && pl.order && pl.order.length) { var wk = TR.weekly(pl) || {}, f = rPlanned() / pl.order.length; Object.keys(wk).forEach(function (m) { plan[m] = Math.round(wk[m] * f); }); }
+  if (RU.m === 'm') { var a2 = a < first ? first : a, b2 = b > td ? td : b, nd = Math.max(1, daysBetween(a2, b2) + 1); pw = nd / 7; }
+  var ms = Object.keys(MUS).filter(function (m) { return got[m] || plan[m]; });
+  return ms.map(function (m) { var g = got[m] || 0, wv = RU.m === 'm' ? Math.round(g / pw) : g; return { m:m, got:wv, plan:plan[m] || 0, low:plan[m] ? wv < plan[m] * 0.8 : false }; });
+}
+function rSetsHtml(a, b, first) {
+  var L2 = rSets(a, b, first); if (!L2.length) return '';
+  var low = L2.filter(function (x) { return x.low; }).length;
+  var head = '<span class="col" style="gap:2px"><b>' + t('r_sets') + '</b><span class="sm">' + L2.length + ' ' + (lang === 'pt' ? (L2.length === 1 ? 'músculo' : 'músculos') : (L2.length === 1 ? 'muscle' : 'muscles')) + (low ? ' · <span style="color:var(--am)">' + low + ' ' + t('r_low') + '</span>' : '') + '</span></span>';
+  var body = '<span class="sub sm">' + t(RU.m === 'm' ? 'r_sets_hm' : 'r_sets_h') + '</span><div class="rms col" style="gap:0">' + L2.map(function (x) {
+    return '<div class="row"><span style="font-size:14px">' + MUS[x.m][lang === 'pt' ? 0 : 1] + '</span><span class="sm"' + (x.low ? ' style="color:var(--am);font-weight:700"' : '') + '><b>' + x.got + '</b>' + (x.plan ? ' / ' + x.plan : '') + '</span></div>';
+  }).join('') + '</div>';
+  return rFold(RU.m === 'm' ? 'sm' : 'sw', head, body);
+}
+/* gasto real no mês: média ingerida menos a variação de peso (7700 kcal/kg) entre a primeira e a última pesagem do mês */
+function rReal(R, first) {
+  var d0 = parse(R.a), refs = [R.a, iso(new Date(d0.getFullYear(), d0.getMonth(), 15)), addDays(R.b, 1)], ws = refs.map(function (r) { return weightFor(r); });
+  var i1 = ws[0] ? 0 : ws[1] ? 1 : -1, i2 = ws[2] ? 2 : ws[1] ? 1 : -1; if (i1 < 0 || i2 <= i1) return null;
+  var a = refs[i1], b = refs[i2], N = daysBetween(a, b); if (N < 10) return null;
+  var k = 0, n = 0, tot = 0, td = today(); rDays(a, addDays(b, -1)).forEach(function (d) { if (d >= td || d < first) return; tot++; if (hasEntries(d)) { n++; k += dayTotals(d).k; } });
+  var dk = ws[i2].kg - ws[i1].kg, rate = dk / ws[i1].kg / (N / 7) * 100;
+  return { rate:rate, real:(tot && n / tot >= 0.8) ? Math.round((k / n - dk * 7700 / N) / 50) * 50 : null };
 }
 function rTrkList() { var s = D.settings; if (!Array.isArray(s.trk)) s.trk = []; return s.trk; }
 /* conta dias em que o nome aparece como palavra inteira (Sal não conta Salada); hoje só conta quando já apareceu */
@@ -2987,12 +3039,13 @@ function rFold(key, head, body) {
 function rLoadsHtml(a, b, month) {
   var L0 = rLoads(a, b, month), lab = '<b>' + t('r_loads') + '</b>';
   if (!L0.length) return '<div class="rfold" style="min-height:0;padding-bottom:2px">' + lab + '</div><span class="sub sm">' + t('r_noload') + '</span>';
-  var up = 0, eq = 0, dn = 0, np = 0; L0.forEach(function (x) { if (x.np) np++; else if (x.dir > 0) up++; else if (x.dir < 0) dn++; else eq++; });
+  var up = 0, eq = 0, dn = 0, np = 0, prs = 0, sts = 0; L0.forEach(function (x) { if (x.pr) prs++; if (x.stall) sts++; if (x.np) np++; else if (x.dir > 0) up++; else if (x.dir < 0) dn++; else eq++; });
   var pl = function (n, k) { return n + ' ' + t(n === 1 ? k + '1' : k); };
-  var head = '<span class="col" style="gap:2px">' + lab + '<span class="sm"><span style="color:var(--ok)">▲ ' + pl(up, 'r_up') + '</span> · = ' + pl(eq, 'r_eq') + ' · <span style="color:var(--no)">▼ ' + pl(dn, 'r_dn') + '</span>' + (np ? ' · <span class="sub">' + np + ' ' + t('r_np') + '</span>' : '') + '</span></span>';
+  var head = '<span class="col" style="gap:2px">' + lab + '<span class="sm"><span style="color:var(--ok)">▲ ' + pl(up, 'r_up') + '</span> · = ' + pl(eq, 'r_eq') + ' · <span style="color:var(--no)">▼ ' + pl(dn, 'r_dn') + '</span>' + (np ? ' · <span class="sub">' + np + ' ' + t('r_np') + '</span>' : '') + (prs ? ' · <span style="color:var(--ok);font-weight:700">' + prs + ' ' + t(prs === 1 ? 'r_pr' : 'r_prs') + '</span>' : '') + (sts ? ' · <span style="color:var(--am)">' + sts + ' ' + t('r_stalled') + '</span>' : '') + '</span></span>';
   var body = '<span class="sub sm">' + t(month ? 'r_vs_month' : 'r_vs_prev') + '</span>' + L0.map(function (x) {
     var c = x.np ? 'var(--sub)' : x.dir > 0 ? 'var(--ok)' : x.dir < 0 ? 'var(--no)' : 'var(--sub)', ar = x.np ? '·' : x.dir > 0 ? '▲' : x.dir < 0 ? '▼' : '=';
-    return '<div class="row rex"><span class="nm">' + esc(x.nm) + (x.np ? ' <span class="sub sm">' + t('r_np') + '</span>' : x.refD ? ' <span class="sub sm">' + t('r_vs') + ' ' + fmtDate(x.refD) + '</span>' : '') + '</span><span class="sm" style="white-space:nowrap"><span class="sub">' + rSet(x.ref) + ' → </span>' + rSet(x.cur) + ' <b style="color:' + c + '">' + ar + '</b></span></div>';
+    var hk = 'h:' + x.id, tags = (x.pr ? '<span class="rtag pr">' + t('r_pr') + '</span>' : '') + (x.stall ? '<span class="rtag st">' + t('r_stall') + ' ' + x.stall + ' ' + t('r_sess') + '</span>' : '');
+    return '<div class="col" style="gap:4px"><div class="row rex" onclick="PA.relFold(\'' + hk + '\')"><span class="nm">' + esc(x.nm) + (x.np ? ' <span class="sub sm">' + t('r_np') + '</span>' : x.refD ? ' <span class="sub sm">' + t('r_vs') + ' ' + fmtDate(x.refD) + '</span>' : '') + tags + '</span><span class="sm" style="white-space:nowrap"><span class="sub">' + rSet(x.ref) + ' → </span>' + rSet(x.cur) + ' <b style="color:' + c + '">' + ar + '</b></span></div>' + (RU.open[hk] ? rHist(x.hist) : '') + '</div>';
   }).join('');
   return rFold(month ? 'lm' : 'lw', head, body);
 }
@@ -3008,7 +3061,7 @@ function rTrkHtml(days, first) {
   return rFold('trk', L1.length + ' ' + t('r_track').toLowerCase(), rows);
 }
 function rProtLine(r) {
-  var pt = rProtT(), avg = r.p / r.n, gk = D.profile.weightKg ? avg / D.profile.weightKg : 0;
+  var pt = Math.round(r.pt ? r.pt / r.n : rProtT()), avg = r.p / r.n, gk = D.profile.weightKg ? avg / D.profile.weightKg : 0;
   return rLine(t('r_prot'), '<span><b>' + r.ph + '</b> ' + t('r_of') + ' ' + r.n + ' ' + t('r_days') + '</span><span class="sub sm">· ' + t('r_avgl') + ' ' + rFmt(avg) + ' ' + t('g') + (gk ? ' (' + rDec(gk) + ' g/kg)' : '') + ' · ' + t('r_meta') + ' ' + pt + '</span>');
 }
 function rAvgLine(r) {
@@ -3046,7 +3099,9 @@ function viewRel() {
   /* ---- peso (mês) ---- */
   if (RU.m === 'm') {
     var d0 = parse(R.a), refs = [[R.a, '1'], [iso(new Date(d0.getFullYear(), d0.getMonth(), 15)), '15'], [addDays(R.b, 1), String(parse(R.b).getDate())]];
-    h += rCard(t('r_weight') + ' <span class="sub sm" style="font-weight:400">· ' + p.units.weight + '</span>', '<div class="rw">' + refs.map(function (r) { var w = weightFor(r[0]); return '<div class="col" style="gap:1px;align-items:center"><span class="sub" style="font-size:11px">' + t('r_day') + ' ' + r[1] + '</span><b>' + (w ? wShow(w.kg, p.units.weight) : '—') + '</b></div>'; }).join('') + '</div>');
+    var rr = rReal(R, first), rb = '';
+    if (rr) rb = rLine(t('r_rate'), '<span><b>' + (rr.rate > 0 ? '+' : '') + rDec(rr.rate) + '</b> ' + t('r_rate_u') + '</span>' + (rr.real ? '<span class="sub sm">· ' + t('r_real') + ' ~' + rFmt(rr.real) + ' ' + t('kcal') + '/' + t('r_day') + '</span>' : '')) + '<span class="sub" style="font-size:11px">' + t(rr.real ? 'r_est' : 'r_est_need') + '</span>';
+    h += rCard(t('r_weight') + ' <span class="sub sm" style="font-weight:400">· ' + p.units.weight + '</span>', '<div class="rw">' + refs.map(function (r) { var w = weightFor(r[0]); return '<div class="col" style="gap:1px;align-items:center"><span class="sub" style="font-size:11px">' + t('r_day') + ' ' + r[1] + '</span><b>' + (w ? wShow(w.kg, p.units.weight) : '—') + '</b></div>'; }).join('') + '</div>' + rb);
   }
   /* ---- treino ---- */
   var tb = '', lets = Object.keys(tr.byL).sort(), pln = rPlanned(), g = p.cardioMin || 0;
@@ -3069,7 +3124,7 @@ function viewRel() {
     if (RU.open.leg) tb += '<span class="sub sm">' + t('r_legend') + '</span>';
   }
   if (tr.kcal) tb += rLine(t('r_exk'), '<span><b>' + rFmt(tr.kcal) + '</b> ' + t('kcal') + '</span>');
-  tb += rLoadsHtml(R.a, R.b, RU.m === 'm');
+  tb += rSetsHtml(R.a, R.b, first) + rLoadsHtml(R.a, R.b, RU.m === 'm');
   h += rCard(t('r_train'), tb);
   h += rCard(t('r_track'), rTrkHtml(days, first), '<button class="rlink" onclick="PA.relEd()">' + t(RU.ed ? 'r_done' : 'r_edit') + '</button>');
   return h;

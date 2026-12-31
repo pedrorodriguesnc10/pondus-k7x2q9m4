@@ -23,7 +23,7 @@ function go() {
   var ex = ['supino_reto_barra', 'agachamento_livre_barra', 'remada_curvada_barra', 'desenvolvimento_barra_em_pe', 'rosca_direta_barra_reta'];
   for (var i2 = 44; i2 >= 0; i2 -= 2) {
     var d2 = ad(T, -i2), pr = (44 - i2) / 2;
-    log.push({ id:'w' + i2, letter:'ABC'.charAt(i2 / 2 % 3), date:d2, startedAt:Date.now() - i2 * 864e5, status:'done', kcal:250, min:60,
+    log.push({ id:'w' + i2, pid:'p1', letter:'ABC'.charAt(i2 / 2 % 3), date:d2, startedAt:Date.now() - i2 * 864e5, status:'done', kcal:250, min:60,
       ex:ex.map(function (id, x) { return { id:id, sets:[{ w:1, kg:20, reps:10 }, { kg:60 + x * 8 + (x === 3 ? -pr * 0.5 : x === 4 ? 0 : pr), reps:8 }, { kg:55, reps:10 }] }; }) });
     if (i2 % 4 === 0) log.push({ id:'c' + i2, kind:'c', type:'bike', letter:null, date:d2, startedAt:0, status:'done', ex:[], min:40, kcal:300 });
   }
