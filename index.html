@@ -132,7 +132,9 @@ main.fx.tb{padding-bottom:calc(66px + max(14px, calc(env(safe-area-inset-bottom)
 .ci svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;vertical-align:-4px;margin-right:6px}
 main.compact .ac{flex-direction:row!important;align-items:center;padding:8px!important;gap:6px!important}
 main.compact .ac .r1{flex:1;min-width:0}
-main.compact .ct{display:none}main.compact .ci svg{margin:0}
+main.compact .ct{display:none}
+.r2 .chip{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.r1 .btn{align-self:stretch;min-height:44px}main.compact .ci svg{margin:0}
 main.compact .ac .sugbox{top:60px}
 main.compact .sd{padding:4px 0}
 main.compact .row>div>b{font-size:17px!important}
@@ -155,6 +157,8 @@ label.f.hi{color:var(--pu)}
 
 .sugbox.up{top:auto;bottom:62px}
 .mn{color:var(--pu);font-weight:700}
+.list>.item.nw+.item{border-top-color:transparent}
+.list>.item.nw{background:rgba(139,108,232,.13);background:color-mix(in srgb,var(--pu) 13%,transparent);border-radius:12px;padding-left:8px;padding-right:8px}
 .sug span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 
 .dls{position:absolute;right:0;top:0;bottom:0;width:176px;display:flex}
@@ -190,8 +194,8 @@ body.kb .tabbar{display:none}
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--tbp:max(10px,calc(var(--sab) - 10px));--tbh:calc(66px + var(--tbp));--sb:max(8px,calc(var(--sab) - 6px));--glass:var(--card);--glass2:var(--bg)}
 @supports (color:color-mix(in srgb,red,blue)){:root{--glass:color-mix(in srgb,var(--card) 72%,transparent);--glass2:color-mix(in srgb,var(--bg) 78%,transparent)}}
 #app{padding-top:0}
-.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(var(--sat) + 10px) 18px 12px;background:var(--glass2);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
-main{padding-top:calc(var(--sat) + 70px);padding-bottom:calc(var(--tbh) + 16px)}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(var(--sat) + 4px) 18px 8px;background:var(--glass2);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+main{padding-top:calc(var(--sat) + 60px);padding-bottom:calc(var(--tbh) + 16px)}
 main.fx{padding-bottom:calc(8px + var(--sb))}
 main.fx.tb{padding-bottom:calc(var(--tbh) + 4px)}
 .tabbar{padding:8px 14px var(--tbp);background:var(--glass);border-top:1px solid var(--bd);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
@@ -238,7 +242,7 @@ body.kb button[aria-label="Mais ações"],body.kb button[aria-label="More action
 </head>
 <body>
 <div id="app"></div>
-<script>self.APP_VERSION = '0.6.1';
+<script>self.APP_VERSION = '0.6.2';
 </script>
 <script>/* Base local de alimentos. [nomes (PT|EN|apelidos...), unidade base, kcal, P, C, G, peso(g) por un]
    g/ml: valores por 100 g/ml. un: valores por unidade. Valores aproximados (TACO/USDA). */
@@ -1203,6 +1207,7 @@ function ico(n) { return '<svg viewBox="0 0 24 24">' + IC[n] + '</svg>'; }
 /* ================= ui state ================= */
 var ui = { tab:'hoje', screen:null, ob:null, obStep:0, wt:null, toast:null, update:false, goalSel:null };
 function render() {
+  if (ui.newSid && ['sav', 'ned', 'web'].indexOf(ui.screen) < 0) ui.newSid = null;
   if (wl && ui.screen !== 'tx') { try { wl.release(); } catch (eW) {} wl = null; }
   document.documentElement.setAttribute('data-theme', D.settings.theme || 'auto');
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
@@ -1323,7 +1328,7 @@ function instShow() { try { if (navigator.standalone || (window.matchMedia && ma
 function viewHoje() {
   var p = D.profile, td = today(), m = macros(p), tot = dayTotals(td), h = '';
   var exk = exK(td); if (exk) m.k += Math.round(exk * (p.goal === 'def' ? 0.85 : p.goal === 'sup' ? 1.10 : 1.0) / 5) * 5;
-  h += '<div class="sub" style="margin:0 2px;text-transform:capitalize">' + fmtDate(td, { weekday:'long', day:'numeric', month:'short' }) + '</div>';
+  h += '<div class="sub" style="margin:0 2px">' + cap(fmtDate(td, { weekday:'long', day:'numeric', month:'short' })) + '</div>';
   if (instShow()) h += '<div class="banner sm" style="display:block"><b>' + t('inst_t') + '</b><div class="sub sm" style="margin:4px 0 8px">' + (instEv ? '' : t('inst_ios')) + '</div><div style="display:flex;gap:8px">' + (instEv ? '<button class="btn" style="width:auto;padding:8px 14px" onclick="PA.instGo()">' + t('inst_btn') + '</button>' : '') + '<button class="btn sec" style="width:auto;padding:8px 14px" onclick="PA.instX()">' + t('inst_x') + '</button></div></div>';
   if (ui.update) h += '<button class="banner ac" onclick="PA.reload()"><span>' + t('new_ver') + '</span><span class="go">' + t('upd_now') + '</span></button>';
   if (weightPending()) h += '<button class="banner am sm" onclick="PA.open(\'weight\')"><span>⚖ ' + t('upd_w') + ' <span class="sub sm">· ' + fmtDate(refFor(today()), { day:'numeric', month:'short' }) + '</span></span><span class="go">' + t('upd_w_s') + ' ›</span></button>';
@@ -1881,7 +1886,7 @@ function monthShort(d) { try { return parse(d).toLocaleDateString(lang === 'pt' 
 function viewNutri() {
   closeDays();
   var td = today(), date = ui.nd || td, p = D.profile, lk = locked(date), h = '';
-  h += '<div class="row" style="margin:0 2px"><div><b style="font-size:20px;text-transform:capitalize">' + fmtDate(date, { weekday:'short', day:'numeric', month:'short' }) + '</b>' + (date === td ? ' <span class="tag">' + t('today') + '</span>' : '') + '</div><div class="row" style="gap:6px">' +
+  h += '<div class="row" style="margin:0 2px"><div><b style="font-size:20px">' + cap(fmtDate(date, { weekday:'short', day:'numeric', month:'short' })) + '</b>' + (date === td ? ' <span class="tag">' + t('today') + '</span>' : '') + '</div><div class="row" style="gap:6px">' +
     (date !== td ? '<button class="chip on" onclick="PA.nDay(\'' + td + '\')">' + t('today') + '</button>' : '') +
     '<span class="cal ib">' + ico('cal') + '<input type="date" min="' + addDays(td, -400) + '" max="' + addDays(td, 100) + '" value="' + date + '" onchange="PA.nDate(this.value)"></span></div></div>';
   h += '<div class="strip" id="strip">';
@@ -1909,12 +1914,16 @@ function viewNutri() {
   }).join('') + '</div>';
   return h;
 }
+function savOrder(a) {
+  var nw = ui.newSid;
+  return a.map(function (x, i) { return [x, (x.t === 's' && nw && x.r.id === nw) ? 0 : x.man ? 1 : 2, i]; }).sort(function (p, q) { return p[1] - q[1] || p[2] - q[2]; }).map(function (z) { return z[0]; });
+}
 function savList() {
   var out = '';
-  catalog(ui.sf || '').forEach(function (x) {
+  savOrder(catalog(ui.sf || '')).forEach(function (x) {
     if (x.t === 's') {
       var i = D.saved.indexOf(x.r), r = x.r, k = r.grp ? r.items.reduce(function (a, it) { return a + it.k * it.q; }, 0) : r.k * (r.dq || 1);
-      out += '<div class="item"><button class="grow" onclick="PA.savAdd(' + i + ')"><b class="' + (x.man ? 'mn' : '') + '">' + esc(x.name) + '</b>' + (r.org ? '<span class="tg">' + (r.org === 'ia' ? 'IA' : 'web') + '</span>' : '') + '<br><span class="sub sm">' + (r.grp ? r.items.length + ' ' + t('items') : qtyLabel({ u:r.u, du:r.du, q:r.dq || 1 })) + ' · ' + Math.round(k) + ' ' + t('kcal') + '</span></button><button class="chip" onclick="PA.savEdit(' + i + ')">✎</button><button class="chip on" onclick="PA.savAdd(' + i + ')">+</button></div>';
+      out += '<div class="item' + (ui.newSid && r.id === ui.newSid ? ' nw' : '') + '"><button class="grow" onclick="PA.savAdd(' + i + ')"><b class="' + (x.man ? 'mn' : '') + '">' + esc(x.name) + '</b>' + (r.org ? '<span class="tg">' + (r.org === 'ia' ? 'IA' : 'web') + '</span>' : '') + '<br><span class="sub sm">' + (r.grp ? r.items.length + ' ' + t('items') : qtyLabel({ u:r.u, du:r.du, q:r.dq || 1 })) + ' · ' + Math.round(k) + ' ' + t('kcal') + '</span></button><button class="chip" onclick="PA.savEdit(' + i + ')">✎</button><button class="chip on" onclick="PA.savAdd(' + i + ')">+</button></div>';
     } else {
       var it = itemFromFood(x.r, { n:null });
       out += '<div class="item"><button class="grow" onclick="PA.dbAdd(\'' + x.r.id + '\')"><b>' + esc(x.name) + '</b><br><span class="sub sm">' + qtyLabel(it) + ' · ' + Math.round(it.k * it.q) + ' ' + t('kcal') + '</span></button><button class="chip" onclick="PA.dbEdit(\'' + x.r.id + '\')">✎</button><button class="chip on" onclick="PA.dbAdd(\'' + x.r.id + '\')">+</button></div>';
@@ -2047,7 +2056,7 @@ function cycleMus(m, k) { m[k] = ((m[k] || 0) + 1) % 3; }
 var PA = window.PA = {
  tab: function (x) { ui.tab = x; render(); window.scrollTo(0, 0); },
  open: function (x) { ui.screen = x; ui.wt = null; ui.goalSel = null; render(); window.scrollTo(0, 0); },
- close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'tdone') { ui.screen = 'tx'; } else if (sc === 'tx') { save(); ui.screen = null; ui.tab = 'treino'; } else if (sc === 'tsw' || sc === 'tadd') { ui.screen = 'tw'; } else if (sc === 'cdo' || sc === 'tlog') { ui.screen = null; ui.tab = 'treino'; } else if (sc === 'tle') { ui.screen = 'tlog'; } else if (sc === 'tw') { ui.screen = null; ui.tab = 'treino'; } else if (sc === 'gym') { ui.screen = ui.gy && ui.gy.from === 'cfg' ? 'cfg' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
+ close: function () { var sc = ui.screen; if (sc === 'weight') wSeen(); if (sc === 'sav') ui.newSid = null; if (sc === 'ned') ui.screen = ui.ed.ret || null; else if (sc === 'grp') ui.screen = ui.gr.mode === 'saved' ? 'sav' : null; else if (sc === 'web') { var wf = ui.web && ui.web.from; ui.web = null; ui.screen = wf === 'fill' ? 'ned' : wf === 'sav' ? 'sav' : wf === 'grp' ? 'grp' : null; } else if (sc === 'tdone') { ui.screen = 'tx'; } else if (sc === 'tx') { save(); ui.screen = null; ui.tab = 'treino'; } else if (sc === 'tsw' || sc === 'tadd') { ui.screen = 'tw'; } else if (sc === 'cdo' || sc === 'tlog') { ui.screen = null; ui.tab = 'treino'; } else if (sc === 'tle') { ui.screen = 'tlog'; } else if (sc === 'tw') { ui.screen = null; ui.tab = 'treino'; } else if (sc === 'gym') { ui.screen = ui.gy && ui.gy.from === 'cfg' ? 'cfg' : null; } else if (sc === 'pdata' || sc === 'goal' || sc === 'tmus') ui.screen = 'cfg'; else ui.screen = null; ui.wt = null; render(); },
  setLang: function (l) { lang = l; D.settings.lang = l; save(); cfgLang(); render(); },
  instX: function () { D.settings.instHide = Date.now(); save(); render(); },
  instGo: function () { if (instEv) { instEv.prompt(); instEv = null; } D.settings.instHide = Date.now(); save(); render(); },
@@ -2359,9 +2368,9 @@ function newItemEditor(name, pq, ret) {
 function syncGr() { var g = ui.gr; if (!g) return; var n = $('g_name'), tm = $('g_time'); if (n) g.name = n.value; if (tm) g.time = tm.value || g.time; }
 function readEd() {
   var ed = ui.ed, it = ed.it, sc = scaleOf(it.u), q = num('e_q'), nm = val('e_name').trim(), f0 = UF[dU(it)].f;
-  if (nm && nm !== dname(it)) it.name = nm;
+  if (nm && nm !== dname(it)) it.name = nm; ed.noName = !nm;
   var qe0 = $('e_q'), qchg = !qe0 || qe0.value !== qe0.getAttribute('data-o'), prevq = ed.kind === 'saved' ? it.dq : it.q;
-  if (qchg || !(prevq > 0)) { if (ed.kind === 'saved') it.dq = q > 0 ? q * f0 : f0; else it.q = q > 0 ? q * f0 : f0; }
+  if (qchg || !(prevq > 0)) { var nq = q > 0 ? q * f0 : prevq > 0 ? prevq : f0; if (ed.kind === 'saved') it.dq = nq; else it.q = nq; }
   ['k', 'p', 'c', 'g'].forEach(function (x) { it[x] = Math.max(0, num('e_' + x) || 0) / sc; });
   if ($('e_time')) ed.time = val('e_time') || ed.time;
   it.zero = true;
@@ -2474,7 +2483,7 @@ webOpen: function () {
  },
  nPick: function (i) { var s = ui.sug[i]; if (s) resolve(ui.sugPq || { n:null }, s.t, s.r); },
  nAdd: function () {
-   var txt = val('n_in'); if (!txt.trim()) return; var r = resolveText(txt);
+   var txt = val('n_in'); if (!txt.trim()) { PA.savNew(null); try { var en = $('e_name'); if (en) en.focus(); } catch (eF) {} return; } var r = resolveText(txt);
    if (r.kind) resolve(r.pq, r.kind, r.ref); else newItemEditor(r.pq.name, r.pq, null);
  },
  rowClick: function (i) {
@@ -2515,7 +2524,7 @@ webOpen: function () {
  edSave: function () {
    readEd(); var ed = ui.ed, it = ed.it;
    if (ed.date && locked(ed.date)) { toast(t('locked_day')); ui.screen = null; render(); return; }
-   if (ed.kind === 'saved' && !it.name.trim()) { toast(t('need_name')); render(); return; }
+   if ((ed.kind === 'saved' || ed.kind === 'new') && (ed.noName || !String(it.name || '').trim())) { toast(t('need_name')); render(); return; }
    if (ed.kind === 'new') {
      it.sid = register(it, true);
      pushEntry(ed.date, { id:uid(), name:it.name, time:ed.time, u:it.u, du:it.du, q:it.q, k:it.k, p:it.p, c:it.c, g:it.g, adj:it.adj, base:{ k:it.k, p:it.p, c:it.c, g:it.g }, sid:it.sid, zero:true }); ui.screen = null;
@@ -2529,8 +2538,10 @@ webOpen: function () {
      }
      save(); ui.screen = null;
    } else if (ed.kind === 'saved') {
-     if (ed.idx == null && dupSaved(it.name)) { toast(t('exists') + ': ' + it.name); render(); return; }
-     if (ed.idx == null) { D.saved.push({ man:true, org:it.org, id:uid(), name:it.name, u:it.u, du:it.du, k:it.k, p:it.p, c:it.c, g:it.g, dq:it.dq || 1 }); }
+     var dx = dupSaved(it.name);
+     if (ed.idx == null && dx && !dx.man) { ed.idx = D.saved.indexOf(dx); ui.newSid = dx.id; ui.sf = ''; }
+     else if (dx && (ed.idx == null || dx !== D.saved[ed.idx])) { toast(t('exists') + ': ' + dx.name); render(); return; }
+     if (ed.idx == null) { it.name = cap(it.name.trim()); var nid = uid(); ui.newSid = nid; ui.sf = ''; D.saved.push({ man:true, org:it.org, id:nid, name:it.name, u:it.u, du:it.du, k:it.k, p:it.p, c:it.c, g:it.g, dq:it.dq || 1 }); }
      else { var sv = D.saved[ed.idx]; sv.man = true; if (it.org) sv.org = it.org; sv.name = it.name; sv.u = it.u; sv.du = it.du; sv.k = it.k; sv.p = it.p; sv.c = it.c; sv.g = it.g; sv.dq = it.dq; }
      save(); ui.screen = 'sav';
    } else if (ed.kind === 'gitem') {
@@ -2545,7 +2556,7 @@ webOpen: function () {
    render();
  },
  savFilter: function (v) { ui.sf = v; var l = $('sl'); if (l) l.innerHTML = savList(); },
- savNew: function () { ui.ed = { kind:'saved', idx:null, ret:'sav', it:{ name:'', u:'un', dq:1, q:1, k:0, p:0, c:0, g:0 } }; ui.screen = 'ned'; render(); },
+ savNew: function (ret) { ui.ed = { kind:'saved', idx:null, ret:ret === undefined ? 'sav' : ret, it:{ name:'', u:'un', dq:1, q:1, k:0, p:0, c:0, g:0 } }; ui.screen = 'ned'; render(); },
  savAdd: function (i) {
    var x = D.saved[i], date = ui.nd || today(); if (locked(date)) { toast(t('locked')); render(); return; }
    ui.screen = null; ui.sf = '';
@@ -2680,7 +2691,7 @@ var kbWas = false;
 function kbNow() { var a = document.activeElement; return !!a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName); }
 ['pointerdown', 'touchstart', 'mousedown'].forEach(function (ev) { document.addEventListener(ev, function () { kbWas = kbNow(); }, true); });
 document.addEventListener('click', function (e) {
-  if (!ui.screen || !D.profile) return; if (kbWas || kbNow()) { kbWas = false; return; } if (ui.screen === 'grp' && ui.gr && ui.gr.items && ui.gr.items.length) return; var t0 = e.target;
+  if (!ui.screen || !D.profile) return; if (kbWas || kbNow()) { kbWas = false; return; } if (ui.screen === 'ned') return; if (ui.screen === 'grp' && ui.gr && ui.gr.items && ui.gr.items.length) return; var t0 = e.target;
   var blank = t0.tagName === 'MAIN' || t0.id === 'app' || (t0.classList && t0.classList.contains('top')) || (t0.tagName === 'DIV' && !t0.className && !t0.children.length && !t0.textContent);
   if (blank) PA.close();
 });
