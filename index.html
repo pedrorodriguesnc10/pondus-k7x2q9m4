@@ -2816,26 +2816,26 @@ function keepNav() { try { sessionStorage.setItem('pafit.nav', JSON.stringify({ 
 /* ================= Relatórios (semanal / mensal) ================= */
 Object.assign(L.pt, {
  r_week:'Semana', r_month:'Mês', r_diet:'Dieta', r_train:'Treino', r_in:'dentro da meta', r_of:'de', r_days:'dias',
- r_avg:'Média', r_day:'dia', r_maint:'manutenção', r_prot:'Proteína', r_prot_hit:'dias na meta de proteína', r_goal:'meta',
+ r_avg:'Média', r_day:'dia', r_maint:'gasto estimado', r_prot:'Proteína', r_prot_hit:'dias na meta de proteína', r_goal:'meta',
  r_wk:'treinos', r_no_tr:'dias sem treino', r_cardio:'Cardio', r_c_ok:'batida', r_c_near:'perto', r_c_no:'não atingida', r_c_run:'até agora',
- r_exk:'Exercício', r_loads:'Evolução de cargas', r_up:'subiram', r_eq:'iguais', r_dn:'caíram', r_noload:'Sem treinos para comparar ainda',
+ r_exk:'Exercício', r_loads:'Evolução de cargas', r_up:'subiram', r_eq:'iguais', r_dn:'caíram', r_up1:'subiu', r_eq1:'igual', r_dn1:'caiu', r_noload:'Sem treinos para comparar ainda',
  r_track:'Itens acompanhados', r_track_none:'Nenhum item. Toque em Editar para escolher (ex.: Creatina).', r_edit:'Editar', r_done:'Pronto',
  r_track_ph:'Nome do item (ex.: Creatina)', r_add:'Adicionar', r_weight:'Peso', r_nodata:'Sem registros neste período',
  r_period:'Período', r_legend:'Bolinhas por semana: verde = cardio batido, amarelo = perto (85 a 99%), vermelho = não atingido. Vazia = semana em andamento.',
- r_vs_prev:'vs. semana anterior', r_vs_month:'início vs. fim do mês', r_today_open:'hoje ainda aberto'
+ r_vs_prev:'vs. semana anterior', r_vs_month:'início vs. fim do mês', r_today_open:'hoje aberto'
 });
 Object.assign(L.en, {
  r_week:'Week', r_month:'Month', r_diet:'Diet', r_train:'Training', r_in:'on target', r_of:'of', r_days:'days',
- r_avg:'Average', r_day:'day', r_maint:'maintenance', r_prot:'Protein', r_prot_hit:'days on protein target', r_goal:'target',
+ r_avg:'Average', r_day:'day', r_maint:'estimated burn', r_prot:'Protein', r_prot_hit:'days on protein target', r_goal:'target',
  r_wk:'workouts', r_no_tr:'days without training', r_cardio:'Cardio', r_c_ok:'met', r_c_near:'close', r_c_no:'missed', r_c_run:'so far',
- r_exk:'Exercise', r_loads:'Load progress', r_up:'up', r_eq:'same', r_dn:'down', r_noload:'No workouts to compare yet',
+ r_exk:'Exercise', r_loads:'Load progress', r_up:'up', r_eq:'same', r_dn:'down', r_up1:'up', r_eq1:'same', r_dn1:'down', r_noload:'No workouts to compare yet',
  r_track:'Tracked items', r_track_none:'No items. Tap Edit to choose (e.g. Creatine).', r_edit:'Edit', r_done:'Done',
  r_track_ph:'Item name (e.g. Creatine)', r_add:'Add', r_weight:'Weight', r_nodata:'No logs in this period',
  r_period:'Period', r_legend:'Dots per week: green = cardio met, yellow = close (85 to 99%), red = missed. Hollow = week in progress.',
- r_vs_prev:'vs. previous week', r_vs_month:'start vs. end of month', r_today_open:'today still open'
+ r_vs_prev:'vs. previous week', r_vs_month:'start vs. end of month', r_today_open:'today open'
 });
 (function () { try { var st = document.createElement('style'); st.textContent = '.rnav{margin:-4px 2px 0}.rnav .ib{font-size:24px;line-height:1;min-width:40px}.rnav .ib[disabled]{opacity:.25}' +
-  '.rsqs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.rsq{display:flex;flex-direction:column;align-items:center;gap:4px}.rsq i{display:block;width:100%;max-width:34px;aspect-ratio:1;border-radius:8px;border:2px solid var(--bd);box-sizing:border-box}.rsq.td span{color:var(--ac);font-weight:700}' +
+  '.rsqs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.rsq{display:flex;flex-direction:column;align-items:center;gap:4px}.rsq i{display:block;width:100%;max-width:30px;aspect-ratio:1;border-radius:8px;border:2px solid var(--bd);box-sizing:border-box}.rsq.td span{color:var(--ac);font-weight:700}' +
   '.rfold{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;color:var(--tx);font-size:14px;font-weight:600;width:100%;text-align:left}' +
   '.rex{gap:8px;padding:4px 0;border-bottom:1px solid var(--bd)}.rex .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}' +
   '.rinfo{width:20px;height:20px;border-radius:50%;border:1px solid var(--sub);background:none;color:var(--sub);font-size:12px;font-weight:700;padding:0;margin-left:4px;vertical-align:1px}' +
@@ -2931,7 +2931,7 @@ function rTrkDays(term, days) {
   });
   return { c:cnt, n:el };
 }
-function rCard(title, body, right) { return '<div class="card col" style="gap:10px;padding:14px"><div class="row"><b style="font-size:16px">' + title + '</b>' + (right || '') + '</div>' + body + '</div>'; }
+function rCard(title, body, right) { return '<div class="card col" style="gap:7px;padding:12px 14px"><div class="row"><b style="font-size:16px">' + title + '</b>' + (right || '') + '</div>' + body + '</div>'; }
 function rLine(a, b) { return '<div class="row" style="gap:8px"><span class="sub">' + a + '</span><span style="text-align:right">' + b + '</span></div>'; }
 function rFold(key, head, body) {
   var op = !!RU.open[key];
@@ -2941,7 +2941,8 @@ function rLoadsHtml(a, b, month) {
   var L0 = rLoads(a, b, month);
   if (!L0.length) return '<span class="sub sm">' + t('r_noload') + '</span>';
   var up = 0, eq = 0, dn = 0; L0.forEach(function (x) { if (x.dir > 0) up++; else if (x.dir < 0) dn++; else eq++; });
-  var head = '<span style="color:var(--ok)">▲ ' + up + ' ' + t('r_up') + '</span> · <span>= ' + eq + ' ' + t('r_eq') + '</span> · <span style="color:var(--no)">▼ ' + dn + ' ' + t('r_dn') + '</span>';
+  var pl = function (n, k) { return n + ' ' + t(n === 1 ? k + '1' : k); };
+  var head = '<span style="color:var(--ok)">▲ ' + pl(up, 'r_up') + '</span> · <span>= ' + pl(eq, 'r_eq') + '</span> · <span style="color:var(--no)">▼ ' + pl(dn, 'r_dn') + '</span>';
   var body = '<span class="sub sm">' + t(month ? 'r_vs_month' : 'r_vs_prev') + '</span>' + L0.map(function (x) {
     var c = x.dir > 0 ? 'var(--ok)' : x.dir < 0 ? 'var(--no)' : 'var(--sub)', ar = x.dir > 0 ? '▲' : x.dir < 0 ? '▼' : '=';
     return '<div class="row rex"><span class="nm">' + esc(x.nm) + '</span><span class="sm" style="white-space:nowrap"><span class="sub">' + rSet(x.ref) + ' → </span>' + rSet(x.cur) + ' <b style="color:' + c + '">' + ar + '</b></span></div>';
@@ -2973,9 +2974,8 @@ function viewRel() {
   if (RU.m === 'w') {
     var goal = rGoalOf(days);
     body += '<div class="rsqs">' + days.map(rSq).join('') + '</div>';
-    body += '<div><b style="font-size:22px">' + dt.ok + '</b> <span class="sub">' + t('r_of') + ' ' + dt.n + ' ' + t('r_days') + ' ' + t('r_in') + '</span></div>';
+    body += '<div><b style="font-size:22px">' + dt.ok + '</b> <span class="sub">' + t('r_of') + ' ' + dt.n + ' ' + t('r_days') + ' ' + t('r_in') + '</span>' + (R.a <= td && R.b >= td ? ' <span class="sub sm">· ' + t('r_today_open') + '</span>' : '') + '</div>';
     body += rClsLine(dt.cls, goal, true);
-    if (R.a <= td && R.b >= td) body += '<span class="sub sm">' + t('r_today_open') + '</span>';
   } else {
     var per = [], cur = null;
     days.forEach(function (d) { if (d >= td || !hasEntries(d)) return; var g = ((D.days && D.days[d]) || {}).goal || p.goal; if (!cur || cur.g !== g) { cur = { g:g, a:d, b:d, days:[] }; per.push(cur); } cur.b = d; cur.days.push(d); });
@@ -3001,7 +3001,7 @@ function viewRel() {
   /* ---- treino ---- */
   var tb = '', lets = Object.keys(tr.byL).sort();
   tb += rLine(cap(t('r_wk')), '<b>' + tr.n + '</b>' + (lets.length ? ' <span class="sub sm">· ' + lets.map(function (x) { return RU.m === 'w' ? x : x + ' ' + tr.byL[x]; }).join(RU.m === 'w' ? ' ' : ' · ') + '</span>' : ''));
-  if (RU.m === 'w') { var el = days.filter(function (d) { return d <= td && d >= first; }).length; tb += rLine(cap(t('r_no_tr')), '<b>' + Math.max(0, el - tr.trDays) + '</b>'); }
+  if (RU.m === 'w') { var el = days.filter(function (d) { return d <= td && d >= first; }).length; tb = tb.replace(/<\/span><\/div>$/, ' · ' + Math.max(0, el - tr.trDays) + ' ' + t('r_no_tr') + '</span></div>'); }
   var g = p.cardioMin || 0;
   if (RU.m === 'w') {
     var cs = rCardSt(tr.cmin, R.a);
