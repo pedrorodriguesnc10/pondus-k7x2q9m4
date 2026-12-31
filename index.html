@@ -89,7 +89,7 @@ main.compact .kc .kn{font-size:17px}
 .nf.rq{flex:0 0 54px;font-size:15px}
 .nf .np{color:var(--sub);opacity:.7}
 .nf.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
-.nf.on:not(.fr)::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--ac);vertical-align:-3px;margin-left:1px;animation:kpb 1s steps(1) infinite}
+.nf.on:not(.fr)::after,.nf.on.fr:has(.np)::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--ac);vertical-align:-3px;margin-left:1px;animation:kpb 1s steps(1) infinite}
 .nf.on.fr .vv{background:color-mix(in srgb,var(--ac) 35%,transparent);border-radius:4px;padding:0 2px}
 @keyframes kpb{50%{opacity:0}}
 .srow.dn .nf{opacity:.55}
@@ -1448,6 +1448,7 @@ function nextOpen(e, from) { for (var j = from; j < e.sets.length; j++) if (!e.s
 /* depois de concluir uma série: descanso e alternância do superset; devolve a série a focar */
 function afterSet(d, i) {
   var c = d.cur, e = d.ex[c], s = e.sets[i]; if (s.w) return nextOpen(e, i + 1);
+  if (s.kg !== '' && s.kg != null && !(s.pk !== '' && s.pk != null && Math.abs(s.kg - s.pk) < 0.01)) e.sets.forEach(function (z, j) { if (j > i && !z.w && !z.done && z.kg === '') z.pk = s.kg; }), save();
   var k = wIdx(e, i), p, j;
   if (e.ss && (p = d.ex[c + 1])) { j = wAt(p, k); if (j < 0 || p.sets[j].done) j = nextOpen(p, 0); if (j >= 0) { d.cur = c + 1; save(); return j; } rtStart(e.rest); return nextOpen(e, i + 1); }
   rtStart(e.rest);
