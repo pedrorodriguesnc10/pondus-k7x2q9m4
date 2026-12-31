@@ -2057,7 +2057,7 @@ function viewFoto() {
   h += '<div class="phv">' + (f.img ? '<img src="' + f.img + '" alt="' + t('ph_title') + '">' : '') + (f.busy ? '<div class="phb">' + t('ph_busy') + '</div>' : '') + '</div>';
   h += '<label class="f c">' + t('ph_hint') + '<input id="ph_d" type="text" autocomplete="off" placeholder="' + t('ph_ph') + '" value="' + esc(f.dica || '') + '"' + (f.busy ? ' disabled' : '') + ' onkeydown="if(event.key===\'Enter\')this.blur()"></label>';
   h += '<div class="sub sm" style="margin:0 4px' + (f.msg ? ';color:var(--tx)' : '') + '">' + (f.msg ? esc(f.msg) : t('ph_note')) + '</div>' + (left <= 3 ? '<div class="sub sm" style="margin:0 4px;text-align:center">' + Math.max(0, left) + ' ' + t('ph_left') + '</div>' : '');
-  return h + '<div class="foot"><button class="btn" ' + (dis ? 'disabled style="opacity:.5"' : '') + ' onclick="PA.phGo()"><span class="aiic">' + ico('ai') + '</span> ' + (f.busy ? t('ph_busy') : off ? t('offline') : t('ph_go')) + '</button><button class="btn sec camb" style="flex:0 1 auto"' + (f.busy ? ' disabled' : '') + ' onclick="PA.phOpen()">' + ico('cam') + ' ' + t('ph_other') + '</button></div>';
+  return h + '<div class="foot"><button class="btn" ' + (dis ? 'disabled style="opacity:.5"' : '') + ' onclick="PA.phGo()"><span class="aiic">' + ico('ai') + '</span> ' + (f.busy ? t('ph_busy') : off ? t('offline') : t('ph_go')) + '</button><button class="btn sec camb" style="width:auto;flex:none"' + (f.busy ? ' disabled' : '') + ' onclick="PA.phOpen()">' + ico('cam') + ' ' + t('ph_other') + '</button></div>';
 }
 function viewSaved() {
   return '<div class="row" style="margin:0 2px"><b style="font-size:22px">' + t('reg') + '</b></div><button class="btn sec" onclick="PA.savNew()">+ ' + t('new_food') + '</button>' +
