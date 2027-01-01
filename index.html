@@ -1230,6 +1230,7 @@ function lastWeight() { var w = D.weights.slice().sort(function (a, b) { return 
 function weightPending() {
   var p = D.profile; if (!p) return false;
   if (daysBetween(p.setupDate, today()) < 10) return false;
+  var lw = lastWeight(); if (lw && daysBetween(lw.date || lw.ref, today()) < 10) return false;
   return !weightFor(refFor(today()));
 }
 function setWeight(ref, kg) {
@@ -1491,6 +1492,7 @@ function closeDraft() {
   var tr = D.train, d = tr.draft; if (!d) return; tr.draft = null;
   var ex = doneEx(d).map(function (e) { e.sets = e.sets.filter(function (z) { return z.w || z.reps > 0; }); return e; }).filter(function (e) { return e.sets.some(function (z) { return !z.w; }); });
   if (!ex.length) return;
+  ex.forEach(function (e) { var pe = d.ex.filter(function (x) { return x.id === e.id; })[0]; if (pe && e.sets.filter(function (z) { return !z.w; }).length < pe.sets.filter(function (z) { return !z.w; }).length) e.part = 1; });
   var w = tr.plan && tr.plan.letters[d.letter], met = defMet(), tot = 0, dn = 0; d.ex.forEach(function (e) { e.sets.forEach(function (z) { if (!z.w) { tot++; if (z.done) dn++; } }); });
   var min = Math.max(5, Math.round((w ? w.min : 60) * (tot ? Math.min(1, dn / tot) : 1))), lastT = 0; d.ex.forEach(function (e) { e.sets.forEach(function (z) { if (z.t > lastT) lastT = z.t; }); }); if (lastT > d.startedAt) min = Math.max(5, Math.min(min, Math.round((lastT - d.startedAt) / 6e4) + 2));
   tr.log.push({ id:uid(), pid:tr.plan && tr.plan.id, letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:d.startedAt + min * 6e4, status:'done', ex:ex, kcal:netKcal(met, min), min:min, met:met, auto:1, part:dn < tot ? 1 : 0, dl:d.dl ? 1 : 0 });
@@ -1505,7 +1507,7 @@ function cntOf(Lt) { return (D.train.cnt && D.train.cnt[Lt]) || 0; }
 function draftFresh() { var d = D.train.draft; return d && Date.now() - d.startedAt < 12 * 36e5; }
 function lastSess(Lt, id) {
   var lg = D.train.log || [], pick = null, dlp = null;
-  for (var i = lg.length - 1; i >= 0; i--) { var s = lg[i]; if (s.status !== 'done') continue; var e = s.ex.filter(function (x) { return x.id === id && x.sets.some(function (z) { return !z.w; }); })[0]; if (!e) continue; if (s.dl || s.part) { if (!dlp) dlp = e; continue; } if (s.letter === Lt) return e; if (!pick) pick = e; }
+  for (var i = lg.length - 1; i >= 0; i--) { var s = lg[i]; if (s.status !== 'done') continue; var e = s.ex.filter(function (x) { return x.id === id && x.sets.some(function (z) { return !z.w; }); })[0]; if (!e) continue; if (s.dl || e.part) { if (!dlp) dlp = e; continue; } if (s.letter === Lt) return e; if (!pick) pick = e; }
   return pick || dlp;
 }
 function viewTreino() {
@@ -1664,7 +1666,7 @@ function progNext(d, e) {
   var kg = ws[0].kg; if (!(kg > 0)) return null;
   var top = e.reps && e.reps[1]; if (!top) return null;
   if (!ws.every(function (z) { return z.kg !== '' && Math.abs(z.kg - kg) < 0.01 && z.reps >= top; })) return null;
-  var st = progStep(x), us = exStep(e.id), lb = ldU() === 'lb', sd = us ? (lb ? KG2LB(us) : us) : (lb ? st.lb : st.kg), cur = lb ? KG2LB(kg) : kg, nd = Math.round(cur / sd) * sd + sd;
+  var st = progStep(x), us = exStep(e.id), lb = ldU() === 'lb', sd = us ? (lb ? KG2LB(us) : us) : (lb ? st.lb : st.kg), cur = lb ? KG2LB(kg) : kg, nd = (Math.floor(cur / sd + 0.05) + 1) * sd;
   return { kg:kg, top:top, nk:lb ? LB2KG(nd) : nd, ph:st.ph };
 }
 function progHint(d, e) {
@@ -1978,7 +1980,7 @@ function itemFromFood(f, pq) {
   it.base = { k:it.k, p:it.p, c:it.c, g:it.g };
   if (pq.n != null && pq.n > 0) {
     var mass = ['g', 'kg', 'oz', 'lb'].indexOf(pq.unit) >= 0, vol = ['ml', 'l', 'floz'].indexOf(pq.unit) >= 0;
-    if (f.u === 'un') it.q = (mass || vol) ? (f.w ? r1(toBase(pq.n, pq.unit) / f.w) : 1) : (!pq.unit && f.w && pq.n >= 10 && pq.n >= f.w * 0.5 ? r1(pq.n / f.w) : pq.n);
+    if (f.u === 'un') it.q = (mass || vol) ? (f.w ? r1(toBase(pq.n, pq.unit) / f.w) : 1) : (!pq.unit && f.w && pq.n >= 10 && pq.n >= f.w * 0.75 ? r1(pq.n / f.w) : pq.n);
     else it.q = (mass || vol || pq.unit === 'un') ? Math.round(toBase(pq.n, pq.unit) * 10) / 10 : (pq.n >= 10 ? pq.n : pq.n * 100);
     if (f.u !== 'un' && UF[pq.unit] && UF[pq.unit].b === f.u && pq.unit !== f.u) it.du = pq.unit;
   }
@@ -1991,7 +1993,7 @@ function itemFromSaved(s, pq) {
     if (s.u === 'un') {
       var ff = meas ? findFoods(s.name, 1)[0] : null, w = ff && ff.f.w;
       if (!meas && !pq.unit && pq.n >= 10) { ff = findFoods(s.name, 1)[0]; w = ff && ff.f.w; }
-      it.q = meas ? (w ? r1(toBase(pq.n, pq.unit) / w) : 1) : (!pq.unit && w && pq.n >= 10 && pq.n >= w * 0.5 ? r1(pq.n / w) : pq.n);
+      it.q = meas ? (w ? r1(toBase(pq.n, pq.unit) / w) : 1) : (!pq.unit && w && pq.n >= 10 && pq.n >= w * 0.75 ? r1(pq.n / w) : pq.n);
     } else { it.q = meas ? Math.round(toBase(pq.n, pq.unit) * 10) / 10 : (pq.n >= 10 ? pq.n : pq.n * 100); if (meas && UF[pq.unit].b === s.u && pq.unit !== s.u) it.du = pq.unit; }
   }
   return it;
@@ -2125,7 +2127,7 @@ function adaptMaint() {
   for (var i = ws.length - 2; i >= 0; i--) { var dd = daysBetween(ws[i].date || ws[i].ref, d1); if (dd > 45) break; if (dd >= 12) a = ws[i]; }
   if (!a || daysBetween(d1, today()) > 20) return null;
   var d0 = a.date || a.ref, n = daysBetween(d0, d1);
-  var sum = 0, cnt = 0; for (var k = 0; k < n; k++) { var d = addDays(d0, k); if (hasEntries(d)) { var kk = dayTotals(d).k; if (kk >= 0.75 * baseGoal(d) && kk <= 1.6 * dayGoal(d) && kk < 6000) { sum += kk - exK(d); cnt++; } } }
+  var sum = 0, cnt = 0; for (var k = 0; k < n; k++) { var d = addDays(d0, k); if (hasEntries(d)) { var kk = dayTotals(d).k; if (kk >= 0.75 * baseGoal(d) && kk < 6000) { sum += kk - exK(d); cnt++; } } }
   if (cnt < Math.max(10, 0.7 * n)) return null;
   var tdee = sum / cnt - (b.kg - a.kg) * 7700 / n, cur = maintenance(p), sug = Math.round((cur + Math.max(-250, Math.min(250, (tdee - cur) * 0.5))) / 10) * 10;
   if (Math.abs(sug - cur) < 50) return null;
@@ -2136,7 +2138,7 @@ function maBanner() {
   return '<div class="banner sm" style="display:block"><b>' + esc(t('ma_t').replace('{x}', nfmt(m.est)).replace('{v}', nfmt(m.v)).replace('{c}', nfmt(m.cur))) + '</b><div class="sub sm" style="margin:4px 0 8px">' + esc(t('ma_h').replace('{a}', fmtDate(m.a).replace(/\.$/, '')).replace('{b}', fmtDate(m.b).replace(/\.$/, ''))) + '</div><div style="display:flex;gap:8px"><button class="btn" style="width:auto;padding:8px 14px" onclick="PA.maUse()">' + t('ma_use') + '</button><button class="btn sec" style="width:auto;padding:8px 14px" onclick="PA.maNo()">' + t('ma_no') + '</button></div></div>';
 }
 /* pesagem que a tela de peso edita: a do período atual ou, se ainda não existe, a mais recente que seja posterior (ex.: a do cadastro) */
-function wRef() { var ref = refFor(today()), lw = lastWeight(), nr = nearestRef(today()); if (!weightFor(ref) && lw && lw.ref > ref) ref = lw.ref; if (nr > ref && !weightFor(nr) && (!lw || daysBetween(lw.date || lw.ref, today()) >= 8)) ref = nr; return ref; }
+function wRef() { var ref = refFor(today()), lw = lastWeight(), nr = nearestRef(today()); if (!weightFor(ref) && lw && lw.ref > ref) ref = lw.ref; var cw = weightFor(ref); if (nr > ref && !weightFor(nr) && (!cw || daysBetween(cw.date || ref, today()) >= 8) && daysBetween(today(), nr) <= 3) ref = nr; return ref; }
 function hojeTreino() {
   var tr = D.train, pl = tr && tr.plan; if (!pl || !pl.order || !pl.order.length) return '';
   var dr = tr.draft, h = '<div class="card col" style="gap:8px">';
@@ -2577,7 +2579,7 @@ var PA = window.PA = {
 
  txStart: function (Lt) {
    var tr = D.train, pl = tr.plan, w = pl.letters[Lt]; if (!w) return;
-   if (tr.draft && draftFresh()) { if (tr.draft.letter === Lt) { PA.txResume(); return; } if (!confirm(t('tx_other_q'))) return; tr.draft = null; ui.rt = null; }
+   if (tr.draft && draftFresh()) { if (tr.draft.letter === Lt) { PA.txResume(); return; } if (!confirm(t('tx_other_q'))) return; tr.draft = null; ui.rt = null; try { pushCancel(); } catch (eP) {} }
    if (tr.draft) closeDraft();
    var mi = mesoInfo(Lt);
    var ex = w.ex.map(function (e) {
@@ -2600,7 +2602,7 @@ var PA = window.PA = {
    if (kt !== '') s.kg = ldKg(kt); if (rt !== '') { var n = parseInt(rt, 10); if (!isNaN(n)) s.reps = n; }
    if (!s.done) { if (s.kg === '' && s.pk !== '' && s.pk != null) s.kg = s.pk; if (!(s.reps > 0) && s.pr > 0) s.reps = s.pr; if (!(s.reps > 0)) { toast(t('tx_need_reps')); render(); return; } }
    var kpo = !!ui.tf; ui.dnT = { i:i, t:now }; ui.tf = null; s.done = !s.done; if (s.done) s.t = now; save();
-   if (!s.done) s.rec = 0;
+   if (!s.done) { s.rec = 0; d.rt = null; }
    if (s.done) { var tg = afterSet(d, i); render(); if (kpo && tg != null && tg >= 0 && $('tx_k' + tg)) { PA.txF(tg, 'k'); return; } if (tg) { var kk = $('tx_k' + tg); if (kk && kk.offsetParent) { var rr = $('tx_row' + tg); if (rr) rr.scrollIntoView({ block:'nearest' }); } } return; } else { ui.rt = null; pushCancel(); }
    render();
  },
@@ -2949,7 +2951,8 @@ webOpen: function () {
    readEd(); var ed = ui.ed, it = ed.it;
    if (ed.date && locked(ed.date)) { toast(t('locked_day')); ui.screen = null; render(); return; }
    if ((ed.kind === 'saved' || ed.kind === 'new') && (ed.noName || !String(it.name || '').trim())) { toast(t('need_name')); render(); return; }
-   if ((ed.kind === 'new' || ed.kind === 'entry') && !bigOk((it.k || 0) * (it.q || 0))) return;
+   var e0 = ed.kind === 'entry' && D.entries[ed.date] && D.entries[ed.date][ed.idx], k1 = (it.k || 0) * (it.q || 0);
+   if ((ed.kind === 'new' || (ed.kind === 'entry' && (!e0 || k1 > (e0.k || 0) * (e0.q || 0) + 1))) && !bigOk(k1)) return;
    if (ed.kind === 'new') {
      var dph = ed.ph && dupSaved(it.name), own = ed.sid && (D.saved || []).filter(function (x) { return x.id === ed.sid; })[0], dnm = ed.bc && !own && dupSaved(it.name);
      if (own) { var ox = dupSaved(it.name); if (ox && ox !== own) { toast(t('exists') + ': ' + ox.name); render(); return; } own.man = true; own.name = it.name; own.u = it.u; own.du = it.du; own.k = it.k; own.p = it.p; own.c = it.c; own.g = it.g; it.sid = own.id; }
@@ -2962,7 +2965,7 @@ webOpen: function () {
      e.name = it.name; e.q = it.q; e.du = it.du; e.k = it.k; e.p = it.p; e.c = it.c; e.g = it.g; e.adj = null; e.time = ed.time; e.zero = true; sortDay(ed.date);
      if (ed.upd && e.sid) {
        var s = (D.saved || []).filter(function (x) { return x.id === e.sid; })[0];
-       if (s) { s.name = it.name; s.du = it.du; s.k = it.k; s.p = it.p; s.c = it.c; s.g = it.g; }
+       if (s) { s.man = true; s.name = it.name; s.du = it.du; s.k = it.k; s.p = it.p; s.c = it.c; s.g = it.g; }
        e.base = { k:it.k, p:it.p, c:it.c, g:it.g };
      }
      save(); ui.screen = null;
@@ -3270,8 +3273,8 @@ function rBest(ex) {
 }
 function rExSessions(upTo) {
   var m = {}; ((D.train && D.train.log) || []).forEach(function (z) {
-    if (z.kind === 'c' || z.status !== 'done' || !Array.isArray(z.ex) || (upTo && z.date > upTo)) return;
-    z.ex.forEach(function (e) { var b = rBest(e); if (!b) return; (m[e.id] = m[e.id] || []).push({ d:z.date, t:z.startedAt || 0, pid:z.pid || null, b:b }); });
+    if (z.kind === 'c' || z.status !== 'done' || z.dl || !Array.isArray(z.ex) || (upTo && z.date > upTo)) return;
+    z.ex.forEach(function (e) { if (e.part) return; var b = rBest(e); if (!b) return; (m[e.id] = m[e.id] || []).push({ d:z.date, t:z.startedAt || 0, pid:z.pid || null, b:b }); });
   });
   Object.keys(m).forEach(function (k) { m[k].sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t; }); });
   return m;
@@ -3325,16 +3328,16 @@ function rHist(hs) {
 }
 /* séries de trabalho por músculo principal, por semana, vs. o que o plano pede */
 function rSets(a, b, first) {
-  var tr = D.train || {}, pl = tr.plan, got = {}, td = today();
+  var tr = D.train || {}, pl = tr.plan, got = {}, td = today(), hasDl = false;
   (tr.log || []).forEach(function (z) {
-    if (z.kind === 'c' || z.status !== 'done' || z.date < a || z.date > b || !Array.isArray(z.ex)) return;
+    if (z.kind === 'c' || z.status !== 'done' || z.date < a || z.date > b || !Array.isArray(z.ex)) return; if (z.dl) hasDl = true;
     z.ex.forEach(function (e) { var x = TR.ex(e.id); if (!x || !x.m) return; var n = (e.sets || []).filter(function (s) { return !s.w && s.reps > 0; }).length; if (n) { got[x.m] = (got[x.m] || 0) + n; (x.sec || []).forEach(function (m2) { if (m2 !== x.m) got[m2] = (got[m2] || 0) + n / 2; }); } });
   });
   var plan = {}, pw = 1;
   if (pl && pl.order && pl.order.length) { var wk = TR.weekly(pl) || {}, f = rPlanned() / pl.order.length; Object.keys(wk).forEach(function (m) { plan[m] = Math.round(wk[m] * f); }); }
   if (RU.m === 'm') { var a2 = a < first ? first : a, b2 = b > td ? td : b, nd = Math.max(1, daysBetween(a2, b2) + 1); pw = nd / 7; }
   var ms = Object.keys(MUS).filter(function (m) { return got[m] || plan[m]; });
-  var fin = b < td && a >= first;
+  var fin = b < td && a >= first && !hasDl;
   return ms.map(function (m) { var g = got[m] || 0, wv = Math.round(RU.m === 'm' ? g / pw : g); return { m:m, got:wv, plan:plan[m] || 0, low:fin && plan[m] ? wv < plan[m] * 0.8 : false }; });
 }
 function rSetsHtml(a, b, first) {
