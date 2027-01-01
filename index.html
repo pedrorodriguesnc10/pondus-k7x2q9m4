@@ -104,6 +104,7 @@ main.compact .kc .kn{font-size:17px}
 .kk.ka{background:var(--card2);font-size:20px}
 .kk.go{grid-column:4;grid-row:2/span 3;background:var(--ac);border-color:var(--ac);color:var(--onac);font-size:16px;font-weight:700;padding:0 6px;line-height:1.2}
 main:has(.kp.show) .kbh{display:none!important}
+.toast{pointer-events:none}body:has(.kp.show) .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 64px)}
 main:has(.kp.show) .txc{padding:8px 12px!important}
 main:has(.kp.show) .txc b{font-size:16px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main:has(.kp.show) .txc br,main:has(.kp.show) .txc .sub,main:has(.kp.show) .txc .pgh{display:none}
@@ -178,7 +179,7 @@ main.compact .ac{flex-direction:row!important;align-items:center;padding:8px!imp
 main.compact .ac .r1{flex:1;min-width:0}
 main.compact .ct{display:none}
 .r2 .chip{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;font-size:13px}.r2 .chip .ct{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r2 .chip .ci svg{margin-right:0}
-@media (max-width:440px){.r2 .chip.ic2{flex:0 0 48px}.r2 .chip.ic2 .ct{display:none}}
+@media (max-width:540px){.r2 .chip.ic2{flex:0 0 48px}.r2 .chip.ic2 .ct{display:none}}
 .r1 .btn{align-self:stretch;min-height:44px}main.compact .ci svg{margin:0}
 main.compact .ac .sugbox{top:60px}
 main.compact .sd{padding:4px 0}
@@ -1531,7 +1532,7 @@ function viewTreino() {
   }
   h += '<button class="btn ghost" style="font-size:14px" onclick="PA.tlOpen()">' + t('tl_t') + ' ›</button>';
   var wk = TR.weekly(pl), wm = Object.keys(wk).sort(function (a, b) { return wk[b] - wk[a]; });
-  h += '<div class="card list" style="padding:0"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.tVol()"><span>' + t('tr_vol') + '</span><span class="sub">' + (ui.tVol ? '˄' : '˅') + '</span></button>';
+  h += '<div class="card list" style="padding:0"><button class="item" style="background:none;border:0;width:100%;text-align:left;padding:16px 18px" onclick="PA.tVol()"><span>' + t('tr_vol') + '</span><span class="sub">' + (ui.tVol ? '˄' : '˅') + '</span></button>';
   if (ui.tVol) h += '<div class="item sub sm" style="display:block">' + t('tr_vol_h') + '</div>' + wm.map(function (m) { var low = TR.big[m] && wk[m] < 8; return '<div class="item"><span>' + mLabel(m) + '</span><span' + (low ? ' style="color:var(--no)"' : ' class="sub"') + '>' + kpNum(r1(wk[m])) + (low ? ' · ' + t('tr_vol_low') : '') + '</span></div>'; }).join('');
   h += '</div>';
   h += '<div class="card list"><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen()"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button><button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.tpOpen()"><span>' + t('tr_regen') + '</span><span class="sub">›</span></button></div>';
