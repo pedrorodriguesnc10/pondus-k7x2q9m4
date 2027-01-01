@@ -3363,14 +3363,14 @@ function viewRel() {
   /* ---- dieta ---- */
   if (RU.m === 'w') {
     var goal = rGoalOf(days); gTitle = goalName(goal);
-    body += '<div class="rsqs">' + days.map(function (d) { return rSq(d, first); }).join('') + '</div>' + rInLine(dt, 22) + rClsLine(dt.cls, goal, true);
+    body += '<div class="rsqs">' + days.map(function (d) { return rSq(d, first); }).join('') + '</div>' + rInLine(dt, 22) + rClsLine(dt.cls, goal, false);
     if (dt.n) body += rAvgLine(dt) + rProtLine(dt);
   } else {
     var per = [], cur = null;
     days.forEach(function (d) { if (d >= td || !hasEntries(d)) return; var g = ((D.days && D.days[d]) || {}).goal || p.goal; if (!cur || cur.g !== g) { cur = { g:g, a:d, b:d, days:[] }; per.push(cur); } cur.b = d; cur.days.push(d); });
     if (per.length <= 1) {
       var g1 = per.length ? per[0].g : p.goal; gTitle = goalName(g1);
-      body += rInLine(dt, 22) + rClsLine(dt.cls, g1, true);
+      body += rInLine(dt, 22) + rClsLine(dt.cls, g1, false);
       if (dt.n) body += rAvgLine(dt);
     } else per.forEach(function (q, i) {
       var pd = rDays(q.a, q.b), d2 = rDiet(pd, first), pa = parse(q.a), pb = parse(q.b);
