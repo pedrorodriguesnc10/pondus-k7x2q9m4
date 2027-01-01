@@ -992,7 +992,7 @@ var TR = (function () {
       /* ajuste ao tempo */
       var guard = 40;
       while (est(exs) > o.dur && guard-- > 0) {
-        var cand = exs.filter(function (e) { return e.sets > 2; }).sort(function (a, b) { return (sel[a.m] === 2 ? 1 : 0) - (sel[b.m] === 2 ? 1 : 0) || b.sets - a.sets; })[0];
+        var cand = exs.filter(function (e) { return e.sets > 2; }).sort(function (a, b) { return (sel[a.m] === 2 ? 1 : 0) - (sel[b.m] === 2 ? 1 : 0) || (DBI[a.id].mec === 'C' ? 1 : 0) - (DBI[b.id].mec === 'C' ? 1 : 0) || b.sets - a.sets; })[0];
         if (cand) { cand.sets--; continue; }
         var drop = exs.map(function (e, i) { return i; }).filter(function (i) { return sel[exs[i].m] !== 2; }).pop(); if (drop == null) drop = exs.length - 1; if (exs.length <= 3) break; exs.splice(drop, 1);
       }
@@ -1058,7 +1058,7 @@ pt: {
  hfmt:'Formato da hora', units:'Unidades', loads:'Cargas', lang:'Idioma', backup:'Backup', export:'Exportar dados', import:'Importar dados',
  lastbk:'Último backup', never:'nunca', adv:'Avançado', adv_s:'IA e compartilhamento: em breve', version:'Versão',
  cycle:'Treinos de cada letra no ciclo', cycle_h:'Depois que todas as letras chegarem a esse número, o app pergunta sobre o próximo plano.',
- plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tx_ex:'Exercício', tx_prev:'Anterior', tx_next:'Próximo', tx_finish:'Concluir treino', tx_swap:'Trocar', tx_end:'Encerrar', tx_add:'+ Série', tx_kg:'carga', tx_reps:'reps', tx_side:'reps por lado', tx_last:'última', tx_wu_s:'Aq.', tx_start:'Iniciar', tx_resume:'Retomar', tx_skip:'Pular', tx_draft:'Treino em andamento', tx_discard:'Descartar', tx_expired:'Treino aberto há mais de 12 h', tx_expired_do:'Concluir com o que foi feito', tx_need_reps:'Informe as repetições', tx_end_q:'Encerrar sem registrar? Conta como um treino a menos no plano, sem calorias.', tx_discard_q:'Descartar este treino em andamento?', tx_other_q:'Já há um treino em andamento. Descartar e iniciar este?', td_t:'Treino concluído', td_min:'Duração (min)', td_kcal:'Calorias ativas (kcal)', td_met:'Intensidade (MET bruto)', td_h:'Estimativa líquida: já desconta o repouso. Se preferir, digite as calorias ATIVAS do relógio (Apple Watch, Garmin), não as totais.', td_warn:'Valor alto. Confira antes de salvar.', td_save:'Salvar treino', td_done:'Treino registrado', rest_t:'Descanso', rest_skip:'Pular', tec_hint_d:'Última série: ao falhar, reduza 20–30% da carga e continue (1 ou 2 quedas).', tec_hint_r:'Última série: ao falhar, descanse 15–20 s e faça mais repetições.', tec_hint_m:'Ativação de 12–20 reps perto da falha, depois mini-séries de 3–5 reps com uns 15 s de pausa.', tec_hint_p:'Suba a carga e reduza as reps a cada série (ex.: 12-10-8).', tr_cnt:'feitos', tr_other:'Escolher outro treino', tr_pend:'Pendente', cf_test:'Testar aviso', cf_test_go:'Saia do app agora: o aviso chega em uns 8 segundos.', cf_last:'Último envio', cf_rir:'Registrar RIR (reps na reserva)', ss_on:'Superset com o próximo', ss_off:'Desfazer superset', ss_tag:'Superset', ss_with:'Superset com', tl_t:'Treinos recentes', tl_none:'Nenhum treino nos últimos 7 dias', tl_ended:'encerrado', tl_saved:'Treino atualizado', tl_del_q:'Excluir este treino do histórico?', tl_min:'Duração (min)', cd_rm:'Cardio excluído', rir:'RIR', cd_t:'Cardio', cd_add:'+ Cardio', cd_week:'Cardio da semana', cd_of:'de', cd_type:'Tipo', cd_min:'Minutos', cd_kcal:'Calorias ativas (kcal)', cd_met:'Intensidade (MET bruto)', cd_h:'Estimativa líquida pelo tipo, tempo e peso. Pode digitar as calorias ATIVAS do relógio.', cd_save:'Salvar cardio', cd_saved:'Cardio registrado', cd_del_q:'Excluir este cardio?', cd_sug:'Cardio sugerido hoje', cd_done:'Meta da semana batida', cd_need_min:'Informe os minutos', cd_none:'Nenhum cardio nesta semana', c_esteira:'Esteira (caminhada)', c_corrida:'Corrida', c_bike:'Bike', c_eliptico:'Elíptico', c_escada:'Escada', c_aula:'Aula', c_caminhada:'Caminhada', c_pickleball:'Pickleball', c_outro:'Outro', cf_tr:'Treino', cf_snd:'Som ao fim do descanso', cf_sil:'Tocar no modo silencioso', cf_sil_h:'Com o iPhone no silencioso, o som só sai com esta opção, e ela pausa a música que estiver tocando.', cf_btest:'Testar bip', cf_push:'Aviso com o app fechado', cf_push_h:'Mostra uma notificação quando o descanso termina e você está em outro app. Precisa de internet.', no:'Não', yes:'Sim', push_na:'Disponível só com o app instalado na tela de início (iOS 16.4 ou mais novo).', push_den:'Notificações bloqueadas. Libere em Ajustes do iPhone > Notificações > PA Fit.', push_err:'Não foi possível ativar agora. Verifique a internet e tente de novo.', push_ok:'Aviso ativado', tx_more:'Mais ações', tx_seg:'Seguinte', tx_okset:'Concluir', tx_kbclose:'Fechar teclado', kp_del:'Apagar', sav_new:'+ Novo', kc_goal:'meta', pg_t:'{r}+ reps em todas as séries com {w} na última vez.', pg_ph:'por halter', kp_alvo:'alvo', yrs:'anos', d_ok:'Na meta ✓', d_below:'{n}% abaixo da meta', d_above:'{n}% acima da meta', d_inc:'Registro incompleto?', cp_btn:'Copiar', cp_t:'Copiar de outro dia', cp_from:'Copiar de', cp_to:'para', cp_go:'Copiar {n} itens', cp_none:'Nada registrado neste dia', cp_ok:'Itens copiados', qk_name:'Adição rápida', qk_ok:'Adição rápida registrada', grp_s:'Grupo', ma_t:'Pela variação do seu peso, sua manutenção real fica perto de {x} kcal. Sugiro ajustar de {c} para {v} kcal.', ma_h:'Conta feita com os dias completos que você registrou entre as pesagens de {a} e {b}. O ajuste é gradual, no máximo 250 kcal por pesagem.', ma_use:'Usar', ma_no:'Agora não', ma_ok:'Manutenção ajustada', ma_set:'Manutenção ajustada pelo seu peso', ma_reset:'Voltar à fórmula', ma_adj:'pelo seu peso', wt_fix:'Corrigir pesagem de', nx_t:'Treino de hoje', nx_run:'Treino em andamento', nx_done:'Feito hoje', cp_go1:'Copiar 1 item', qk_hint:'Adição rápida: 500 kcal 30p 50c 10g (p = proteína, c = carbo, g = gordura)', bc_t:'Código de barras', bc_btn:'Código', bc_shot:'Fotografar o código', bc_or:'Ou digite os números do código', bc_go:'Buscar', bc_busy:'Lendo o código...', bc_live:'Escanear com a câmera', bc_live_h:'Aponte a câmera para o código de barras. A leitura é automática. Se ficar desfocado, afaste um pouco.', bc_photo_s:'Tirar foto', bc_zx:'Não consegui abrir o leitor agora. Verifique a internet ou digite os números.', bc_stop:'Parar câmera', bc_photo:'Tirar foto do código', bc_cam_no:'Sem acesso à câmera. Permita quando o iPhone perguntar, ou libere em Ajustes > Apps > Safari > Câmera. Você também pode tirar uma foto do código.', bc_cam_na:'Este aparelho não permite a câmera ao vivo aqui. Tire uma foto do código.', bc_mine:'Do seu cadastro', bc_nf:'Não consegui ler o código. Tente com mais luz e o código ocupando boa parte da foto, ou digite os números.', bc_none:'Produto não encontrado no Open Food Facts.', bc_err:'Não foi possível buscar agora. Verifique a internet.', pr_t:'Recorde: 1RM estimado de {v}', txo_t:'Ajustes do exercício', txo_note:'Nota fixa (banco, pino, pegada...)', txo_step:'Menor aumento de carga', txo_step_h:'Usado na dica de subir carga e no aquecimento. Vazio = automático pelo equipamento.', txo_btn:'Nota e ajustes', ms_wk:'Treino {w}/{b} do bloco · RIR alvo {r}', ms_dl:'Deload: metade das séries, longe da falha', cf_meso:'Mesociclo com RIR alvo e deload', cf_meso_h:'Cada letra segue blocos de 4 a 6 treinos, conforme o ciclo do plano: o RIR alvo cai até 0–1 e o último treino do bloco é deload, com metade das séries.', tp_dur:'Duração do treino', tp_mus:'Músculos', lk_go:'Criar novo plano', kc_left:'restam', kc_over:'acima da meta', pg_use:'Usar', pg_ok:'Carga sugerida aplicada nas próximas séries', cf_prog:'Dica para subir a carga', cf_prog_h:'Quando você faz o máximo de repetições em todas as séries, o app sugere um pouco mais de peso no próximo treino.', tx_serie:'Série', set_add:'+ série', set_rm:'− série', tr_lock_h:'Editável até o 2º treino desta letra.', tx_need_reps2:'Informe as reps', tx_end_menu:'Encerrar sem registrar', tx_nextx:'Próx. exercício', tx_load:'Carga', tx_set_ok:'Concluir série', ex_del:'Excluir', ex_up:'Subir', ex_dn:'Descer', ex_add:'+ Exercício', ex_rm:'Removido', ex_last:'O treino precisa ter ao menos um exercício', ex_search:'Buscar exercício', ex_in:'Já no treino', ex_others:'Outros', ex_added:'Exercício adicionado', ex_addt:'Adicionar exercício', tr_pend_n:'não feito', tr_vol:'Séries por ciclo', tr_vol_h:'Séries de trabalho de cada músculo em um ciclo completo, fazendo cada letra uma vez. Músculos secundários contam meia série.', tr_vol_low:'baixo', tr_days:'Dias de treino por semana', tr_sug:'Sugestão', tr_use:'Usar', sp_ABC:'Cada músculo 1x por ciclo.', sp_ABCD:'A maioria 1x por ciclo.', sp_ABCDE:'A maioria 1x, alguns 2x.', sp_ABCDEF:'Empurrar, puxar e pernas, 2x cada.', sp_UL:'Superior e inferior, 2x cada.', tr_plan_done:'Plano concluído. Crie o próximo.', tr_pick:'Escolha o substituto', tr_locked:'Fixo', tx_sw_none:'Sem substituto disponível.', tr_tw_start:'Iniciar este treino', tx_back_ok:'Treino salvo como rascunho', tr_ex_kcal:'de treino', tr_skipped:'Sem equipamento para:', tr_outdated:'Sua divisão, duração ou músculos mudaram. Refaça o plano para aplicar.', tr_phase:'Foco do plano', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme o foco e as restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
+ plan:'Plano', imp_ok:'Dados importados', imp_bad:'Arquivo inválido', exp_ok:'Backup gerado', tx_ex:'Exercício', tx_prev:'Anterior', tx_next:'Próximo', tx_finish:'Concluir treino', tx_swap:'Trocar', tx_end:'Encerrar', tx_add:'+ Série', tx_kg:'carga', tx_reps:'reps', tx_side:'reps por lado', tx_last:'última', tx_wu_s:'Aq.', tx_start:'Iniciar', tx_resume:'Retomar', tx_skip:'Pular', tx_draft:'Treino em andamento', tx_discard:'Descartar', tx_expired:'Treino aberto há mais de 12 h', tx_expired_do:'Concluir com o que foi feito', tx_need_reps:'Informe as repetições', tx_end_q:'Encerrar sem registrar? Conta como um treino a menos no plano, sem calorias.', tx_discard_q:'Descartar este treino em andamento?', tx_other_q:'Já há um treino em andamento. Descartar e iniciar este?', td_t:'Treino concluído', td_min:'Duração (min)', td_kcal:'Calorias ativas (kcal)', td_met:'Intensidade (MET bruto)', td_h:'Estimativa líquida: já desconta o repouso. Se preferir, digite as calorias ATIVAS do relógio (Apple Watch, Garmin), não as totais.', td_warn:'Valor alto. Confira antes de salvar.', td_save:'Salvar treino', td_done:'Treino registrado', rest_t:'Descanso', rest_skip:'Pular', tec_hint_d:'Última série: ao falhar, reduza 20–30% da carga e continue (1 ou 2 quedas).', tec_hint_r:'Última série: ao falhar, descanse 15–20 s e faça mais repetições.', tec_hint_m:'Ativação de 12–20 reps perto da falha, depois mini-séries de 3–5 reps com uns 15 s de pausa.', tec_hint_p:'Suba a carga e reduza as reps a cada série (ex.: 12-10-8).', tr_cnt:'feitos', tr_other:'Escolher outro treino', tr_pend:'Pendente', cf_test:'Testar aviso', cf_test_go:'Saia do app agora: o aviso chega em uns 8 segundos.', cf_last:'Último envio', cf_rir:'Registrar RIR (reps na reserva)', ss_on:'Superset com o próximo', ss_off:'Desfazer superset', ss_tag:'Superset', ss_with:'Superset com', tl_t:'Treinos recentes', tl_none:'Nenhum treino nos últimos 7 dias', tl_ended:'encerrado', tl_saved:'Treino atualizado', tl_del_q:'Excluir este treino do histórico?', tl_min:'Duração (min)', cd_rm:'Cardio excluído', rir:'RIR', cd_t:'Cardio', cd_add:'+ Cardio', cd_week:'Cardio da semana', cd_of:'de', cd_type:'Tipo', cd_min:'Minutos', cd_kcal:'Calorias ativas (kcal)', cd_met:'Intensidade (MET bruto)', cd_h:'Estimativa líquida pelo tipo, tempo e peso. Pode digitar as calorias ATIVAS do relógio.', cd_save:'Salvar cardio', cd_saved:'Cardio registrado', cd_del_q:'Excluir este cardio?', cd_sug:'Cardio sugerido hoje', cd_done:'Meta da semana batida', cd_need_min:'Informe os minutos', cd_none:'Nenhum cardio nesta semana', c_esteira:'Esteira (caminhada)', c_corrida:'Corrida', c_bike:'Bike', c_eliptico:'Elíptico', c_escada:'Escada', c_aula:'Aula', c_caminhada:'Caminhada', c_pickleball:'Pickleball', c_outro:'Outro', cf_tr:'Treino', cf_snd:'Som ao fim do descanso', cf_sil:'Tocar no modo silencioso', cf_sil_h:'Com o iPhone no silencioso, o som só sai com esta opção, e ela pausa a música que estiver tocando.', cf_btest:'Testar bip', cf_push:'Aviso com o app fechado', cf_push_h:'Mostra uma notificação quando o descanso termina e você está em outro app. Precisa de internet.', no:'Não', yes:'Sim', push_na:'Disponível só com o app instalado na tela de início (iOS 16.4 ou mais novo).', push_den:'Notificações bloqueadas. Libere em Ajustes do iPhone > Notificações > PA Fit.', push_err:'Não foi possível ativar agora. Verifique a internet e tente de novo.', push_ok:'Aviso ativado', tx_more:'Mais ações', tx_seg:'Seguinte', tx_okset:'Concluir', tx_kbclose:'Fechar teclado', kp_del:'Apagar', sav_new:'+ Novo', kc_goal:'meta', pg_t:'{r}+ reps em todas as séries com {w} na última vez.', pg_ph:'por halter', kp_alvo:'alvo', yrs:'anos', d_ok:'Na meta ✓', d_below:'{n}% abaixo da meta', d_above:'{n}% acima da meta', d_inc:'Registro incompleto?', cp_btn:'Copiar', cp_t:'Copiar de outro dia', cp_from:'Copiar de', cp_to:'para', cp_go:'Copiar {n} itens', cp_none:'Nada registrado neste dia', cp_ok:'Itens copiados', qk_name:'Adição rápida', qk_ok:'Adição rápida registrada', grp_s:'Grupo', ma_t:'Pela variação do seu peso, sua manutenção real fica perto de {x} kcal. Sugiro ajustar de {c} para {v} kcal.', ma_h:'Conta feita com os dias completos que você registrou entre as pesagens de {a} e {b}. O ajuste é gradual, no máximo 250 kcal por pesagem.', ma_use:'Usar', ma_no:'Agora não', ma_ok:'Manutenção ajustada', ma_set:'Manutenção ajustada pelo seu peso', ma_reset:'Voltar à fórmula', ma_adj:'pelo seu peso', wt_fix:'Corrigir pesagem de', nx_t:'Treino de hoje', nx_run:'Treino em andamento', nx_done:'Feito hoje', cp_go1:'Copiar 1 item', qk_hint:'Adição rápida: 500 kcal 30p 50c 10g (p = proteína, c = carbo, g = gordura)', bc_t:'Código de barras', bc_btn:'Código', bc_shot:'Fotografar o código', bc_or:'Ou digite os números do código', bc_go:'Buscar', bc_busy:'Lendo o código...', bc_new:'Cadastrar este produto', tx_auto:'O treino {L} ficou aberto e foi salvo com {n} séries feitas.', big_q:'Este item soma {k} kcal. Confirma a quantidade?', bc_live:'Escanear com a câmera', bc_live_h:'Aponte a câmera para o código de barras. A leitura é automática. Se ficar desfocado, afaste um pouco.', bc_photo_s:'Tirar foto', bc_zx:'Não consegui abrir o leitor agora. Verifique a internet ou digite os números.', bc_stop:'Parar câmera', bc_photo:'Tirar foto do código', bc_cam_no:'Sem acesso à câmera. Permita quando o iPhone perguntar, ou libere em Ajustes > Apps > Safari > Câmera. Você também pode tirar uma foto do código.', bc_cam_na:'Este aparelho não permite a câmera ao vivo aqui. Tire uma foto do código.', bc_mine:'Do seu cadastro', bc_nf:'Não consegui ler o código. Tente com mais luz e o código ocupando boa parte da foto, ou digite os números.', bc_none:'Produto não encontrado no Open Food Facts.', bc_err:'Não foi possível buscar agora. Verifique a internet.', pr_t:'Recorde: 1RM estimado de {v}', txo_t:'Ajustes do exercício', txo_note:'Nota fixa (banco, pino, pegada...)', txo_step:'Menor aumento de carga', txo_step_h:'Usado na dica de subir carga e no aquecimento. Vazio = automático pelo equipamento.', txo_btn:'Nota e ajustes', ms_wk:'Treino {w}/{b} do bloco · RIR alvo {r}', ms_dl:'Deload: metade das séries, longe da falha', cf_meso:'Mesociclo com RIR alvo e deload', cf_meso_h:'Cada letra segue blocos de 4 a 6 treinos, conforme o ciclo do plano: o RIR alvo cai até 0–1 e o último treino do bloco é deload, com metade das séries.', tp_dur:'Duração do treino', tp_mus:'Músculos', lk_go:'Criar novo plano', kc_left:'restam', kc_over:'acima da meta', pg_use:'Usar', pg_ok:'Carga sugerida aplicada nas próximas séries', cf_prog:'Dica para subir a carga', cf_prog_h:'Quando você faz o máximo de repetições em todas as séries, o app sugere um pouco mais de peso no próximo treino.', tx_serie:'Série', set_add:'+ série', set_rm:'− série', tr_lock_h:'Editável até o 2º treino desta letra.', tx_need_reps2:'Informe as reps', tx_end_menu:'Encerrar sem registrar', tx_nextx:'Próx. exercício', tx_load:'Carga', tx_set_ok:'Concluir série', ex_del:'Excluir', ex_up:'Subir', ex_dn:'Descer', ex_add:'+ Exercício', ex_rm:'Removido', ex_last:'O treino precisa ter ao menos um exercício', ex_search:'Buscar exercício', ex_in:'Já no treino', ex_others:'Outros', ex_added:'Exercício adicionado', ex_addt:'Adicionar exercício', tr_pend_n:'não feito', tr_vol:'Séries por ciclo', tr_vol_h:'Séries de trabalho de cada músculo em um ciclo completo, fazendo cada letra uma vez. Músculos secundários contam meia série.', tr_vol_low:'baixo', tr_days:'Dias de treino por semana', tr_sug:'Sugestão', tr_use:'Usar', sp_ABC:'Cada músculo 1x por ciclo.', sp_ABCD:'A maioria 1x por ciclo.', sp_ABCDE:'A maioria 1x, alguns 2x.', sp_ABCDEF:'Empurrar, puxar e pernas, 2x cada.', sp_UL:'Superior e inferior, 2x cada.', tr_plan_done:'Plano concluído. Crie o próximo.', tr_pick:'Escolha o substituto', tr_locked:'Fixo', tx_sw_none:'Sem substituto disponível.', tr_tw_start:'Iniciar este treino', tx_back_ok:'Treino salvo como rascunho', tr_ex_kcal:'de treino', tr_skipped:'Sem equipamento para:', tr_outdated:'Sua divisão, duração ou músculos mudaram. Refaça o plano para aplicar.', tr_phase:'Foco do plano', tr_none_t:'Crie seu plano de treino', tr_none_s:'O app monta os treinos com a sua divisão, duração, músculos e a academia que você marcar.', tr_create:'Criar plano', tr_regen:'Refazer plano', tr_next:'Próximo', tr_ex:'exercícios', tr_my_gym:'Minha academia', tr_level:'Seu nível', lv1:'Iniciante', lv2:'Intermediário', lv3:'Avançado', tr_restr:'Evitar', r_lombar:'Lombar', r_ombro:'Ombro', r_joelho:'Joelho', tr_restr_h:'Toque nas regiões com dor ou restrição. O app evita exercícios que sobrecarregam essas áreas.', tr_gen:'Gerar treino', tr_sum:'Resumo do plano', ph_hyp:'Hipertrofia', ph_str:'Força', tr_soon:'Em breve: iniciar o treino e registrar as cargas.', tr_sets:'séries', tr_rest:'descanso', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pirâmide', tr_wu:'aquecimento', tr_empty:'Nenhum exercício disponível com a sua academia. Marque mais equipamentos.', gy_h:'Marque o que existe na sua academia. O plano só usa esses equipamentos.', gy_all:'Marcar tudo', gy_none:'Limpar', gy_search:'Buscar equipamento', gy_cnt:'itens', gy_p_full:'Completa', gy_p_home:'Casa', gy_p_free:'Pesos livres', g_maq:'Máquinas', g_polia:'Polias e cabos', g_livre:'Pesos livres', g_banco:'Bancos', g_infra:'Estruturas', g_pc:'Peso corporal e solo', tr_confirm_regen:'Gerar um novo plano substitui o atual. Continuar?', tr_plan_info:'Plano', tr_why_new:'Ao criar um novo plano, confirme o foco e as restrições.', locked_day:'Este dia já não pode ser editado.', save_fail:'⚠ Não consegui salvar no aparelho. Exporte um backup agora.', imp_q:'Importar este backup vai SUBSTITUIR todos os dados deste aparelho. Continuar?', imp_cnt:'Backup', cur_cnt:'Atual', days_w:'dias', inst_t:'Use como app', inst_ios:'Toque em Compartilhar ⬆ e depois em “Adicionar à Tela de Início”. Assim seus dados ficam mais seguros e o app abre em tela cheia.', inst_btn:'Instalar', inst_x:'Agora não',
  prot_gkg:'Proteína (g por kg)', metric:'Métrico', us:'EUA', sunday:'dom',
  reset:'Apagar todos os dados', reset_q:'Apagar todos os dados deste aparelho? Isso não pode ser desfeito.',
  saved:'Salvo',
@@ -1094,7 +1094,7 @@ en: {
  hfmt:'Time format', units:'Units', loads:'Loads', lang:'Language', backup:'Backup', export:'Export data', import:'Import data',
  lastbk:'Last backup', never:'never', adv:'Advanced', adv_s:'AI and sharing: coming soon', version:'Version',
  cycle:'Workouts of each letter per cycle', cycle_h:'Once every letter reaches this number, the app asks about the next plan.',
- plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tx_ex:'Exercise', tx_prev:'Previous', tx_next:'Next', tx_finish:'Finish workout', tx_swap:'Swap', tx_end:'End', tx_add:'+ Set', tx_kg:'load', tx_reps:'reps', tx_side:'reps per side', tx_last:'last', tx_wu_s:'WU', tx_start:'Start', tx_resume:'Resume', tx_skip:'Skip', tx_draft:'Workout in progress', tx_discard:'Discard', tx_expired:'Workout open for over 12 h', tx_expired_do:'Finish with what was done', tx_need_reps:'Enter the reps', tx_end_q:'End without logging? It counts as one less workout in the plan, no calories.', tx_discard_q:'Discard this workout in progress?', tx_other_q:'A workout is already in progress. Discard it and start this one?', td_t:'Workout done', td_min:'Duration (min)', td_kcal:'Active calories (kcal)', td_met:'Intensity (gross MET)', td_h:'Net estimate: resting burn is already removed. Or type the ACTIVE calories from your watch (Apple Watch, Garmin), not the total.', td_warn:'High value. Check before saving.', td_save:'Save workout', td_done:'Workout logged', rest_t:'Rest', rest_skip:'Skip', tec_hint_d:'Last set: at failure, drop the load 20–30% and keep going (1 or 2 drops).', tec_hint_r:'Last set: at failure, rest 15–20 s and do more reps.', tec_hint_m:'Activation set of 12–20 reps near failure, then mini-sets of 3–5 reps with about 15 s rest.', tec_hint_p:'Raise the load and lower the reps each set (e.g. 12-10-8).', tr_cnt:'done', tr_other:'Choose another workout', tr_pend:'Pending', cf_test:'Test alert', cf_test_go:'Leave the app now: the alert arrives in about 8 seconds.', cf_last:'Last send', cf_rir:'Log RIR (reps in reserve)', ss_on:'Superset with next', ss_off:'Undo superset', ss_tag:'Superset', ss_with:'Superset with', tl_t:'Recent workouts', tl_none:'No workouts in the last 7 days', tl_ended:'ended', tl_saved:'Workout updated', tl_del_q:'Delete this workout from history?', tl_min:'Duration (min)', cd_rm:'Cardio deleted', rir:'RIR', cd_t:'Cardio', cd_add:'+ Cardio', cd_week:'Cardio this week', cd_of:'of', cd_type:'Type', cd_min:'Minutes', cd_kcal:'Active calories (kcal)', cd_met:'Intensity (gross MET)', cd_h:'Net estimate from type, time and weight. You can type ACTIVE calories from your watch.', cd_save:'Save cardio', cd_saved:'Cardio logged', cd_del_q:'Delete this cardio?', cd_sug:'Suggested cardio today', cd_done:'Weekly goal reached', cd_need_min:'Enter the minutes', cd_none:'No cardio this week', c_esteira:'Treadmill (walk)', c_corrida:'Running', c_bike:'Bike', c_eliptico:'Elliptical', c_escada:'Stairs', c_aula:'Class', c_caminhada:'Walk', c_pickleball:'Pickleball', c_outro:'Other', cf_tr:'Training', cf_snd:'Sound when rest ends', cf_sil:'Play in silent mode', cf_sil_h:'With the iPhone on silent, the sound only plays with this option, and it pauses any music that is playing.', cf_btest:'Test beep', cf_push:'Alert when app is closed', cf_push_h:'Shows a notification when rest ends while you are in another app. Needs internet.', no:'No', yes:'Yes', push_na:'Only available with the app installed on the Home Screen (iOS 16.4 or newer).', push_den:'Notifications are blocked. Allow them in iPhone Settings > Notifications > PA Fit.', push_err:'Could not turn it on now. Check the internet and try again.', push_ok:'Alert turned on', tx_more:'More actions', tx_seg:'Next', tx_okset:'Done', tx_kbclose:'Close keypad', kp_del:'Delete', sav_new:'+ New', kc_goal:'goal', pg_t:'{r}+ reps on every set with {w} last time.', pg_ph:'per dumbbell', kp_alvo:'target', yrs:'y', d_ok:'On target ✓', d_below:'{n}% under goal', d_above:'{n}% over goal', d_inc:'Incomplete log?', cp_btn:'Copy', cp_t:'Copy from another day', cp_from:'Copy from', cp_to:'to', cp_go:'Copy {n} items', cp_none:'Nothing logged on this day', cp_ok:'Items copied', qk_name:'Quick add', qk_ok:'Quick add logged', grp_s:'Group', ma_t:'From your weight change, your real maintenance is about {x} kcal. I suggest moving from {c} to {v} kcal.', ma_h:'Based on the complete days you logged between the {a} and {b} weigh-ins. The change is gradual, at most 250 kcal per weigh-in.', ma_use:'Use', ma_no:'Not now', ma_ok:'Maintenance adjusted', ma_set:'Maintenance adjusted from your weight', ma_reset:'Back to formula', ma_adj:'from your weight', wt_fix:'Fix weigh-in of', nx_t:'Today\'s workout', nx_run:'Workout in progress', nx_done:'Done today', cp_go1:'Copy 1 item', qk_hint:'Quick add: 500 kcal 30p 50c 10g (p = protein, c = carbs, g = fat)', bc_t:'Barcode', bc_btn:'Barcode', bc_shot:'Take a photo of the barcode', bc_or:'Or type the barcode digits', bc_go:'Search', bc_busy:'Reading the code...', bc_live:'Scan with the camera', bc_live_h:'Point the camera at the barcode. It reads by itself. If it looks blurry, move back a little.', bc_photo_s:'Take photo', bc_zx:'Could not open the reader now. Check the internet or type the digits.', bc_stop:'Stop camera', bc_photo:'Take a photo of the barcode', bc_cam_no:'No camera access. Allow it when the iPhone asks, or in Settings > Apps > Safari > Camera. You can also take a photo of the barcode.', bc_cam_na:'This device does not allow the live camera here. Take a photo of the barcode.', bc_mine:'From your saved foods', bc_nf:'Could not read the code. Try more light with the code filling most of the photo, or type the digits.', bc_none:'Product not found on Open Food Facts.', bc_err:'Could not search now. Check the internet.', pr_t:'Record: estimated 1RM of {v}', txo_t:'Exercise settings', txo_note:'Pinned note (bench, pin, grip...)', txo_step:'Smallest load increase', txo_step_h:'Used by the load hint and the warm-up. Empty = automatic by equipment.', txo_btn:'Note and settings', ms_wk:'Workout {w}/{b} of the block · target RIR {r}', ms_dl:'Deload: half the sets, far from failure', cf_meso:'Mesocycle with target RIR and deload', cf_meso_h:'Each letter runs in blocks of 4 to 6 workouts, matching the plan cycle: target RIR drops to 0–1 and the last workout of the block is a deload with half the sets.', tp_dur:'Workout length', tp_mus:'Muscles', lk_go:'Create new plan', kc_left:'left', kc_over:'over goal', pg_use:'Use', pg_ok:'Suggested load set for the next sets', cf_prog:'Load increase hint', cf_prog_h:'When you hit the top of the rep range on every set, the app suggests a bit more weight next time.', tx_serie:'Set', set_add:'+ set', set_rm:'− set', tr_lock_h:'Editable until the 2nd workout of this letter.', tx_need_reps2:'Enter the reps', tx_end_menu:'End without logging', tx_nextx:'Next exercise', tx_load:'Load', tx_set_ok:'Complete set', ex_del:'Delete', ex_up:'Move up', ex_dn:'Move down', ex_add:'+ Exercise', ex_rm:'Removed', ex_last:'A workout needs at least one exercise', ex_search:'Search exercise', ex_in:'Already in workout', ex_others:'Others', ex_added:'Exercise added', ex_addt:'Add exercise', tr_pend_n:'not done', tr_vol:'Sets per cycle', tr_vol_h:'Working sets for each muscle in one full cycle, doing each letter once. Secondary muscles count as half a set.', tr_vol_low:'low', tr_days:'Training days per week', tr_sug:'Suggestion', tr_use:'Use', sp_ABC:'Each muscle 1x per cycle.', sp_ABCD:'Most muscles 1x per cycle.', sp_ABCDE:'Most 1x, some 2x.', sp_ABCDEF:'Push, pull and legs, 2x each.', sp_UL:'Upper and lower, 2x each.', tr_plan_done:'Plan complete. Create the next one.', tr_pick:'Choose the replacement', tr_locked:'Fixed', tx_sw_none:'No replacement available.', tr_tw_start:'Start this workout', tx_back_ok:'Workout saved as draft', tr_ex_kcal:'from workouts', tr_skipped:'No equipment for:', tr_outdated:'Your split, length or muscles changed. Rebuild the plan to apply.', tr_phase:'Plan focus', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm the focus and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
+ plan:'Plan', imp_ok:'Data imported', imp_bad:'Invalid file', exp_ok:'Backup created', tx_ex:'Exercise', tx_prev:'Previous', tx_next:'Next', tx_finish:'Finish workout', tx_swap:'Swap', tx_end:'End', tx_add:'+ Set', tx_kg:'load', tx_reps:'reps', tx_side:'reps per side', tx_last:'last', tx_wu_s:'WU', tx_start:'Start', tx_resume:'Resume', tx_skip:'Skip', tx_draft:'Workout in progress', tx_discard:'Discard', tx_expired:'Workout open for over 12 h', tx_expired_do:'Finish with what was done', tx_need_reps:'Enter the reps', tx_end_q:'End without logging? It counts as one less workout in the plan, no calories.', tx_discard_q:'Discard this workout in progress?', tx_other_q:'A workout is already in progress. Discard it and start this one?', td_t:'Workout done', td_min:'Duration (min)', td_kcal:'Active calories (kcal)', td_met:'Intensity (gross MET)', td_h:'Net estimate: resting burn is already removed. Or type the ACTIVE calories from your watch (Apple Watch, Garmin), not the total.', td_warn:'High value. Check before saving.', td_save:'Save workout', td_done:'Workout logged', rest_t:'Rest', rest_skip:'Skip', tec_hint_d:'Last set: at failure, drop the load 20–30% and keep going (1 or 2 drops).', tec_hint_r:'Last set: at failure, rest 15–20 s and do more reps.', tec_hint_m:'Activation set of 12–20 reps near failure, then mini-sets of 3–5 reps with about 15 s rest.', tec_hint_p:'Raise the load and lower the reps each set (e.g. 12-10-8).', tr_cnt:'done', tr_other:'Choose another workout', tr_pend:'Pending', cf_test:'Test alert', cf_test_go:'Leave the app now: the alert arrives in about 8 seconds.', cf_last:'Last send', cf_rir:'Log RIR (reps in reserve)', ss_on:'Superset with next', ss_off:'Undo superset', ss_tag:'Superset', ss_with:'Superset with', tl_t:'Recent workouts', tl_none:'No workouts in the last 7 days', tl_ended:'ended', tl_saved:'Workout updated', tl_del_q:'Delete this workout from history?', tl_min:'Duration (min)', cd_rm:'Cardio deleted', rir:'RIR', cd_t:'Cardio', cd_add:'+ Cardio', cd_week:'Cardio this week', cd_of:'of', cd_type:'Type', cd_min:'Minutes', cd_kcal:'Active calories (kcal)', cd_met:'Intensity (gross MET)', cd_h:'Net estimate from type, time and weight. You can type ACTIVE calories from your watch.', cd_save:'Save cardio', cd_saved:'Cardio logged', cd_del_q:'Delete this cardio?', cd_sug:'Suggested cardio today', cd_done:'Weekly goal reached', cd_need_min:'Enter the minutes', cd_none:'No cardio this week', c_esteira:'Treadmill (walk)', c_corrida:'Running', c_bike:'Bike', c_eliptico:'Elliptical', c_escada:'Stairs', c_aula:'Class', c_caminhada:'Walk', c_pickleball:'Pickleball', c_outro:'Other', cf_tr:'Training', cf_snd:'Sound when rest ends', cf_sil:'Play in silent mode', cf_sil_h:'With the iPhone on silent, the sound only plays with this option, and it pauses any music that is playing.', cf_btest:'Test beep', cf_push:'Alert when app is closed', cf_push_h:'Shows a notification when rest ends while you are in another app. Needs internet.', no:'No', yes:'Yes', push_na:'Only available with the app installed on the Home Screen (iOS 16.4 or newer).', push_den:'Notifications are blocked. Allow them in iPhone Settings > Notifications > PA Fit.', push_err:'Could not turn it on now. Check the internet and try again.', push_ok:'Alert turned on', tx_more:'More actions', tx_seg:'Next', tx_okset:'Done', tx_kbclose:'Close keypad', kp_del:'Delete', sav_new:'+ New', kc_goal:'goal', pg_t:'{r}+ reps on every set with {w} last time.', pg_ph:'per dumbbell', kp_alvo:'target', yrs:'y', d_ok:'On target ✓', d_below:'{n}% under goal', d_above:'{n}% over goal', d_inc:'Incomplete log?', cp_btn:'Copy', cp_t:'Copy from another day', cp_from:'Copy from', cp_to:'to', cp_go:'Copy {n} items', cp_none:'Nothing logged on this day', cp_ok:'Items copied', qk_name:'Quick add', qk_ok:'Quick add logged', grp_s:'Group', ma_t:'From your weight change, your real maintenance is about {x} kcal. I suggest moving from {c} to {v} kcal.', ma_h:'Based on the complete days you logged between the {a} and {b} weigh-ins. The change is gradual, at most 250 kcal per weigh-in.', ma_use:'Use', ma_no:'Not now', ma_ok:'Maintenance adjusted', ma_set:'Maintenance adjusted from your weight', ma_reset:'Back to formula', ma_adj:'from your weight', wt_fix:'Fix weigh-in of', nx_t:'Today\'s workout', nx_run:'Workout in progress', nx_done:'Done today', cp_go1:'Copy 1 item', qk_hint:'Quick add: 500 kcal 30p 50c 10g (p = protein, c = carbs, g = fat)', bc_t:'Barcode', bc_btn:'Barcode', bc_shot:'Take a photo of the barcode', bc_or:'Or type the barcode digits', bc_go:'Search', bc_busy:'Reading the code...', bc_new:'Add this product', tx_auto:'Workout {L} was left open and was saved with {n} sets done.', big_q:'This item adds {k} kcal. Is the amount right?', bc_live:'Scan with the camera', bc_live_h:'Point the camera at the barcode. It reads by itself. If it looks blurry, move back a little.', bc_photo_s:'Take photo', bc_zx:'Could not open the reader now. Check the internet or type the digits.', bc_stop:'Stop camera', bc_photo:'Take a photo of the barcode', bc_cam_no:'No camera access. Allow it when the iPhone asks, or in Settings > Apps > Safari > Camera. You can also take a photo of the barcode.', bc_cam_na:'This device does not allow the live camera here. Take a photo of the barcode.', bc_mine:'From your saved foods', bc_nf:'Could not read the code. Try more light with the code filling most of the photo, or type the digits.', bc_none:'Product not found on Open Food Facts.', bc_err:'Could not search now. Check the internet.', pr_t:'Record: estimated 1RM of {v}', txo_t:'Exercise settings', txo_note:'Pinned note (bench, pin, grip...)', txo_step:'Smallest load increase', txo_step_h:'Used by the load hint and the warm-up. Empty = automatic by equipment.', txo_btn:'Note and settings', ms_wk:'Workout {w}/{b} of the block · target RIR {r}', ms_dl:'Deload: half the sets, far from failure', cf_meso:'Mesocycle with target RIR and deload', cf_meso_h:'Each letter runs in blocks of 4 to 6 workouts, matching the plan cycle: target RIR drops to 0–1 and the last workout of the block is a deload with half the sets.', tp_dur:'Workout length', tp_mus:'Muscles', lk_go:'Create new plan', kc_left:'left', kc_over:'over goal', pg_use:'Use', pg_ok:'Suggested load set for the next sets', cf_prog:'Load increase hint', cf_prog_h:'When you hit the top of the rep range on every set, the app suggests a bit more weight next time.', tx_serie:'Set', set_add:'+ set', set_rm:'− set', tr_lock_h:'Editable until the 2nd workout of this letter.', tx_need_reps2:'Enter the reps', tx_end_menu:'End without logging', tx_nextx:'Next exercise', tx_load:'Load', tx_set_ok:'Complete set', ex_del:'Delete', ex_up:'Move up', ex_dn:'Move down', ex_add:'+ Exercise', ex_rm:'Removed', ex_last:'A workout needs at least one exercise', ex_search:'Search exercise', ex_in:'Already in workout', ex_others:'Others', ex_added:'Exercise added', ex_addt:'Add exercise', tr_pend_n:'not done', tr_vol:'Sets per cycle', tr_vol_h:'Working sets for each muscle in one full cycle, doing each letter once. Secondary muscles count as half a set.', tr_vol_low:'low', tr_days:'Training days per week', tr_sug:'Suggestion', tr_use:'Use', sp_ABC:'Each muscle 1x per cycle.', sp_ABCD:'Most muscles 1x per cycle.', sp_ABCDE:'Most 1x, some 2x.', sp_ABCDEF:'Push, pull and legs, 2x each.', sp_UL:'Upper and lower, 2x each.', tr_plan_done:'Plan complete. Create the next one.', tr_pick:'Choose the replacement', tr_locked:'Fixed', tx_sw_none:'No replacement available.', tr_tw_start:'Start this workout', tx_back_ok:'Workout saved as draft', tr_ex_kcal:'from workouts', tr_skipped:'No equipment for:', tr_outdated:'Your split, length or muscles changed. Rebuild the plan to apply.', tr_phase:'Plan focus', tr_none_t:'Create your workout plan', tr_none_s:'The app builds workouts from your split, length, muscles and the gym equipment you tick.', tr_create:'Create plan', tr_regen:'Rebuild plan', tr_next:'Next', tr_ex:'exercises', tr_my_gym:'My gym', tr_level:'Your level', lv1:'Beginner', lv2:'Intermediate', lv3:'Advanced', tr_restr:'Avoid', r_lombar:'Lower back', r_ombro:'Shoulder', r_joelho:'Knee', tr_restr_h:'Tap areas with pain or restrictions. The app avoids exercises that stress them.', tr_gen:'Build workouts', tr_sum:'Plan summary', ph_hyp:'Hypertrophy', ph_str:'Strength', tr_soon:'Coming soon: start the workout and log loads.', tr_sets:'sets', tr_rest:'rest', tec_d:'Dropset', tec_r:'Rest-pause', tec_m:'Myo-reps', tec_p:'Pyramid', tr_wu:'warm-up', tr_empty:'No exercises available with your gym. Tick more equipment.', gy_h:'Tick what your gym has. The plan only uses this equipment.', gy_all:'Select all', gy_none:'Clear', gy_search:'Search equipment', gy_cnt:'items', gy_p_full:'Full', gy_p_home:'Home', gy_p_free:'Free weights', g_maq:'Machines', g_polia:'Cables', g_livre:'Free weights', g_banco:'Benches', g_infra:'Racks and frames', g_pc:'Bodyweight and floor', tr_confirm_regen:'Building a new plan replaces the current one. Continue?', tr_plan_info:'Plan', tr_why_new:'When creating a new plan, confirm the focus and restrictions.', locked_day:'This day can no longer be edited.', save_fail:'⚠ Could not save on this device. Export a backup now.', imp_q:'Importing this backup will REPLACE all data on this device. Continue?', imp_cnt:'Backup', cur_cnt:'Current', days_w:'days', inst_t:'Use it as an app', inst_ios:'Tap Share ⬆ then “Add to Home Screen”. Your data stays safer and the app opens full screen.', inst_btn:'Install', inst_x:'Not now',
  prot_gkg:'Protein (g per kg)', metric:'Metric', us:'US', sunday:'Sun',
  reset:'Erase all data', reset_q:'Erase all data on this device? This cannot be undone.',
  saved:'Saved',
@@ -1165,6 +1165,7 @@ function LB2KG(l) { return l / 2.20462; }
 function cm2ftin(cm) { var tot = Math.round(cm / 2.54); return [Math.floor(tot / 12), tot % 12]; }
 function ftin2cm(ft, inch) { return (ft * 12 + inch) * 2.54; }
 function wShow(kg, unit) { return unit === 'lb' ? r1(KG2LB(kg)) : r1(kg); }
+function wTxt(kg, unit) { return kpNum(wShow(kg, unit)); }
 function $(id) { return document.getElementById(id); }
 function val(id) { var e = $(id); return e ? e.value : ''; }
 function num(id) { var el = $(id), r = String(val(id)).trim(); if (r === '' && el && el.dataset && el.dataset.old !== undefined && !el.dataset.touched) r = String(el.dataset.old).trim(); if (r.indexOf(',') >= 0 && r.indexOf('.') >= 0) r = r.replace(/\./g, ''); var v = parseFloat(r.replace(',', '.')); return isNaN(v) ? null : v; }
@@ -1398,7 +1399,7 @@ function viewHoje() {
   }).join('') + '</div></div>';
   h += hojeTreino();
   var lw = lastWeight(), ref = wRef();
-  h += '<div class="two"><button class="card" style="text-align:left;padding:12px 14px" onclick="PA.open(\'weight\')"><span class="sub sm">' + t('last_w') + '</span><br><b>' + (lw ? wShow(lw.kg, p.units.weight) + ' ' + p.units.weight : t('no_w')) + '</b><br><span class="sub sm">' + t('edit_w') + ' · ' + fmtDate(ref) + '</span></button>' +
+  h += '<div class="two"><button class="card" style="text-align:left;padding:12px 14px" onclick="PA.open(\'weight\')"><span class="sub sm">' + t('last_w') + '</span><br><b>' + (lw ? wTxt(lw.kg, p.units.weight) + ' ' + p.units.weight : t('no_w')) + '</b><br><span class="sub sm">' + t('edit_w') + ' · ' + fmtDate(ref) + '</span></button>' +
     '<div class="card" style="padding:12px 14px"><span class="sub sm">' + t('meta_now') + '</span><br><b>' + goalName(p.goal) + '</b><br><span class="sub sm">' + t('maint') + ': ' + nfmt(maintenance(p)) + ' ' + t('kcal') + (p.maintOv ? ' · ' + t('ma_adj') : '') + '</span></div></div>';
   return h;
 }
@@ -1490,8 +1491,10 @@ function closeDraft() {
   var tr = D.train, d = tr.draft; if (!d) return; tr.draft = null;
   var ex = doneEx(d).map(function (e) { e.sets = e.sets.filter(function (z) { return z.w || z.reps > 0; }); return e; }).filter(function (e) { return e.sets.some(function (z) { return !z.w; }); });
   if (!ex.length) return;
-  var w = tr.plan && tr.plan.letters[d.letter], min = w ? w.min : 60, met = defMet();
-  tr.log.push({ id:uid(), pid:tr.plan && tr.plan.id, letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:d.startedAt + min * 6e4, status:'done', ex:ex, kcal:netKcal(met, min), min:min, met:met, auto:1 });
+  var w = tr.plan && tr.plan.letters[d.letter], met = defMet(), tot = 0, dn = 0; d.ex.forEach(function (e) { e.sets.forEach(function (z) { if (!z.w) { tot++; if (z.done) dn++; } }); });
+  var min = Math.max(5, Math.round((w ? w.min : 60) * (tot ? Math.min(1, dn / tot) : 1))), lastT = 0; d.ex.forEach(function (e) { e.sets.forEach(function (z) { if (z.t > lastT) lastT = z.t; }); }); if (lastT > d.startedAt) min = Math.max(5, Math.min(min, Math.round((lastT - d.startedAt) / 6e4) + 2));
+  tr.log.push({ id:uid(), pid:tr.plan && tr.plan.id, letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:d.startedAt + min * 6e4, status:'done', ex:ex, kcal:netKcal(met, min), min:min, met:met, auto:1, part:dn < tot ? 1 : 0, dl:d.dl ? 1 : 0 });
+  ui.toast = t('tx_auto').replace('{L}', d.letter).replace('{n}', dn);
   if (w) advance(d);
 }
 function ldU() { return (D.profile.units || {}).load === 'lb' ? 'lb' : 'kg'; }
@@ -1501,9 +1504,9 @@ function trNext() { var tr = D.train, pl = tr.plan; if (!pl || !pl.order.length)
 function cntOf(Lt) { return (D.train.cnt && D.train.cnt[Lt]) || 0; }
 function draftFresh() { var d = D.train.draft; return d && Date.now() - d.startedAt < 12 * 36e5; }
 function lastSess(Lt, id) {
-  var lg = D.train.log || [], pick = null;
-  for (var i = lg.length - 1; i >= 0; i--) { var s = lg[i]; if (s.status !== 'done') continue; var e = s.ex.filter(function (x) { return x.id === id && x.sets.some(function (z) { return !z.w; }); })[0]; if (!e) continue; if (s.letter === Lt) return e; if (!pick) pick = e; }
-  return pick;
+  var lg = D.train.log || [], pick = null, dlp = null;
+  for (var i = lg.length - 1; i >= 0; i--) { var s = lg[i]; if (s.status !== 'done') continue; var e = s.ex.filter(function (x) { return x.id === id && x.sets.some(function (z) { return !z.w; }); })[0]; if (!e) continue; if (s.dl || s.part) { if (!dlp) dlp = e; continue; } if (s.letter === Lt) return e; if (!pick) pick = e; }
+  return pick || dlp;
 }
 function viewTreino() {
   var tr = D.train, pl = tr.plan, h = '<h2>' + t('treino') + '</h2>';
@@ -1595,6 +1598,7 @@ function exNote(id) { return (D.train.notes && D.train.notes[id]) || ''; }
 function exStep(id) { var v = D.train.steps && D.train.steps[id]; return v > 0 ? v : 0; }
 /* aquecimento em rampa a partir da carga de trabalho sugerida */
 function wuRamp(e) {
+  var xa = TR.ex(e.id); if (/assist/.test(e.id) || (xa && (xa.eq || []).some(function (q) { return /assist/.test(q); }))) return;
   var ws = e.sets.filter(function (z) { return !z.w; }), kw = ws.length ? (ws[0].kg !== '' ? ws[0].kg : ws[0].pk) : ''; if (!(kw > 0)) return;
   var wu = e.sets.filter(function (z) { return z.w; }), n = wu.length; if (!n) return;
   var P = n === 1 ? [[.6, 6]] : n === 2 ? [[.5, 10], [.75, 5]] : [[.5, 8], [.7, 4], [.85, 2]], x = TR.ex(e.id), lb = ldU() === 'lb', us = exStep(e.id), st = us ? (lb ? KG2LB(us) : us) : (lb ? progStep(x).lb : progStep(x).kg), kwu = lb ? KG2LB(kw) : kw;
@@ -1623,7 +1627,7 @@ function viewBc() {
       : (camOk() ? '<button class="btn" ' + (b.busy ? 'disabled' : '') + ' onclick="PA.bcLive()"><span class="camb">' + ico('cam') + '</span> ' + (b.busy ? t('bc_busy') : t('bc_live')) + '</button>' : '') +
         '<button class="btn ' + (camOk() ? 'sec' : '') + '" ' + (b.busy ? 'disabled' : '') + ' onclick="PA.bcShot()">' + (camOk() ? '' : '<span class="camb">' + ico('cam') + '</span> ') + (b.busy && !camOk() ? t('bc_busy') : camOk() ? t('bc_photo') : t('bc_shot')) + '</button>') +
     '<label class="f c" style="margin-top:6px">' + t('bc_or') + '<div class="row" style="gap:8px"><input id="bc_in" type="text" inputmode="numeric" autocomplete="off" value="' + esc(b.code || '') + '" onkeydown="if(event.key===\'Enter\')PA.bcGo()"><button class="btn sec" style="width:auto;flex:none;padding:11px 14px" onclick="PA.bcGo()">' + t('bc_go') + '</button></div></label>' +
-    (b.msg ? '<div class="sub" style="margin:4px;color:var(--tx)">' + esc(b.msg) + '</div>' : '') + '<div style="flex:1"></div>';
+    (b.msg ? '<div class="sub" style="margin:4px;color:var(--tx)">' + esc(b.msg) + '</div>' : '') + (b.nf && b.nf === b.code ? '<button class="btn sec" onclick="PA.bcNew()">' + t('bc_new') + '</button>' : '') + '<div style="flex:1"></div>';
 }
 function camOk() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
 var bcR = null, bcV = null, bcS = null, bcDen = false;
@@ -1660,8 +1664,8 @@ function progNext(d, e) {
   var kg = ws[0].kg; if (!(kg > 0)) return null;
   var top = e.reps && e.reps[1]; if (!top) return null;
   if (!ws.every(function (z) { return z.kg !== '' && Math.abs(z.kg - kg) < 0.01 && z.reps >= top; })) return null;
-  var st = progStep(x), us = exStep(e.id);
-  return { kg:kg, top:top, nk:kg + (us || (ldU() === 'lb' ? LB2KG(st.lb) : st.kg)), ph:st.ph };
+  var st = progStep(x), us = exStep(e.id), lb = ldU() === 'lb', sd = us ? (lb ? KG2LB(us) : us) : (lb ? st.lb : st.kg), cur = lb ? KG2LB(kg) : kg, nd = Math.round(cur / sd) * sd + sd;
+  return { kg:kg, top:top, nk:lb ? LB2KG(nd) : nd, ph:st.ph };
 }
 function progHint(d, e) {
   var g = progNext(d, e); if (!g) return '';
@@ -1738,7 +1742,7 @@ function rtTick() {
   if (left <= 2 && ui.pushEnd && document.visibilityState === 'visible') pushCancel();
   if (left <= 0) { beep(); ui.rt = null; clearInterval(rtTimer); rtTimer = null; var bar = $('rt'); if (bar) { bar.classList.add('fl'); setTimeout(function () { var q = $('rt'); if (q) q.style.display = 'none'; }, 900); } }
 }
-function rtStart(sec) { ui.rt = { end:Date.now() + sec * 1000, total:sec }; if (!(D.settings && D.settings.snd === 0)) audKeep(sec); clearInterval(rtTimer); rtTimer = setInterval(rtTick, 250); if (sec > 4) pushAt(ui.rt.end); }
+function rtStart(sec) { ui.rt = { end:Date.now() + sec * 1000, total:sec }; try { if (D.train.draft) { D.train.draft.rt = ui.rt; save(); } } catch (eR) {} if (!(D.settings && D.settings.snd === 0)) audKeep(sec); clearInterval(rtTimer); rtTimer = setInterval(rtTick, 250); if (sec > 4) pushAt(ui.rt.end); }
 var wl = null;
 function wakeOn() { try { if (navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(function (l) { wl = l; l.addEventListener('release', function () { wl = null; }); }).catch(function () {}); } catch (e) {} }
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { try { if (actx && actx.state === 'suspended') actx.resume(); } catch (eA) {} if (ui.screen === 'tx') wakeOn(); } if (ui.rt) rtTick(); });
@@ -1860,19 +1864,19 @@ function viewWeight() {
   var showKeep = weightPending() && D.settings.wtSeen !== ref, hOk = winOpen() || dataOpen();
   var hcm = w.hcm || p.heightCm, hv = w.hu === 'cm' ? '<input id="w_h" type="text" inputmode="numeric" placeholder="cm" style="width:96px;text-align:center" value="' + Math.round(hcm) + '">' :
     (function () { var f = cm2ftin(hcm); return '<div class="two" style="width:150px"><input id="w_ft" type="text" inputmode="numeric" placeholder="ft" value="' + f[0] + '"><input id="w_in" type="text" inputmode="numeric" placeholder="in" value="' + f[1] + '"></div>'; })();
-  var lk = lw ? wShow(lw.kg, w.unit) + ' ' + w.unit + ' · ' + fmtDate(lw.date || lw.ref) : '';
+  var lk = lw ? wTxt(lw.kg, w.unit) + ' ' + w.unit + ' · ' + fmtDate(lw.date || lw.ref) : '';
   var h = '<h2 style="margin:0 2px">' + t('weight') + '</h2><div class="card wt-hero"><div class="row" style="width:100%"><span class="sub">' + (ex && !weightPending() ? t('wt_fix') + ' ' : t('weight_day') + ': ') + '<b style="color:var(--tx)">' + fmtDate(w.ref || ref) + '</b></span>' + sw([['kg', 'kg'], ['lb', 'lb']], w.unit, 'wUnit', true) + '</div>' +
     '<div class="wt-big"><input id="w_v" type="text" inputmode="decimal" placeholder="' + w.unit + '" onfocus="this.select()" value="' + wShow(w.kg, w.unit) + '"><span>' + w.unit + '</span></div>' +
     (lk ? '<div class="sub sm">' + t('last_rec') + ': ' + esc(lk) + '</div>' : '') + '</div>';
   if (hOk) h += '<div class="card row" style="padding:10px 14px;align-items:center"><span class="sub">' + t('height') + '</span>' + hv + sw([['cm', 'cm'], ['ft', 'ft in']], w.hu, 'wHu', true) + '</div>';
   h += '<div class="wt-foot"><button class="btn" onclick="PA.wSave()">' + t('save') + '</button>' +
-    (showKeep ? '<button class="btn sec" onclick="PA.wKeep()">' + t('kept_btn') + ' · ' + wShow(lw ? lw.kg : p.weightKg, w.unit) + ' ' + w.unit + '</button>' : '') + '</div>';
+    (showKeep ? '<button class="btn sec" onclick="PA.wKeep()">' + t('kept_btn') + ' · ' + wTxt(lw ? lw.kg : p.weightKg, w.unit) + ' ' + w.unit + '</button>' : '') + '</div>';
   return h;
 }
 function viewCfg() {
   var p = D.profile, S = D.settings, h = '<h2>' + t('cfg') + '</h2>';
   h += '<h3>' + t('prof') + '</h3><div class="card list">' +
-    link('pdata', t('pdata'), wShow(p.weightKg, p.units.weight) + ' ' + p.units.weight + ' · ' + (p.units.height !== 'cm' ? cm2ftin(p.heightCm)[0] + "'" + cm2ftin(p.heightCm)[1] + '"' : Math.round(p.heightCm) + ' cm') + ' · ' + ageOf(p) + ' ' + t('yrs')) +
+    link('pdata', t('pdata'), wTxt(p.weightKg, p.units.weight) + ' ' + p.units.weight + ' · ' + (p.units.height !== 'cm' ? cm2ftin(p.heightCm)[0] + "'" + cm2ftin(p.heightCm)[1] + '"' : Math.round(p.heightCm) + ' cm') + ' · ' + ageOf(p) + ' ' + t('yrs')) +
     link('goal', t('goal'), goalName(p.goal) + (p.pending ? ' → ' + goalName(p.pending.goal) : '')) +
     link('tmus', t('tmus'), p.split + ' · ' + p.duration + ' ' + t('min')) +
     '<button class="item" style="background:none;border:0;width:100%;text-align:left" onclick="PA.gyOpen(\'cfg\')"><span>' + t('tr_my_gym') + '</span><span class="sub">' + gyCount() + ' ' + t('gy_cnt') + ' ›</span></button></div>';
@@ -1974,7 +1978,7 @@ function itemFromFood(f, pq) {
   it.base = { k:it.k, p:it.p, c:it.c, g:it.g };
   if (pq.n != null && pq.n > 0) {
     var mass = ['g', 'kg', 'oz', 'lb'].indexOf(pq.unit) >= 0, vol = ['ml', 'l', 'floz'].indexOf(pq.unit) >= 0;
-    if (f.u === 'un') it.q = (mass || vol) ? (f.w ? r1(toBase(pq.n, pq.unit) / f.w) : 1) : pq.n;
+    if (f.u === 'un') it.q = (mass || vol) ? (f.w ? r1(toBase(pq.n, pq.unit) / f.w) : 1) : (!pq.unit && f.w && pq.n >= 10 && pq.n >= f.w * 0.5 ? r1(pq.n / f.w) : pq.n);
     else it.q = (mass || vol || pq.unit === 'un') ? Math.round(toBase(pq.n, pq.unit) * 10) / 10 : (pq.n >= 10 ? pq.n : pq.n * 100);
     if (f.u !== 'un' && UF[pq.unit] && UF[pq.unit].b === f.u && pq.unit !== f.u) it.du = pq.unit;
   }
@@ -1986,7 +1990,8 @@ function itemFromSaved(s, pq) {
     var meas = ['g', 'kg', 'oz', 'lb', 'ml', 'l', 'floz'].indexOf(pq.unit) >= 0;
     if (s.u === 'un') {
       var ff = meas ? findFoods(s.name, 1)[0] : null, w = ff && ff.f.w;
-      it.q = meas ? (w ? r1(toBase(pq.n, pq.unit) / w) : 1) : pq.n;
+      if (!meas && !pq.unit && pq.n >= 10) { ff = findFoods(s.name, 1)[0]; w = ff && ff.f.w; }
+      it.q = meas ? (w ? r1(toBase(pq.n, pq.unit) / w) : 1) : (!pq.unit && w && pq.n >= 10 && pq.n >= w * 0.5 ? r1(pq.n / w) : pq.n);
     } else { it.q = meas ? Math.round(toBase(pq.n, pq.unit) * 10) / 10 : (pq.n >= 10 ? pq.n : pq.n * 100); if (meas && UF[pq.unit].b === s.u && pq.unit !== s.u) it.du = pq.unit; }
   }
   return it;
@@ -2061,11 +2066,12 @@ function closeDays() {
   if (D.daysUpTo !== td) { D.daysUpTo = td; ch = true; } if (ch) save();
 }
 function hasEntries(d) { return (D.entries[d] || []).length > 0; }
+function baseGoal(date) { var p = D.profile; if (!p) return 0; var rec = date < today() && D.days && D.days[date] ? D.days[date] : { maint:maintenance(p), goal:p.goal }; return Math.round(rec.maint * (rec.goal === 'def' ? 0.85 : rec.goal === 'sup' ? 1.10 : 1.0) / 5) * 5; }
 function exK(date) { var n = 0; ((D.train && D.train.log) || []).forEach(function (s) { if (s.date === date && s.status === 'done') n += s.kcal || 0; }); return n; }
 function classify(date) {
   var p = D.profile, rec = (D.days && D.days[date]) || { maint:maintenance(p), goal:p.goal };
   var k = dayTotals(date).k, r0 = k / (rec.maint + exK(date)) - 1, gk = dayGoal(date), r = gk ? k / gk - 1 : 0, a = Math.abs(r);
-  var cls = r0 < -0.05 ? 'def' : r0 > 0.05 ? 'sup' : 'man', inc = r < -0.25;
+  var bg = baseGoal(date), cls = r0 < -0.05 ? 'def' : r0 > 0.05 ? 'sup' : 'man', inc = bg ? k / bg < 0.75 : r < -0.25;
   return { cls:cls, color:inc ? 'am' : a <= 0.08 ? 'ok' : a <= 0.2 ? 'am' : 'no', maint:rec.maint, r:r, inc:inc };
 }
 function dayLabel(c) { var n = Math.round(Math.abs(c.r) * 100); return c.inc ? t('d_inc') : Math.abs(c.r) <= 0.08 ? t('d_ok') : t(c.r < 0 ? 'd_below' : 'd_above').replace('{n}', n); }
@@ -2094,10 +2100,10 @@ function dayGoal(date) {
   return Math.round(rec.maint * f / 5) * 5 + (exk ? Math.round(exk * f / 5) * 5 : 0);
 }
 function quickParse(txt) {
-  var s = String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d{1,2})\.(\d{3})(?!\d)/g, '$1$2').replace(/,/g, '.'), m = s.match(/(\d+(?:\.\d+)?)\s*kcal/); if (!m) return null;
+  var s = String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d{1,2})\.(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2').replace(/[,;]/g, ' '), m = s.match(/(\d+(?:\.\d+)?)\s*kcal/); if (!m) return null;
   var rest = s.replace(m[0], ' ').replace(/\b(rapid[oa]|quick|add)\b/g, ' '), o = { k:+m[1], p:0, c:0, g:0 }, ok = true;
   rest.replace(/(\d+(?:\.\d+)?)\s*(p|c|g|f)\b|\b(p|c|g|f)\s*(\d+(?:\.\d+)?)/g, function (z, a, b, c2, d2) { var v = +(a || d2), k = b || c2; if (k === 'f') k = 'g'; o[k] = v; return ''; });
-  if (rest.replace(/(\d+(?:\.\d+)?)\s*(p|c|g|f)\b|\b(p|c|g|f)\s*(\d+(?:\.\d+)?)/g, '').replace(/[\s:+\-]/g, '').length) ok = false;
+  if (rest.replace(/(\d+(?:\.\d+)?)\s*(p|c|g|f)\b|\b(p|c|g|f)\s*(\d+(?:\.\d+)?)/g, '').replace(/[\s:+\-.]/g, '').length) ok = false;
   return ok && o.k >= 20 && o.k < 10000 ? o : null;
 }
 function addQuick(o) {
@@ -2119,7 +2125,7 @@ function adaptMaint() {
   for (var i = ws.length - 2; i >= 0; i--) { var dd = daysBetween(ws[i].date || ws[i].ref, d1); if (dd > 45) break; if (dd >= 12) a = ws[i]; }
   if (!a || daysBetween(d1, today()) > 20) return null;
   var d0 = a.date || a.ref, n = daysBetween(d0, d1);
-  var sum = 0, cnt = 0; for (var k = 0; k < n; k++) { var d = addDays(d0, k); if (hasEntries(d)) { var kk = dayTotals(d).k; if (kk >= 0.75 * dayGoal(d)) { sum += kk - exK(d); cnt++; } } }
+  var sum = 0, cnt = 0; for (var k = 0; k < n; k++) { var d = addDays(d0, k); if (hasEntries(d)) { var kk = dayTotals(d).k; if (kk >= 0.75 * baseGoal(d) && kk <= 1.6 * dayGoal(d) && kk < 6000) { sum += kk - exK(d); cnt++; } } }
   if (cnt < Math.max(10, 0.7 * n)) return null;
   var tdee = sum / cnt - (b.kg - a.kg) * 7700 / n, cur = maintenance(p), sug = Math.round((cur + Math.max(-250, Math.min(250, (tdee - cur) * 0.5))) / 10) * 10;
   if (Math.abs(sug - cur) < 50) return null;
@@ -2130,7 +2136,7 @@ function maBanner() {
   return '<div class="banner sm" style="display:block"><b>' + esc(t('ma_t').replace('{x}', nfmt(m.est)).replace('{v}', nfmt(m.v)).replace('{c}', nfmt(m.cur))) + '</b><div class="sub sm" style="margin:4px 0 8px">' + esc(t('ma_h').replace('{a}', fmtDate(m.a).replace(/\.$/, '')).replace('{b}', fmtDate(m.b).replace(/\.$/, ''))) + '</div><div style="display:flex;gap:8px"><button class="btn" style="width:auto;padding:8px 14px" onclick="PA.maUse()">' + t('ma_use') + '</button><button class="btn sec" style="width:auto;padding:8px 14px" onclick="PA.maNo()">' + t('ma_no') + '</button></div></div>';
 }
 /* pesagem que a tela de peso edita: a do período atual ou, se ainda não existe, a mais recente que seja posterior (ex.: a do cadastro) */
-function wRef() { var ref = refFor(today()), lw = lastWeight(); if (!weightFor(ref) && lw && lw.ref > ref) ref = lw.ref; return ref; }
+function wRef() { var ref = refFor(today()), lw = lastWeight(), nr = nearestRef(today()); if (!weightFor(ref) && lw && lw.ref > ref) ref = lw.ref; if (nr > ref && !weightFor(nr) && (!lw || daysBetween(lw.date || lw.ref, today()) >= 8)) ref = nr; return ref; }
 function hojeTreino() {
   var tr = D.train, pl = tr && tr.plan; if (!pl || !pl.order || !pl.order.length) return '';
   var dr = tr.draft, h = '<div class="card col" style="gap:8px">';
@@ -2322,7 +2328,9 @@ function viewEd() {
   return h;
 }
 function dupSaved2(nm, id) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return x.grp && x.id !== id && nrm(x.name) === n; })[0]; }
-function dupSaved(nm) { var n = nrm(nm); return (D.saved || []).filter(function (x) { return !x.grp && nrm(x.name) === n; })[0]; }
+var FK = null;
+function fkey(nm) { if (!FK) { FK = {}; try { (window.FOODS ? foods() : []).forEach(function (f) { if (f.pt && f.en) { var k = nrm(f.pt); FK[nrm(f.en)] = k; FK[k] = k; } }); } catch (e) {} } var n = nrm(nm); return FK[n] || n; }
+function dupSaved(nm) { var n = fkey(nm); return (D.saved || []).filter(function (x) { return !x.grp && fkey(x.name) === n; })[0]; }
 function lvh() { try { var m = document.createElement('div'); m.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;height:100lvh'; document.body.appendChild(m); var r = m.offsetHeight; document.body.removeChild(m); return r; } catch (e) { return '-'; } }
 function diag() {
   try {
@@ -2388,7 +2396,7 @@ var PA = window.PA = {
  },
  setRir: function (x) { D.settings.rir = x === '1' ? 1 : 0; save(); render(); },
  cpOpen: function () { var date = ui.nd || today(); if (locked(date)) { toast(t('locked')); render(); return; } ui.cp = { from:addDays(date, -1), sel:{} }; (D.entries[ui.cp.from] || []).forEach(function (e, i) { ui.cp.sel[i] = 1; }); ui.screen = 'cpy'; render(); },
- cpFrom: function (v) { if (!v || v > today()) return; ui.cp = { from:v, sel:{} }; (D.entries[v] || []).forEach(function (e, i) { ui.cp.sel[i] = 1; }); render(); },
+ cpFrom: function (v) { if (!v || v > today() || v === (ui.nd || today())) return; ui.cp = { from:v, sel:{} }; (D.entries[v] || []).forEach(function (e, i) { ui.cp.sel[i] = 1; }); render(); },
  cpTog: function (i) { ui.cp.sel[i] = ui.cp.sel[i] ? 0 : 1; render(); },
  cpGo: function () {
    var c = ui.cp, date = ui.nd || today(); if (!c || locked(date)) return; var n = 0;
@@ -2432,6 +2440,7 @@ var PA = window.PA = {
    });
  },
  bcStop: function () { bcKill(); render(); },
+ bcNew: function () { var b = ui.bc || {}, code = b.nf; if (!code) return; bcKill(); newItemEditor('', { n:100, unit:'g' }, 'bc'); ui.ed.bc = code; ui.ed.kind = 'new'; },
  bcFile: function (file) {
    bcKill(); var b = ui.bc = { busy:true }; render();
    var done = function (code) { if (ui.bc !== b) return; b.busy = false; if (code) { b.code = code; PA.bcLook(code); } else { b.msg = t('bc_nf'); render(); } };
@@ -2447,8 +2456,8 @@ var PA = window.PA = {
    b.busy = true;
    fetch('https://world.openfoodfacts.org/api/v2/product/' + encodeURIComponent(code) + '.json?fields=product_name,product_name_pt,product_name_en,generic_name,brands,nutriments,serving_quantity').then(function (r) { if (r.status === 404) return {}; if (!r.ok) throw new Error('HTTP'); return r.json(); }).then(function (j) {
      if (ui.bc !== b) return; b.busy = false; var pr = j && j.product; if (pr && !pr.product_name) pr.product_name = pr.product_name_pt || pr.product_name_en || pr.generic_name || ''; var res = pr ? webParse({ products:[pr] }) : [];
-     if (!res.length) { b.msg = t('bc_none'); render(); return; }
-     var dn = dupSaved(res[0].name); if (dn && !dn.bc) { bcFromSaved(dn, code); return; }
+     if (!res.length) { b.msg = t('bc_none'); b.nf = code; render(); return; }
+     var dn = dupSaved(res[0].name); if (dn && !dn.bc && dn.man) { bcFromSaved(dn, code); return; }
      res[0].src = 'OFF'; ui.web = { q:code, from:'n', res:res, pq:{}, tok:uid() }; PA.webPick(0); if (ui.ed) ui.ed.bc = code;
    }).catch(function () { if (ui.bc !== b) return; b.busy = false; b.msg = t('bc_err'); render(); });
  },
@@ -2515,7 +2524,7 @@ var PA = window.PA = {
    var lst = rs ? ' · ' + t('tx_last') + ' ' + (rs.kg !== '' && rs.kg != null ? kpNum(ldShow(rs.kg)) + '×' : '') + rs.reps : '';
    if (l) l.textContent = lab + ' · ' + (f === 'k' ? t('tx_load') + ' (' + ldU() + ')' : f === 'q' ? t('rir') : t('tx_reps') + (s.w ? '' : ' · ' + t('kp_alvo') + ' ' + e.reps[0] + '–' + e.reps[1])) + lst;
    var bt = f === 'k' || (f === 'r' && rirOn() && !s.w) ? t('tx_seg') + ' ›' : '✓ ' + t('tx_okset');
-   if (b && b.textContent !== bt) { b.textContent = bt; ui.kbT = Date.now(); }
+   if (b && b.textContent !== bt) b.textContent = bt; ui.kbT = Date.now();
    setTimeout(function () { var sc = $('tx_scr'), r2 = $('tx_row' + i); if (sc && r2) sc.scrollTop = Math.max(0, r2.offsetTop - 8); }, 60);
  },
  kp: function (x) {
@@ -2540,7 +2549,7 @@ var PA = window.PA = {
    var rv = $('tx_r' + tf.i), kv = $('tx_k' + tf.i), qv = $('tx_q' + tf.i), rt = rv ? rv.value.trim() : '', kt = kv ? kv.value.trim() : '', qt = qv ? qv.value.trim() : '';
    if (kt !== '') s.kg = ldKg(kt); if (rt !== '') { var n = parseInt(rt, 10); if (!isNaN(n)) s.reps = n; } if (qt !== '') { var nq = parseInt(qt, 10); if (!isNaN(nq)) s.rir = nq; }
    var tg = null;
-   if (!s.done) { if (s.kg === '' && s.pk !== '' && s.pk != null) s.kg = s.pk; if (!(s.reps > 0) && s.pr > 0) s.reps = s.pr; if (!(s.reps > 0)) { toast(t('tx_need_reps2')); render(); return; } s.done = true; save(); tg = afterSet(d, tf.i); }
+   if (!s.done) { if (s.kg === '' && s.pk !== '' && s.pk != null) s.kg = s.pk; if (!(s.reps > 0) && s.pr > 0) s.reps = s.pr; if (!(s.reps > 0)) { toast(t('tx_need_reps2')); render(); return; } s.done = true; s.t = Date.now(); save(); tg = afterSet(d, tf.i); }
    else { save(); tg = nextOpen(e, tf.i + 1); }
    ui.tf = null; render();
    if (tg != null && tg >= 0 && $('tx_k' + tg)) PA.txF(tg, 'k'); else PA.txKbClose();
@@ -2557,7 +2566,7 @@ var PA = window.PA = {
  tGen: function () {
    var tr = D.train, p = D.profile, tp = ui.tp; if (tr.plan && !confirm(t('tr_confirm_regen'))) return;
    var phase = tp.phase || 'hyp', split = tp.split || p.split, avoid = [];
-   if (tr.plan) tr.plan.order.forEach(function (L) { tr.plan.letters[L].ex.forEach(function (e) { avoid.push(e.id); }); });
+   if (tr.plan) tr.plan.order.forEach(function (L) { tr.plan.letters[L].ex.forEach(function (e) { var xe = TR.ex(e.id); if (!xe || xe.mec !== 'C') avoid.push(e.id); }); });
    if (tp.dur) p.duration = tp.dur; if (tp.mus && Object.keys(tp.mus).length) p.muscles = tp.mus;
    var pl = TR.gen({ split:split, dur:p.duration, muscles:p.muscles, level:tp.level, restr:tp.restr, eq:tr.eq, phase:phase, created:today(), avoid:avoid });
    if (!pl.order.length) { toast(t('tr_empty')); render(); return; }
@@ -2568,7 +2577,7 @@ var PA = window.PA = {
 
  txStart: function (Lt) {
    var tr = D.train, pl = tr.plan, w = pl.letters[Lt]; if (!w) return;
-   if (tr.draft && draftFresh()) { if (tr.draft.letter === Lt) { PA.txResume(); return; } if (!confirm(t('tx_other_q'))) return; }
+   if (tr.draft && draftFresh()) { if (tr.draft.letter === Lt) { PA.txResume(); return; } if (!confirm(t('tx_other_q'))) return; tr.draft = null; ui.rt = null; }
    if (tr.draft) closeDraft();
    var mi = mesoInfo(Lt);
    var ex = w.ex.map(function (e) {
@@ -2580,7 +2589,7 @@ var PA = window.PA = {
    tr.draft = { letter:Lt, date:today(), startedAt:Date.now(), exp:trNext(), cur:0, ex:ex, dl:mi && mi.dl ? 1 : 0, meso:mi ? mi.txt : '' }; save();
    ui.rt = null; ui.dnT = null; ui.tf = null; ui.screen = 'tx'; wakeOn(); render(); window.scrollTo(0, 0);
  },
- txResume: function () { if (!draftFresh()) return; ui.rt = null; ui.tf = null; ui.screen = 'tx'; wakeOn(); render(); },
+ txResume: function () { if (!draftFresh()) return; var dr = D.train.draft; ui.rt = dr.rt && dr.rt.end > Date.now() ? dr.rt : null; if (ui.rt) { clearInterval(rtTimer); rtTimer = setInterval(rtTick, 250); } ui.tf = null; ui.screen = 'tx'; wakeOn(); render(); },
  txDiscard: function () { if (!confirm(t('tx_discard_q'))) return; D.train.draft = null; ui.rt = null; save(); ui.screen = null; render(); },
  txIn: function (i, f, v) { var d = D.train.draft, s = d.ex[d.cur].sets[i]; if (f === 'q') { var nq = parseInt(v, 10); s.rir = isNaN(nq) ? '' : nq; saveSoon(); return; } if (f === 'k') s.kg = ldKg(v); else { var n = parseInt(v, 10); s.reps = isNaN(n) ? '' : n; } saveSoon(); },
  txDone: function (i) {
@@ -2590,15 +2599,15 @@ var PA = window.PA = {
    var kv = $('tx_k' + i), rv = $('tx_r' + i), kt = kv ? kv.value.trim() : '', rt = rv ? rv.value.trim() : '';
    if (kt !== '') s.kg = ldKg(kt); if (rt !== '') { var n = parseInt(rt, 10); if (!isNaN(n)) s.reps = n; }
    if (!s.done) { if (s.kg === '' && s.pk !== '' && s.pk != null) s.kg = s.pk; if (!(s.reps > 0) && s.pr > 0) s.reps = s.pr; if (!(s.reps > 0)) { toast(t('tx_need_reps')); render(); return; } }
-   var kpo = !!ui.tf; ui.dnT = { i:i, t:now }; ui.tf = null; s.done = !s.done; save();
+   var kpo = !!ui.tf; ui.dnT = { i:i, t:now }; ui.tf = null; s.done = !s.done; if (s.done) s.t = now; save();
    if (!s.done) s.rec = 0;
    if (s.done) { var tg = afterSet(d, i); render(); if (kpo && tg != null && tg >= 0 && $('tx_k' + tg)) { PA.txF(tg, 'k'); return; } if (tg) { var kk = $('tx_k' + tg); if (kk && kk.offsetParent) { var rr = $('tx_row' + tg); if (rr) rr.scrollIntoView({ block:'nearest' }); } } return; } else { ui.rt = null; pushCancel(); }
    render();
  },
  txAdd: function () { var d = D.train.draft, e = d.ex[d.cur], last = e.sets[e.sets.length - 1]; e.sets.push({ w:0, kg:'', reps:'', pk:last ? (last.kg !== '' ? last.kg : last.pk) : '', pr:last ? (last.reps !== '' ? last.reps : last.pr) : '', done:false }); save(); render(); },
- txGo: function (dx) { try { if (document.activeElement) document.activeElement.blur(); } catch (eB) {} ui.txm = false; ui.tf = null; var d = D.train.draft; d.cur = Math.max(0, Math.min(d.ex.length - 1, d.cur + dx)); ui.rt = null; save(); render(); window.scrollTo(0, 0); },
+ txGo: function (dx) { try { if (document.activeElement) document.activeElement.blur(); } catch (eB) {} ui.txm = false; ui.tf = null; var d = D.train.draft; d.cur = Math.max(0, Math.min(d.ex.length - 1, d.cur + dx)); save(); render(); window.scrollTo(0, 0); },
  rtAdj: function (s) { if (ui.rt) { ui.rt.end += s * 1000; if (s > 0 && !(D.settings && D.settings.snd === 0)) audKeep(Math.ceil((ui.rt.end - Date.now()) / 1000)); ui.rt.total = Math.max(ui.rt.total, ui.rt.total + (s > 0 ? s : 0)); if (ui.pushEnd && ui.rt.end - Date.now() > 4000) pushAt(ui.rt.end); rtTick(); } },
- rtStop: function () { ui.rt = null; pushCancel(); if (keepN) { try { keepN.stop(); } catch (eK) {} keepN = null; } render(); },
+ rtStop: function () { ui.rt = null; try { if (D.train.draft) D.train.draft.rt = null; } catch (eR) {} pushCancel(); if (keepN) { try { keepN.stop(); } catch (eK) {} keepN = null; } render(); },
  txSkip: function () {
    var tr = D.train, pl = tr.plan, Lt = trNext(); if (!Lt) return; tr.pend = (tr.pend || []).filter(function (x) { return pl.letters[x]; });
    if (tr.pend.indexOf(Lt) >= 0) { tr.pend.splice(tr.pend.indexOf(Lt), 1); tr.pend.push(Lt); tr.defer = tr.pend.length === 1 ? Lt : null; }
@@ -2626,7 +2635,7 @@ var PA = window.PA = {
  tdSave: function () {
    var d = D.train.draft, td = ui.td, tr = D.train; if (!d || !td || ui.tdBusy) return; ui.tdBusy = 1;
    var ex = doneEx(d), w = tr.plan && tr.plan.letters[d.letter];
-   tr.log.push({ id:uid(), pid:tr.plan && tr.plan.id, letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:Date.now(), status:'done', ex:ex, kcal:td.kcal, min:td.min, met:td.met });
+   tr.log.push({ id:uid(), pid:tr.plan && tr.plan.id, letter:d.letter, date:d.date, startedAt:d.startedAt, endedAt:Date.now(), status:'done', ex:ex, kcal:td.kcal, min:td.min, met:td.met, dl:d.dl ? 1 : 0 });
    tr.met = td.met; tr.draft = null; ui.rt = null;
    if (w) advance(d);
    save(); ui.tdBusy = 0; ui.screen = null; ui.tab = 'treino'; toast(t('td_done')); render(); window.scrollTo(0, 0);
@@ -2694,7 +2703,7 @@ var PA = window.PA = {
  /* backup */
  exportData: function () {
    try {
-     var blob = new Blob([JSON.stringify(D, null, 1)], { type:'application/json' }), a = document.createElement('a');
+     var blob = new Blob([JSON.stringify(Object.assign({}, D, { lastBackup:Date.now() }), null, 1)], { type:'application/json' }), a = document.createElement('a');
      try { var fl = new File([blob], 'pafit-backup-' + today() + '.json', { type:'application/json' }); if (navigator.canShare && navigator.canShare({ files:[fl] })) { navigator.share({ files:[fl], title:'PondusApp backup' }).then(function () { D.lastBackup = Date.now(); save(); toast(t('exp_ok')); render(); }).catch(function () {}); return; } } catch (e2) {}
      a.href = URL.createObjectURL(blob); a.download = 'pafit-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
      D.lastBackup = Date.now(); save(); toast(t('exp_ok')); render();
@@ -2705,7 +2714,7 @@ var PA = window.PA = {
    r.onload = function () { try { var j = JSON.parse(r.result); if (!j || j.v !== 1 || !j.settings) throw 0; if (j.profile && (!j.profile.units || !j.profile.setupDate || !j.profile.heightCm)) throw 0; var nd = Object.keys(j.entries || {}).length, cd = Object.keys(D.entries || {}).length; if (!confirm(t('imp_q') + '\n\n' + t('imp_cnt') + ': ' + nd + ' ' + t('days_w') + (j.createdAt ? ' · ' + fmtDate(iso(new Date(j.createdAt))) : '') + '\n' + t('cur_cnt') + ': ' + cd + ' ' + t('days_w'))) { render(); return; } try { localStorage.setItem(KEY + '.prev', JSON.stringify(D)); } catch (e3) {} D = j; migrate(); if (!D.entries) D.entries = {}; if (!D.saved) D.saved = []; if (!D.days) D.days = {}; if (!D.weights) D.weights = []; D.createdAt = D.createdAt || Date.now(); lang = D.settings.lang || 'pt'; save(); cfgLang(); toast(t('imp_ok')); } catch (e) { toast(t('imp_bad')); } render(); };
    r.readAsText(f);
  },
- resetAll: function () { if (confirm(t('reset_q'))) { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; D = defaults(); lang = D.settings.lang; ui = { tab:'hoje', screen:null, ob:null, obStep:0, wt:null, toast:null, update:ui.update, goalSel:null }; render(); } }
+ resetAll: function () { if (confirm(t('reset_q'))) { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '.prev'); localStorage.removeItem(KEY + '.corrupt'); } catch (e) {} mem = null; D = defaults(); try { migrate(); } catch (eM) {} lang = D.settings.lang; ui = { tab:'hoje', screen:null, ob:null, obStep:0, wt:null, toast:null, update:ui.update, goalSel:null }; render(); } }
 };
 function readW() {
   var w = ui.wt, v = num('w_v'); if (v != null) v = r1(v); if (v != null && v !== wShow(w.kg, w.unit)) w.kg = w.unit === 'lb' ? LB2KG(v) : v;
@@ -2727,16 +2736,18 @@ function uid() { return Date.now().toString(36) + Math.random().toString(36).sli
 function copyIt(o) { return JSON.parse(JSON.stringify(o)); }
 function register(it, man) {
   if (!D.saved) D.saved = [];
-  var n = nrm(it.name), ex = D.saved.filter(function (s) { return !s.grp && nrm(s.name) === n; })[0];
+  var n = fkey(it.name), ex = D.saved.filter(function (s) { return !s.grp && fkey(s.name) === n; })[0];
   if (ex) { if (man) { ex.man = true; if (it.org) ex.org = it.org; ex.u = it.u; ex.du = it.du; ex.k = it.k; ex.p = it.p; ex.c = it.c; ex.g = it.g; ex.dq = it.q; } return ex.id; }
   var s = { man:!!man, org:it.org, id:uid(), name:it.name, u:it.u, k:it.k, p:it.p, c:it.c, g:it.g, dq:it.q, du:it.du };
   D.saved.push(s); return s.id;
 }
 function sortDay(date) { var a = D.entries[date]; if (!a) return; var ix = a.map(function (e, i) { return [e, i]; }); ix.sort(function (x, y) { var tx = x[0].time || '', ty = y[0].time || ''; return tx < ty ? -1 : tx > ty ? 1 : x[1] - y[1]; }); D.entries[date] = ix.map(function (z) { return z[0]; }); }
 function pushEntry(date, e) { if (!D.entries[date]) D.entries[date] = []; D.entries[date].push(e); save(); }
+function bigOk(kc) { return !(kc > 1500) || confirm(t('big_q').replace('{k}', nfmt(Math.round(kc)))); }
 function addItemEntry(it, zero) {
   var date = ui.nd || today();
   if (locked(date)) return;
+  if (!bigOk((it.k || 0) * (it.q || 0))) return;
   var e = { id:uid(), name:it.name, time:defaultTime(date), u:it.u, du:it.du, q:it.q, k:it.k, p:it.p, c:it.c, g:it.g, adj:null, base:it.base || { k:it.k, p:it.p, c:it.c, g:it.g }, sid:it.sid || register(it), zero:!!(zero || it.zero) };
   pushEntry(date, e); render();
 }
@@ -2749,8 +2760,8 @@ function resolve(pq, kind, ref) {
   else { var it = itemFromFood(ref, pq); addItemEntry(it, ref.k + ref.p + ref.c + ref.g === 0); }
 }
 function newItemEditor(name, pq, ret) {
-  var u = pq && pq.unit && pq.unit !== 'un' ? (['ml', 'l', 'floz'].indexOf(pq.unit) >= 0 ? 'ml' : 'g') : 'un';
-  var q = pq && pq.n != null ? (u === 'un' ? pq.n : Math.round(toBase(pq.n, pq.unit) * 10) / 10) : (u === 'un' ? 1 : 100);
+  var u = pq && pq.unit && pq.unit !== 'un' ? (['ml', 'l', 'floz'].indexOf(pq.unit) >= 0 ? 'ml' : 'g') : (pq && !pq.unit && pq.n >= 10 ? 'g' : 'un');
+  var q = pq && pq.n != null ? (u === 'un' ? pq.n : Math.round(toBase(pq.n, pq.unit || 'g') * 10) / 10) : (u === 'un' ? 1 : 100);
   ui.ed = { kind:ret === 'grp' ? 'gitem' : 'new', date:ui.nd || today(), idx:null, time:defaultTime(ui.nd || today()), ret:ret || null, it:{ name:cap(name), u:u, q:q, k:0, p:0, c:0, g:0, adj:null } };
   ui.screen = 'ned'; render();
 }
@@ -2768,7 +2779,7 @@ function resolveText(txt) {
   var pq = parseQ(txt), s = findSaved(pq.name, true)[0];
   if (s) return { kind:'s', ref:s, pq:pq };
   var fs = findFoods(pq.name, 1);
-  if (fs.length && fs[0].s >= 70) return { kind:'f', ref:fs[0].f, pq:pq };
+  if (fs.length && fs[0].s >= 70) { var sv = dupSaved(fname(fs[0].f)); if (sv && sv.man) return { kind:'s', ref:sv, pq:pq }; return { kind:'f', ref:fs[0].f, pq:pq }; }
   return { kind:null, pq:pq };
 }
 var drag = null;
@@ -2938,6 +2949,7 @@ webOpen: function () {
    readEd(); var ed = ui.ed, it = ed.it;
    if (ed.date && locked(ed.date)) { toast(t('locked_day')); ui.screen = null; render(); return; }
    if ((ed.kind === 'saved' || ed.kind === 'new') && (ed.noName || !String(it.name || '').trim())) { toast(t('need_name')); render(); return; }
+   if ((ed.kind === 'new' || ed.kind === 'entry') && !bigOk((it.k || 0) * (it.q || 0))) return;
    if (ed.kind === 'new') {
      var dph = ed.ph && dupSaved(it.name), own = ed.sid && (D.saved || []).filter(function (x) { return x.id === ed.sid; })[0], dnm = ed.bc && !own && dupSaved(it.name);
      if (own) { var ox = dupSaved(it.name); if (ox && ox !== own) { toast(t('exists') + ': ' + ox.name); render(); return; } own.man = true; own.name = it.name; own.u = it.u; own.du = it.du; own.k = it.k; own.p = it.p; own.c = it.c; own.g = it.g; it.sid = own.id; }
@@ -3140,7 +3152,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 function keepNav() { try { sessionStorage.setItem('pafit.nav', JSON.stringify({ t:Date.now(), tab:ui.tab, nd:ui.nd || null, sc:['cfg', 'pdata', 'goal', 'tmus', 'sav', 'weight'].indexOf(ui.screen) >= 0 ? ui.screen : null })); } catch (e) {} }
 /* ================= Relatórios (semanal / mensal) ================= */
 Object.assign(L.pt, {
- r_week:'Semana', r_month:'Mês', r_diet:'Dieta', r_train:'Treino', r_in:'dentro da meta', r_of:'de', r_days:'dias', r_nolog:'sem registro',
+ r_week:'Semana', r_month:'Mês', r_diet:'Dieta', r_train:'Treino', r_in:'dentro da meta', r_of:'de', r_days:'dias', r_nolog:'sem registro', r_inc:'incompleto(s), fora da média',
  r_avg:'Média', r_day:'dia', r_burn:'gasto', r_prot:'Proteína', r_meta:'meta', r_avgl:'média',
  r_wk:'Treinos', r_planned:'planejados', r_ended:'encerrado', r_endeds:'encerrados', r_cardio:'Cardio', r_c_ok:'batida', r_c_near:'perto', r_c_no:'não atingida', r_c_run:'até agora', r_c_first:'1ª semana',
  r_wkg:'/sem', r_exk:'Gasto no treino', r_loads:'Evolução de cargas', r_up:'subiram', r_eq:'iguais', r_dn:'caíram', r_up1:'subiu', r_eq1:'igual', r_dn1:'caiu', r_np:'plano novo', r_noload:'Sem treinos para comparar ainda',
@@ -3152,7 +3164,7 @@ Object.assign(L.pt, {
  r_rate:'Ritmo', r_rate_u:'% do peso/sem', r_real:'gasto real', r_est:'estimativa entre as pesagens', r_est_need:'Gasto real aparece com pesagens no início e no fim e 80% dos dias registrados'
 });
 Object.assign(L.en, {
- r_week:'Week', r_month:'Month', r_diet:'Diet', r_train:'Training', r_in:'on target', r_of:'of', r_days:'days', r_nolog:'not logged',
+ r_week:'Week', r_month:'Month', r_diet:'Diet', r_train:'Training', r_in:'on target', r_of:'of', r_days:'days', r_nolog:'not logged', r_inc:'incomplete, left out of the average',
  r_avg:'Average', r_day:'day', r_burn:'burn', r_prot:'Protein', r_meta:'target', r_avgl:'avg',
  r_wk:'Workouts', r_planned:'planned', r_ended:'ended', r_endeds:'ended', r_cardio:'Cardio', r_c_ok:'met', r_c_near:'close', r_c_no:'missed', r_c_run:'so far', r_c_first:'1st week',
  r_wkg:'/wk', r_exk:'Training burn', r_loads:'Load progress', r_up:'up', r_eq:'same', r_dn:'down', r_up1:'up', r_eq1:'same', r_dn1:'down', r_np:'new plan', r_noload:'No workouts to compare yet',
@@ -3206,7 +3218,7 @@ function rDiet(days, first) {
   days.forEach(function (d) {
     if (d >= td) return;
     if (!hasEntries(d)) { if (d >= first) r.nolog++; return; }
-    var c = classify(d), tot = dayTotals(d), pd = (D.days && D.days[d] && D.days[d].prot) || pt; r.pt = (r.pt || 0) + pd;
+    var c = classify(d), tot = dayTotals(d), pd = (D.days && D.days[d] && D.days[d].prot) || pt; if (c.inc) { r.inc = (r.inc || 0) + 1; return; } r.pt = (r.pt || 0) + pd;
     r.n++; if (c.color === 'ok') r.ok++; if (c.cls) r.cls[c.cls]++; r.k += tot.k; r.p += tot.p; r.mt += c.maint + exK(d); if (pd && tot.p >= pd * 0.95) r.ph++;
   });
   return r;
@@ -3219,7 +3231,7 @@ function rClsLine(c, goal, dots) {
   }).join('') + '</div>';
 }
 function rInLine(r, big) {
-  return '<div><b style="font-size:' + big + 'px">' + r.ok + '</b> <span class="sub">' + t('r_of') + ' ' + r.n + ' ' + t('r_days') + ' ' + t('r_in') + '</span>' + (r.nolog ? ' <span class="sub sm">· ' + r.nolog + ' ' + t('r_nolog') + '</span>' : '') + '</div>';
+  return '<div><b style="font-size:' + big + 'px">' + r.ok + '</b> <span class="sub">' + t('r_of') + ' ' + r.n + ' ' + t('r_days') + ' ' + t('r_in') + '</span>' + (r.nolog ? ' <span class="sub sm">· ' + r.nolog + ' ' + t('r_nolog') + '</span>' : '') + (r.inc ? ' <span class="sub sm">· ' + r.inc + ' ' + t('r_inc') + '</span>' : '') + '</div>';
 }
 function rSq(d, first) {
   var td = today(), cls = '', st = '';
@@ -3316,13 +3328,14 @@ function rSets(a, b, first) {
   var tr = D.train || {}, pl = tr.plan, got = {}, td = today();
   (tr.log || []).forEach(function (z) {
     if (z.kind === 'c' || z.status !== 'done' || z.date < a || z.date > b || !Array.isArray(z.ex)) return;
-    z.ex.forEach(function (e) { var x = TR.ex(e.id); if (!x || !x.m) return; var n = (e.sets || []).filter(function (s) { return !s.w && s.reps > 0; }).length; if (n) got[x.m] = (got[x.m] || 0) + n; });
+    z.ex.forEach(function (e) { var x = TR.ex(e.id); if (!x || !x.m) return; var n = (e.sets || []).filter(function (s) { return !s.w && s.reps > 0; }).length; if (n) { got[x.m] = (got[x.m] || 0) + n; (x.sec || []).forEach(function (m2) { if (m2 !== x.m) got[m2] = (got[m2] || 0) + n / 2; }); } });
   });
   var plan = {}, pw = 1;
   if (pl && pl.order && pl.order.length) { var wk = TR.weekly(pl) || {}, f = rPlanned() / pl.order.length; Object.keys(wk).forEach(function (m) { plan[m] = Math.round(wk[m] * f); }); }
   if (RU.m === 'm') { var a2 = a < first ? first : a, b2 = b > td ? td : b, nd = Math.max(1, daysBetween(a2, b2) + 1); pw = nd / 7; }
   var ms = Object.keys(MUS).filter(function (m) { return got[m] || plan[m]; });
-  return ms.map(function (m) { var g = got[m] || 0, wv = RU.m === 'm' ? Math.round(g / pw) : g; return { m:m, got:wv, plan:plan[m] || 0, low:plan[m] ? wv < plan[m] * 0.8 : false }; });
+  var fin = b < td && a >= first;
+  return ms.map(function (m) { var g = got[m] || 0, wv = Math.round(RU.m === 'm' ? g / pw : g); return { m:m, got:wv, plan:plan[m] || 0, low:fin && plan[m] ? wv < plan[m] * 0.8 : false }; });
 }
 function rSetsHtml(a, b, first) {
   var L2 = rSets(a, b, first); if (!L2.length) return '';
@@ -3338,7 +3351,7 @@ function rReal(R, first) {
   var d0 = parse(R.a), refs = [R.a, iso(new Date(d0.getFullYear(), d0.getMonth(), 15)), addDays(R.b, 1)], ws = refs.map(function (r) { return weightFor(r); });
   var i1 = ws[0] ? 0 : ws[1] ? 1 : -1, i2 = ws[2] ? 2 : ws[1] ? 1 : -1; if (i1 < 0 || i2 <= i1) return null;
   var a = refs[i1], b = refs[i2], N = daysBetween(a, b); if (N < 10) return null;
-  var k = 0, n = 0, tot = 0, td = today(); rDays(a, addDays(b, -1)).forEach(function (d) { if (d >= td || d < first) return; tot++; if (hasEntries(d)) { n++; k += dayTotals(d).k; } });
+  var k = 0, n = 0, tot = 0, td = today(); rDays(a, addDays(b, -1)).forEach(function (d) { if (d >= td || d < first) return; if (hasEntries(d) && classify(d).inc) return; tot++; if (hasEntries(d)) { n++; k += dayTotals(d).k; } });
   var dk = ws[i2].kg - ws[i1].kg, rate = dk / ws[i1].kg / (N / 7) * 100;
   return { rate:rate, real:(tot && n / tot >= 0.8) ? Math.round((k / n - dk * 7700 / N) / 50) * 50 : null };
 }
@@ -3426,7 +3439,7 @@ function viewRel() {
     var d0 = parse(R.a), refs = [[R.a, '1'], [iso(new Date(d0.getFullYear(), d0.getMonth(), 15)), '15'], [addDays(R.b, 1), String(parse(R.b).getDate())]];
     var rr = rReal(R, first), rb = '';
     if (rr) rb = rLine(t('r_rate'), '<span><b>' + (rr.rate > 0 ? '+' : '') + rDec(rr.rate) + '</b> ' + t('r_rate_u') + '</span>' + (rr.real ? '<span class="sub sm">· ' + t('r_real') + ' ~' + rFmt(rr.real) + ' ' + t('kcal') + '/' + t('r_day') + '</span>' : '')) + '<span class="sub" style="font-size:11px">' + t(rr.real ? 'r_est' : 'r_est_need') + '</span>';
-    h += rCard(t('r_weight') + ' <span class="sub sm" style="font-weight:400">· ' + p.units.weight + '</span>', '<div class="rw">' + refs.map(function (r) { var w = weightFor(r[0]); return '<div class="col" style="gap:1px;align-items:center"><span class="sub" style="font-size:11px">' + t('r_day') + ' ' + r[1] + '</span><b>' + (w ? wShow(w.kg, p.units.weight) : '—') + '</b></div>'; }).join('') + '</div>' + rb);
+    h += rCard(t('r_weight') + ' <span class="sub sm" style="font-weight:400">· ' + p.units.weight + '</span>', '<div class="rw">' + refs.map(function (r) { var w = weightFor(r[0]); return '<div class="col" style="gap:1px;align-items:center"><span class="sub" style="font-size:11px">' + t('r_day') + ' ' + r[1] + '</span><b>' + (w ? wTxt(w.kg, p.units.weight) : '—') + '</b></div>'; }).join('') + '</div>' + rb);
   }
   /* ---- treino ---- */
   var tb = '', lets = Object.keys(tr.byL).sort(), pln = rPlanned(), g = p.cardioMin || 0;
