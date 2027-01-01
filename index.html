@@ -1260,7 +1260,7 @@ function ico(n) { return '<svg viewBox="0 0 24 24">' + IC[n] + '</svg>'; }
 var ui = { tab:'hoje', screen:null, ob:null, obStep:0, wt:null, toast:null, update:false, goalSel:null };
 function render() {
   if (ui.newSid && ['sav', 'ned', 'web'].indexOf(ui.screen) < 0) ui.newSid = null;
-  if (wl && ui.screen !== 'tx') { try { wl.release(); } catch (eW) {} wl = null; }
+  if (wl && ui.screen !== 'tx' && ui.screen !== 'txo') { try { wl.release(); } catch (eW) {} wl = null; }
   document.documentElement.setAttribute('data-theme', D.settings.theme || 'auto');
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   var root = $('app'), h = '';
