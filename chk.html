@@ -1,0 +1,4 @@
+<!DOCTYPE html><html><body><pre id="o">...</pre><script>
+var U = 'https://cloudfl.pedro-rodrigues0.workers.dev', o = document.getElementById('o'), out = [];
+fetch(U + '/cat').then(function (r) { return r.text(); }).then(function (t) { out.push('GET /cat: ' + t); return fetch(U + '/cat/put', { method:'POST', body:JSON.stringify({ key:'teste-errado-123', check:1 }), headers:{ 'Content-Type':'text/plain' } }); }).then(function (r) { return r.text().then(function (t) { out.push('PUT check: ' + r.status + ' ' + t); o.textContent = out.join('\n'); }); }).catch(function (e) { out.push('erro ' + e); o.textContent = out.join('\n'); });
+</script></body></html>
